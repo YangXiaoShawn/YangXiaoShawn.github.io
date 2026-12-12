@@ -84,7 +84,7 @@ body.theme-trove .lang-toggle, body.theme-trove .menu-toggle { font-family: var(
 .tq-sec-head p { margin: 0; color: var(--n700); max-width: 46em; }
 
 /* KPI figures */
-.tq-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); border-top: 1px solid var(--ink); }
+.tq-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr)); border-top: 1px solid var(--ink); }
 .tq-kpi { padding: 18px 18px 18px 0; border-bottom: 1px solid var(--rule-2); }
 .tq-kpi + .tq-kpi { padding-left: 18px; border-left: 1px solid var(--rule-2); }
 .tq-kpi-value { display: block; font-family: var(--sans); font-weight: 500; font-size: 44px; line-height: 1.05; color: var(--ink); font-variant-numeric: tabular-nums; }
@@ -101,7 +101,7 @@ body.theme-trove .lang-toggle, body.theme-trove .menu-toggle { font-family: var(
 .tq-card > .tq-corner::before { bottom: -6px; left: -4px; } .tq-card > .tq-corner::after { bottom: -6px; right: -4px; }
 .tq-card h3 { font-size: 19px; margin: 0 0 4px; }
 .tq-card p { font-size: 14.5px; margin: 0 0 10px; color: var(--n700); }
-.tq-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 24px; margin-top: 36px; }
+.tq-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(270px, 100%), 1fr)); gap: 24px; margin-top: 36px; }
 .tq-meta { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 12.5px; color: var(--umber); }
 .tq-status { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--n700); }
 .tq-status::before { content: ''; width: 8px; height: 8px; border: 1px solid var(--ink); display: inline-block; }
