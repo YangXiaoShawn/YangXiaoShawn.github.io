@@ -518,6 +518,11 @@ def page_home(profile: dict, progress: dict) -> str:
         for e in entries:
             org = f'<p class="cv-org">{L(e["org"])}</p>' if e.get("org") else ""
             text = f"<p>{L(e['text'])}</p>" if e.get("text") else ""
+            if e.get("courses"):
+                # Course code and name in two aligned columns.
+                text += '<ul class="course-list">' + "".join(
+                    f'<li><span class="course-code">{esc(k["code"])}</span>{L(k["name"], "span", "course-name")}</li>'
+                    for k in e["courses"]) + "</ul>"
             rows.append(f'<li><span class="cv-when">{L(e["when"]) if isinstance(e.get("when"), dict) else esc(e.get("when", ""))}</span><div class="cv-what"><h3>{L(e["title"])}</h3>{org}{text}</div></li>')
         return f'<ul class="cv-list">{"".join(rows)}</ul>'
 

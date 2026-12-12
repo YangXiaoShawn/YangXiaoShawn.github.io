@@ -278,6 +278,9 @@ th[data-sort-key]::after { content: ' ↕'; color: var(--umber-2); }
 .cv-what h3 { font-size: 18px; margin: 0 0 2px; }
 .cv-what .cv-org { font-style: italic; color: var(--umber); font-size: 15px; margin: 0 0 6px; }
 .cv-what p { font-size: 15px; margin: 0; }
+.course-list { list-style: none; margin: 4px 0 0; padding: 0; display: grid; grid-template-columns: 10.4em minmax(0, 1fr); column-gap: 14px; row-gap: 3px; font-size: 15px; }
+.course-list > li { display: contents; }
+.course-code { color: var(--umber); font-size: 14px; line-height: 1.75; font-variant-numeric: lining-nums tabular-nums; letter-spacing: .01em; white-space: nowrap; }
 .dir { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 0; border-top: 1px solid var(--ink); }
 .dir-item { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 14px; padding: 22px 24px 22px 0; border-bottom: 1px solid var(--rule); color: var(--ink); text-decoration: none; }
 .dir-item:hover h3 { color: var(--ochre); }
@@ -342,6 +345,9 @@ th[data-sort-key]::after { content: ' ↕'; color: var(--umber-2); }
   .metric-value { font-size: 34px; }
   .mark-name { letter-spacing: .22em; }
   .mark-zh { margin-left: .35em; letter-spacing: .08em; }
+  .course-list { grid-template-columns: minmax(0, 1fr); row-gap: 0; }
+  .course-code { font-size: 13px; line-height: 1.5; margin-top: 7px; }
+  .course-list > li:first-child .course-code { margin-top: 0; }
 }
 @media print {
   .mast-tools, .mast-nav, .foot-links { display: none; }

@@ -131,8 +131,8 @@
   "teaching": [
     {
       "when": {
-        "en": "Fall 2025",
-        "zh": "2025 年秋季"
+        "en": "Fall 2025 – present",
+        "zh": "2025 年秋季 – 至今"
       },
       "title": {
         "en": "Adjunct Lecturer",
@@ -142,15 +142,41 @@
         "en": "The City College of New York, CUNY · Department of Economics and Business",
         "zh": "纽约市立大学纽约城市学院 · 经济与商学系"
       },
-      "text": {
-        "en": "ECO 10002 Mathematical Methods for Economics and Business; ECO 20150 Principles of Statistics; ECO 10350 Principles of Macroeconomics; ECO 20250 Intermediate Microeconomics.",
-        "zh": "ECO 10002 经济与商科数学方法；ECO 20150 统计学原理；ECO 10350 宏观经济学原理；ECO 20250 中级微观经济学。"
-      }
+      "courses": [
+        {
+          "code": "ECO 10002",
+          "name": {
+            "en": "Mathematical Methods for Economics and Business",
+            "zh": "经济与商科数学方法"
+          }
+        },
+        {
+          "code": "ECO 20150",
+          "name": {
+            "en": "Principles of Statistics",
+            "zh": "统计学原理"
+          }
+        },
+        {
+          "code": "ECO 10350",
+          "name": {
+            "en": "Principles of Macroeconomics",
+            "zh": "宏观经济学原理"
+          }
+        },
+        {
+          "code": "ECO 20250",
+          "name": {
+            "en": "Intermediate Microeconomics",
+            "zh": "中级微观经济学"
+          }
+        }
+      ]
     },
     {
       "when": {
-        "en": "Fall 2025",
-        "zh": "2025 年秋季"
+        "en": "Fall 2025 – present",
+        "zh": "2025 年秋季 – 至今"
       },
       "title": {
         "en": "Adjunct Lecturer",
@@ -160,15 +186,27 @@
         "en": "Department of Economics, Fordham University",
         "zh": "福特汉姆大学经济系"
       },
-      "text": {
-        "en": "ECON 2140 Statistics I; ECON/SABU 2142 Statistics II (two sections, 60 students, with Python coding labs).",
-        "zh": "ECON 2140 统计学 I；ECON/SABU 2142 统计学 II（两个教学班，共 60 名学生，含 Python 编程实验课）。"
-      }
+      "courses": [
+        {
+          "code": "ECON 2140",
+          "name": {
+            "en": "Statistics I",
+            "zh": "统计学 I"
+          }
+        },
+        {
+          "code": "ECON/SABU 2142",
+          "name": {
+            "en": "Statistics II",
+            "zh": "统计学 II"
+          }
+        }
+      ]
     },
     {
       "when": {
-        "en": "Fall 2025",
-        "zh": "2025 年秋季"
+        "en": "Fall 2025 – present",
+        "zh": "2025 年秋季 – 至今"
       },
       "title": {
         "en": "Adjunct Lecturer",
@@ -178,15 +216,20 @@
         "en": "Zicklin School of Business, Baruch College, CUNY",
         "zh": "纽约市立大学巴鲁克学院齐克林商学院"
       },
-      "text": {
-        "en": "FIN 3000 Principles of Finance.",
-        "zh": "FIN 3000 金融学原理。"
-      }
+      "courses": [
+        {
+          "code": "FIN 3000",
+          "name": {
+            "en": "Principles of Finance",
+            "zh": "金融学原理"
+          }
+        }
+      ]
     },
     {
       "when": {
-        "en": "Fall 2025",
-        "zh": "2025 年秋季"
+        "en": "Fall 2025 – present",
+        "zh": "2025 年秋季 – 至今"
       },
       "title": {
         "en": "Teaching Assistant",
@@ -195,7 +238,23 @@
       "org": {
         "en": "Barnard College, Columbia University",
         "zh": "哥伦比亚大学巴纳德学院"
-      }
+      },
+      "courses": [
+        {
+          "code": "ECON BC3033",
+          "name": {
+            "en": "Intermediate Macroeconomic Theory",
+            "zh": "中级宏观经济理论"
+          }
+        },
+        {
+          "code": "ECON BC3038",
+          "name": {
+            "en": "International Money and Finance",
+            "zh": "国际货币与金融"
+          }
+        }
+      ]
     },
     {
       "when": "2023.08 – 2024.05",
@@ -206,10 +265,6 @@
       "org": {
         "en": "Baruch College, City University of New York",
         "zh": "纽约市立大学巴鲁克学院"
-      },
-      "text": {
-        "en": "Graduate courses, about 200 students.",
-        "zh": "研究生课程，约 200 名学生。"
       }
     }
   ],
