@@ -203,7 +203,7 @@ def snapshot_note(data: dict, generated: str) -> str:
 
 def page_economics_2030() -> str:
     body = hero(
-        bt("In development · Enlightenment Technologies", "编写中 · 启蒙运动科技"),
+        bt("In development · Enlightenment Technologies", "编写中 · 因来明科技"),
         bi("Economics 2030<span class=\"sub\">Learning and Researching</span>", "经济学 2030<span class=\"sub\">学习与研究</span>"),
         bi(
             "A textbook for the economics of the coming decade: learned with data and code, and researched with the same tools that working economists use.",
@@ -280,7 +280,7 @@ def page_courses() -> str:
 def page_research_bank(progress: dict) -> str:
     rb = progress.get("research_bank", {})
     body = hero(
-        bt("Enlightenment Technologies · Replication programme", "启蒙运动科技 · 论文复现项目"),
+        bt("Enlightenment Technologies · Replication programme", "因来明科技 · 论文复现项目"),
         bt("Research Bank", "研究库"),
         L(rb.get("summary"), "p") or bi(
             "Auditable replications of published research in economics and finance.", "经济学与金融学已发表研究的可审计复现。", "p"),
@@ -387,12 +387,12 @@ def page_enlightenment(progress: dict) -> str:
     os_ = progress.get("finance_os", {})
     lead = bi(
         "Enlightenment Technologies builds research infrastructure for economics and finance. Its main build is a finance operating system that brings market data, factors, holdings disclosures, research search and one’s own strategies into a single engine.",
-        "启蒙运动科技为经济学与金融研究构建基础设施。核心产品是一套金融操作系统：把行情数据、因子、持仓披露、学术研究检索和使用者自己的策略整合进同一个引擎。",
+        "因来明科技为经济学与金融研究构建基础设施。核心产品是一套金融操作系统：把行情数据、因子、持仓披露、学术研究检索和使用者自己的策略整合进同一个引擎。",
         "p",
     )
     body = (
         '<section class="hero"><div class="wrap hero-grid no-art"><div>'
-        f'<h1 class="et-h1">{ET_LOCKUP}</h1><p class="et-lockup-zh" lang="zh-Hans">启蒙运动科技</p>'
+        f'<h1 class="et-h1">{ET_LOCKUP}</h1><p class="et-lockup-zh" lang="zh-Hans">因来明科技</p>'
         f'<p class="eyebrow">{bt("Founder: Yang Xiao · Sapere aude", "创始人：肖洋 · 敢于运用你的理智")}</p>'
         f'<div class="lead">{lead}</div></div></div></section>'
     )
@@ -422,10 +422,10 @@ def page_enlightenment(progress: dict) -> str:
     parts += section(
         next(numerals), "Also at Enlightenment", "相关项目",
         bi("The organisation also runs <a href=\"../replications/\">Research Bank</a>, its programme of auditable replications in economics and finance.",
-           "启蒙运动科技同时运营<a href=\"../replications/\">研究库</a>，即经济学与金融学的可审计复现项目。", "p")
+           "因来明科技同时运营<a href=\"../replications/\">研究库</a>，即经济学与金融学的可审计复现项目。", "p")
         + (f'<p class="note">{L(os_.get("disclaimer"))}</p>' if os_.get("disclaimer") else ""),
     )
-    return page(depth=1, active="enlightenment", title_en="Enlightenment Technologies", title_zh="启蒙运动科技",
+    return page(depth=1, active="enlightenment", title_en="Enlightenment Technologies", title_zh="因来明科技",
                 description="Enlightenment Technologies and the progress of its finance operating system for research and portfolio construction.",
                 body=body + parts, path="enlightenment/")
 
@@ -501,10 +501,10 @@ def page_home(profile: dict, progress: dict) -> str:
     directory = [
         ("economics-2030/", "Economics 2030", "经济学 2030", "A forward-looking economics textbook for learning and research.", "面向未来的经济学教材，兼顾学习与研究。", ("In development", "编写中")),
         ("courses/", "Professional Courses", "职业课程", "A career-oriented course series in economics, finance and quant.", "面向就业的经济、金融与量化系列课程。", ("In development", "筹备中")),
-        ("replications/", "Research Bank", "研究库", "Auditable replications at Enlightenment Technologies and my replication repositories.", "启蒙运动科技的可审计复现项目与我的论文复现仓库。", ("Snapshot " + progress.get("generated_at", ""), "快照 " + progress.get("generated_at", ""))),
+        ("replications/", "Research Bank", "研究库", "Auditable replications at Enlightenment Technologies and my replication repositories.", "因来明科技的可审计复现项目与我的论文复现仓库。", ("Snapshot " + progress.get("generated_at", ""), "快照 " + progress.get("generated_at", ""))),
         ("research/", "Individual Research", "独立研究", "Eight empirical studies, a public-finance working paper and a daily out-of-sample monitor.", "八项实证研究、一篇公共财政工作论文和逐日样本外监测。", ("8 studies · 1 working paper", "8 项研究 · 1 篇工作论文")),
         ("trove-quant/", "Trove Quant", "崇文量化", "Trove Applied Quant&Tech, the quantitative research group I founded in 2021.", "崇文量化科技，我于 2021 年创立的量化研究团队。", ("Founder", "创始人")),
-        ("enlightenment/", "Enlightenment Technologies", "启蒙运动科技", "Research infrastructure for economics and finance, including a finance operating system.", "经济与金融研究基础设施，包括一套金融操作系统。", ("Founder", "创始人")),
+        ("enlightenment/", "Enlightenment Technologies", "因来明科技", "Research infrastructure for economics and finance, including a finance operating system.", "经济与金融研究基础设施，包括一套金融操作系统。", ("Founder", "创始人")),
     ]
     items = "".join(
         f'<a class="dir-item" href="{p}{href}"><span class="dir-no">{i:02d}</span><span>{bt(en, zh, "h3")}{bt(den, dzh, "p")}'

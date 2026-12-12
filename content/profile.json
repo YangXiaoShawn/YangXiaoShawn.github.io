@@ -5,7 +5,7 @@
   },
   "lead": {
     "en": "I am a Ph.D. candidate in economics at the CUNY Graduate Center, working on econometrics, asset pricing and machine learning, with a focus on emerging markets, crypto and prediction markets. I founded Trove Applied Quant&Tech and Enlightenment Technologies, and I teach economics and finance in New York.",
-    "zh": "我是纽约市立大学研究生中心的经济学博士候选人，研究方向为计量经济学、资产定价与机器学习，关注新兴市场、加密货币与预测市场。我创立了崇文量化科技和启蒙运动科技，并在纽约讲授经济学与金融课程。"
+    "zh": "我是纽约市立大学研究生中心的经济学博士候选人，研究方向为计量经济学、资产定价与机器学习，关注新兴市场、加密货币与预测市场。我创立了崇文量化科技和因来明科技，并在纽约讲授经济学与金融课程。"
   },
   "contact": [
     {
@@ -37,7 +37,7 @@
     },
     {
       "en": "Alongside the Ph.D., I founded Trove Applied Quant&Tech in 2021, a quantitative research group, and in 2025 Enlightenment Technologies, which builds research infrastructure for economics and finance: a paper-replication bank and a finance operating system.",
-      "zh": "在读博的同时，我于 2021 年创立了量化研究团队崇文量化科技，2025 年又创立了启蒙运动科技，为经济学与金融研究构建基础设施：一个论文复现库和一套金融操作系统。"
+      "zh": "在读博的同时，我于 2021 年创立了量化研究团队崇文量化科技，2025 年又创立了因来明科技，为经济学与金融研究构建基础设施：一个论文复现库和一套金融操作系统。"
     },
     {
       "en": "I teach statistics, mathematical methods, economics and finance at the City College of New York, Fordham University and Baruch College.",
@@ -120,7 +120,7 @@
       },
       "org": {
         "en": "Enlightenment Technologies",
-        "zh": "启蒙运动科技"
+        "zh": "因来明科技"
       },
       "text": {
         "en": "Research infrastructure for economics and finance: a paper-replication bank and a finance operating system.",

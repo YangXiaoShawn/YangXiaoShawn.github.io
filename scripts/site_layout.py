@@ -32,7 +32,7 @@ NAV = (
     ("research-bank", "replications/", "Research Bank", "研究库"),
     ("research", "research/", "Individual Research", "独立研究"),
     ("trove-quant", "trove-quant/", "Trove Quant", "崇文量化"),
-    ("enlightenment", "enlightenment/", "Enlightenment Technologies", "启蒙运动科技"),
+    ("enlightenment", "enlightenment/", "Enlightenment Technologies", "因来明科技"),
 )
 
 # Runs before first paint so the page never flashes the wrong language.
