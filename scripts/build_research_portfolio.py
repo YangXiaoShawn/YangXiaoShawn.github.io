@@ -13,6 +13,8 @@ import re
 from pathlib import Path
 
 from project_sources import source_text
+from site_i18n_zh import CHARTS_ZH, STORIES_ZH
+from site_layout import bi, bt, crumbs, page, section
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = 'https://yangxiaoshawn.github.io/'
@@ -21,6 +23,26 @@ EVIDENCE = json.loads((ROOT / 'assets/data/evidence.json').read_text())
 DETAILS = json.loads((ROOT / 'assets/data/research_details.json').read_text())
 REV = EVIDENCE['dataset_revision']
 INK, BLUE, ORANGE, GREY = '#16243a', '#2458cc', '#b65520', '#8699b4'
+# Site figures are redrawn in the Enlightenment palette (ink main series, ochre contrast,
+# warm greys for reference marks, sheet background). The Space keeps the original colours.
+SITE_RECOLOR = (
+    ('#16243a', '#29241f'), ('#2458cc', '#29241f'), ('#b65520', '#8a2e1f'), ('#8699b4', '#b3a796'),
+    ('#59697d', '#76695d'), ('#dce3ec', '#e8e0d4'), ('#e2e7ef', '#e8e0d4'), ('#edf1f6', '#efe9df'),
+    ('#a9b7ca', '#bfb3a3'), ('#9cabbf', '#bfb3a3'), ('#bdc9da', '#bfb3a3'), ('#8998ad', '#a89a88'),
+    ('fill="white"/>', 'fill="#fbf8f2"/>'),
+    ('Blue: future release · Orange: future revision', 'Dark: future release · Red: future revision'),
+)
+# Project pages: display name and meta description.
+PROJECT_META = {
+    'casuallab': ('CasualLab', 'Known-truth validation: HTE RMSE is 0.0417 versus a 0.0247 oracle; the recovery gate is not met.'),
+    'crypto-factors': ('Crypto Funding & Positioning Factors', 'Cross-market transfer of 32 equity microstructure factors to 105 crypto assets over 730 days, with OKX replication and frozen post-publication out-of-sample tracking.'),
+    'em-factor-timing': ('Emerging-Market Factor Timing', 'Out-of-sample machine-learning factor timing across 801,536 country-factor-months in 22 emerging markets: pooling explains apparent predictability.'),
+    'macroeconomics': ('Macroeconomics', 'Valid real-time macro modes use zero future cells; naive revised data changes model rankings.'),
+    'microstructure': ('Order Flow to Price Impact', 'Research reference only: 110 of 144 execution scenarios show a positive gross edge, measured against a fixed 4 bp fee.'),
+    'polymarket-factors': ('Prediction-Market Factors', 'Cross-sectional factor research across 4,000 Polymarket contracts: five backtest artifacts removed, isolating genuine reversal, volatility, and illiquidity structure.'),
+    'realestate': ('Mortgage Rate Lock-In', 'Each +1 pp mortgage-rate gap is associated with a 0.817 exit-hazard ratio; this is not a causal estimate.'),
+    'tariff-incidence': ('Tariff Incidence and Supply Chains', 'Customs values stay near +0.025 within ±0.076 while landed values track Section 301 tariffs.'),
+}
 ORDER = [
     'casuallab',
     'macroeconomics',
@@ -636,45 +658,83 @@ def build_architecture_and_monitor_html(rel_prefix: str = '') -> str:
     return arch_html + monitor_html
 
 
+def site_svg(graphic):
+    for old, new in SITE_RECOLOR:
+        graphic = graphic.replace(old, new)
+    return graphic
+
+
+def site_figure(c, prefix):
+    """Bilingual evidence figure for the site (the Space keeps figure())."""
+    z = CHARTS_ZH.get(c['id'], {})
+    zcols = z.get('columns') or c['columns']
+    height = re.search(r'0 0 600 (\d+)', c['svg'])[1]
+    head = ''.join(f'<th scope="col">{bt(en, zh)}</th>' for en, zh in zip(c['columns'], zcols))
+    rows = ''.join('<tr>' + ''.join(f'<td>{esc(x)}</td>' for x in row) + '</tr>' for row in c['rows'])
+    src = esc(source_url(c['source']))
+    reading = bi(f'<strong>What this shows.</strong> {esc(c["caption"])}', f'<strong>图意。</strong>{esc(z.get("caption", c["caption"]))}')
+    return (
+        f'<figure class="fig" id="fig-{c["id"]}"><figcaption>{bt(c["title"], z.get("title", c["title"]), "h3")}'
+        f'{bt(c["subtitle"], z.get("subtitle", c["subtitle"]), "p")}</figcaption>'
+        f'<div class="fig-chart" tabindex="0" role="group" aria-label="Chart; scroll horizontally on narrow screens">'
+        f'<img src="{prefix}{c["id"]}.svg" alt="{esc(c["title"])}" width="600" height="{height}" loading="lazy"/></div>'
+        f'<p class="fig-reading">{reading}</p>'
+        f'<details><summary>{bt("Exact values & source", "精确数值与来源")}</summary>'
+        f'<div class="table-wrap"><table><thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table></div>'
+        f'<p class="fig-source">{bt("Source:", "来源：")} <a href="{src}">{esc(c["source"])}</a> · '
+        f'<a href="{prefix}{c["id"]}.svg" download>{bt("Download figure (SVG)", "下载图表（SVG）")}</a></p></details></figure>'
+    )
+
+
+def project_page(slug, charts, number):
+    s, z = STORIES[slug], STORIES_ZH[slug]
+    name, description = PROJECT_META[slug]
+    trail = crumbs('../../', [('research/', 'Individual Research', '独立研究'), (None, name, z['short'])])
+    limit = bi(f'<strong>Scope of the evidence.</strong> {esc(s["boundary"])}', f'<strong>证据范围。</strong>{esc(z["boundary"])}')
+    head = (
+        f'<section class="study-head"><div class="wrap">{trail}'
+        f'<p class="eyebrow">{number:02d} · {bt(s["topic"], z["topic"])}</p>'
+        f'{bt(s["title"], z["title"], "h1")}{bt(s["why"], z["why"], "p", "study-why")}'
+        '<div class="study-summary">'
+        f'<div><span class="kicker">{bt("01 · Method", "01 · 方法")}</span>{bt(s["method"], z["method"], "p")}</div>'
+        f'<div><span class="kicker">{bt("02 · Conclusion", "02 · 结论")}</span>{bt(s["finding"], z["finding"], "h2")}{bt(s["takeaway"], z["takeaway"], "p")}</div>'
+        f'</div><p class="study-limit">{limit}</p></div></section>'
+    )
+    figs = ''.join(site_figure(c, '../../assets/figures/') for c in charts[slug])
+    evidence = section('III', 'Direct evidence', '直接证据',
+                       f'<div class="figure-grid">{figs}</div>'
+                       f'<p class="links-row"><a href="{SPACE}?project={slug}">{bt("Open the interactive Space ↗", "打开交互式 Space ↗")}</a></p>',
+                       sid='direct-evidence')
+    fragment = (ROOT / 'content' / 'projects' / f'{slug}.html').read_text(encoding='utf-8')
+    notes = section('IV', 'Research notes', '研究笔记',
+                    bt('Design, sources and limitations.', '研究设计、数据来源与局限。', 'p', 'sec-intro') + f'<div class="notes">{fragment}</div>',
+                    sid='notes')
+    return page(depth=2, active='research', title_en=name, title_zh=z['short'], description=description,
+                body=head + evidence + notes, path=f'projects/{slug}/')
+
+
 def build(check=False):
     charts=build_charts()
     outputs={}
     for items in charts.values():
         for c in items:
-            outputs[ROOT/'assets/figures'/f'{c["id"]}.svg']=c['svg']+'\n'
+            outputs[ROOT/'assets/figures'/f'{c["id"]}.svg']=site_svg(c['svg'])+'\n'
             outputs[ROOT/'apps/space/figures'/f'{c["id"]}.svg']=c['svg']+'\n'
     outputs[ROOT/'apps/space/portfolio.css']=(ROOT/'assets/css/portfolio.css').read_text()
     manifest={slug:{**s,'charts':[{k:v for k,v in c.items() if k!='svg'} for c in charts[slug]]} for slug,s in STORIES.items()}
     outputs[ROOT/'assets/data/research_stories.json']=json.dumps(manifest,ensure_ascii=True,indent=2)+'\n'
+    # Legacy homepage regions: only while the old homepage is still published (build_pages.py
+    # replaces index.html once the new homepage is approved, and it carries no such markers).
     home=(ROOT/'index.html').read_text()
-    arch_start,arch_end='<!-- ARCHITECTURE AND DAILY MONITOR START -->','<!-- ARCHITECTURE AND DAILY MONITOR END -->'
-    if arch_start in home:
-        home=replace_region(home,arch_start,arch_end,build_architecture_and_monitor_html(''))
     start,end='<!-- RESEARCH STORIES START -->','<!-- RESEARCH STORIES END -->'
-    if start not in home:
-        begin=home.index('  <section class="case-section"');finish=home.index('  <section class="signal-section"',begin)
-        home=home[:begin]+start+end+'\n\n'+home[finish:]
-    section='<section class="research-collection" id="research"><div class="container"><div class="collection-heading"><div><div class="section-kicker">Selected research</div><h2>One question.<br>A method. A finding.</h2></div><p>Start with the question that interests you. Each study pairs its conclusion with the evidence behind it.</p></div>'+''.join(card(slug,charts,i+1) for i,slug in enumerate(ORDER))+'</div></section>'
-    outputs[ROOT/'index.html']=replace_region(home,start,end,section)
-    sub_start,sub_end='<!-- DAILY MONITOR SUBPAGE START -->','<!-- DAILY MONITOR SUBPAGE END -->'
-    for sub_route in ('daily-reports', 'updated-results'):
-        sub_path = ROOT / sub_route / 'index.html'
-        if sub_path.exists():
-            sub_txt = sub_path.read_text()
-            if sub_start in sub_txt:
-                outputs[sub_path] = replace_region(sub_txt, sub_start, sub_end, build_architecture_and_monitor_html('../'))
-    for slug in ORDER:
-        path=ROOT/'projects'/slug/'index.html';page=path.read_text();s=STORIES[slug]
-        if '../../assets/css/portfolio.css' not in page:
-            page=page.replace('</head>','<link rel="stylesheet" href="../../assets/css/portfolio.css"/></head>')
-        page=page.replace('<span class="brand-mark">OQ</span>','<span class="brand-mark">YX</span>').replace('<span class="brand-title">Open Quant &amp; Econ</span>','<span class="brand-title">Yang Xiao</span>')
-        ds,de='<!-- STUDY STORY START -->','<!-- STUDY STORY END -->'
-        if ds not in page:
-            start_index=page.index('<section class="detail-hero">')
-            end_index=page.index('<section class="section"><div class="container detail-layout">',start_index)
-            page=page[:start_index]+ds+de+page[end_index:]
-        study=f'<section class="study-intro container"><div class="breadcrumbs"><a href="../../index.html">Yang Xiao</a><span>{esc(s["topic"])}</span></div><div class="section-kicker">Research question</div><h1>{esc(s["title"])}</h1><p class="study-why">{esc(s["why"])}</p><div class="study-summary"><div><span>01 · Method</span><p>{esc(s["method"])}</p></div><div class="study-conclusion"><span>02 · Conclusion</span><h2>{esc(s["finding"])}</h2><p>{esc(s["takeaway"])}</p></div></div><p class="study-limit"><strong>Scope of the evidence.</strong> {esc(s["boundary"])}</p></section><section class="study-evidence container" id="direct-evidence"><div class="collection-heading"><div><div class="section-kicker">03 · Direct evidence</div><h2>See what supports the finding.</h2></div><a class="text-link" href="{SPACE}?project={slug}">Open interactive Space ↗</a></div><div class="figure-grid">'+''.join(figure(c,'../../assets/figures/') for c in charts[slug])+'</div></section><div class="container technical-heading"><div class="section-kicker">Research notes</div><h2>Design, sources &amp; limitations</h2></div>'
-        outputs[path]=replace_region(page,ds,de,study)
+    if start in home:
+        arch_start,arch_end='<!-- ARCHITECTURE AND DAILY MONITOR START -->','<!-- ARCHITECTURE AND DAILY MONITOR END -->'
+        if arch_start in home:
+            home=replace_region(home,arch_start,arch_end,build_architecture_and_monitor_html(''))
+        section_html='<section class="research-collection" id="research"><div class="container"><div class="collection-heading"><div><div class="section-kicker">Selected research</div><h2>One question.<br>A method. A finding.</h2></div><p>Start with the question that interests you. Each study pairs its conclusion with the evidence behind it.</p></div>'+''.join(card(slug,charts,i+1) for i,slug in enumerate(ORDER))+'</div></section>'
+        outputs[ROOT/'index.html']=replace_region(home,start,end,section_html)
+    for number, slug in enumerate(ORDER, 1):
+        outputs[ROOT/'projects'/slug/'index.html']=project_page(slug, charts, number)
     space_path=ROOT/'apps/space/index.html';space=space_path.read_text()
     ss,se='<!-- SPACE EVIDENCE START -->','<!-- SPACE EVIDENCE END -->'
     if ss not in space:
@@ -684,9 +744,9 @@ def build(check=False):
     outputs[space_path]=replace_region(space,ss,se,panels)
     changed=0
     for path,content in outputs.items():
-        if path.exists() and path.read_text()==content: continue
+        if path.exists() and path.read_text(encoding='utf-8')==content: continue
         if check: raise SystemExit(f'Stale portfolio artifact: {path.relative_to(ROOT)}')
-        path.parent.mkdir(parents=True,exist_ok=True);path.write_text(content);changed+=1
+        path.parent.mkdir(parents=True,exist_ok=True);path.write_text(content,encoding='utf-8',newline='\n');changed+=1
     print(f'research-portfolio-ok projects={len(charts)} figures={sum(map(len,charts.values()))} changed={changed}')
 
 

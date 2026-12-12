@@ -6,10 +6,12 @@ from __future__ import annotations
 import argparse
 import json
 import re
+from html.parser import HTMLParser
 from pathlib import Path
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
+from build_pages import build as build_pages
 from build_research_portfolio import build as build_portfolio
 from build_site_data import main as build_site_data_main
 
@@ -17,8 +19,12 @@ ROOT = Path(__file__).resolve().parents[1]
 DATASET_ID = "ShawnChamberlain/open-economic-quant-research-data"
 SPACE_ID = "ShawnChamberlain/open-economic-quant-research-observatory"
 ROUTES = (
-    "research",
+    "economics-2030",
+    "courses",
     "replications",
+    "research",
+    "trove-quant",
+    "enlightenment",
     "updated-results",
     "datasets",
     "methods",
@@ -71,6 +77,73 @@ PUBLIC_URLS = (
 )
 
 
+CJK = re.compile(r"[\u3400-\u9fff\uf900-\ufaff\u3000-\u303f\uff00-\uffef]")
+VOID_TAGS = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
+
+
+class LangAudit(HTMLParser):
+    """Collect visible text that contains Chinese outside a lang="zh-Hans" element.
+
+    The site is bilingual: every Chinese string sits in its own lang="zh-Hans" element next to
+    its English twin. Attribute values (alt text, data-title-zh) are not visible text.
+    """
+
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.stack: list[tuple[str, str | None]] = []
+        self.stray: list[str] = []
+
+    def handle_starttag(self, tag, attrs):
+        if tag in VOID_TAGS:
+            return
+        self.stack.append((tag, dict(attrs).get("lang")))
+
+    def handle_startendtag(self, tag, attrs):
+        return
+
+    def handle_endtag(self, tag):
+        for index in range(len(self.stack) - 1, -1, -1):
+            if self.stack[index][0] == tag:
+                del self.stack[index:]
+                return
+
+    def lang(self) -> str:
+        for _, lang in reversed(self.stack):
+            if lang:
+                return lang
+        return "en"
+
+    def handle_data(self, data):
+        if CJK.search(data) and not self.lang().lower().startswith("zh"):
+            self.stray.append(data.strip()[:40])
+
+
+def stray_chinese(path: Path) -> list[str]:
+    """Chinese text outside its language container, for one public artifact."""
+    text = path.read_text(encoding="utf-8", errors="ignore")
+    if path.suffix in {".html", ".htm"}:
+        audit = LangAudit()
+        audit.feed(text)
+        audit.close()
+        return audit.stray
+    if path.suffix == ".json":
+        found: list[str] = []
+
+        def walk(node, key=None):
+            if isinstance(node, dict):
+                for k, v in node.items():
+                    walk(v, k)
+            elif isinstance(node, list):
+                for item in node:
+                    walk(item, key)
+            elif isinstance(node, str) and key != "zh" and CJK.search(node):
+                found.append(node[:40])
+
+        walk(json.loads(text))
+        return found
+    return [line[:40] for line in text.splitlines() if CJK.search(line)]
+
+
 def online_status(url: str) -> int:
     request = Request(url, headers={"User-Agent": "observatory-deployment-verifier"})
     try:
@@ -94,6 +167,7 @@ def main() -> None:
     parser.add_argument("--hf-only", action="store_true", help="Verify the pinned Hugging Face release without checking Pages or GitHub URLs.")
     args = parser.parse_args()
     build_portfolio(check=True)
+    build_pages(check=True)
     import sys as _sys
     _orig_argv = _sys.argv[:]
     try:
@@ -109,6 +183,11 @@ def main() -> None:
         ROOT / "feed.xml",
         ROOT / "assets" / "css" / "styles.css",
         ROOT / "assets" / "css" / "portfolio.css",
+        ROOT / "assets" / "css" / "site.css",
+        ROOT / "assets" / "css" / "trove.css",
+        ROOT / "assets" / "js" / "site.js",
+        ROOT / "assets" / "data" / "progress.json",
+        ROOT / "assets" / "brand" / "trove" / "trove-lockup.png",
         ROOT / "assets" / "data" / "research_details.json",
         ROOT / "assets" / "data" / "research_stories.json",
         ROOT / "assets" / "data" / "daily_trading_monitor.json",
@@ -214,13 +293,13 @@ def main() -> None:
     if home_path.exists() and "assets/og-visual-2026.png" not in home_path.read_text(encoding="utf-8"):
         failures.append("homepage does not reference the current social preview")
 
-    public_text = "\n".join(
-        path.read_text(encoding="utf-8", errors="ignore")
-        for path in required
-        if path.exists() and path.suffix in {".html", ".md", ".json", ".txt", ".xml"}
-    )
-    if re.search(r"[\u3400-\u9fff]", public_text):
-        failures.append("public website artifacts contain non-English CJK text")
+    for path in required:
+        if path.exists() and path.suffix in {".html", ".md", ".json", ".txt", ".xml"}:
+            stray = stray_chinese(path)
+            if stray:
+                failures.append(
+                    f"{path.relative_to(ROOT)} has Chinese text outside a lang=\"zh-Hans\" element: {stray[0]!r}"
+                )
 
     if args.online:
         for url in PUBLIC_URLS:

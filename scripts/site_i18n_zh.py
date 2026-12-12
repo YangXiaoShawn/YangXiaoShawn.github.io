@@ -1,0 +1,332 @@
+# -*- coding: utf-8 -*-
+"""Simplified Chinese (zh-Hans) strings for the research portfolio site.
+
+Companion to scripts/build_research_portfolio.py. Plain data only:
+
+* STORIES_ZH  -- per-study copy, same keys as STORIES (minus 'folder').
+* CHARTS_ZH   -- per-chart title / subtitle / caption / columns, keyed by chart id.
+                 'columns' has the same length and order as the English list.
+                 SVG-internal labels and table row values are intentionally NOT translated.
+* MONITOR_ZH  -- text fragments of build_architecture_and_monitor_html().
+                 Values are HTML fragments (inserted like the English literals, i.e. without
+                 esc()); entries with {placeholders} are str.format templates.
+"""
+
+STORIES_ZH = {
+    'casuallab': {
+        'topic': '实验与激励',
+        'title': '优惠应该发给谁？',
+        'why': '折扣可以提升活跃度。更难的问题在于，模型能否识别出谁会作出响应——并把同样的预算花得更好。',
+        'finding': '复杂的定向模型尚未证明其优势。',
+        'method': '我先将效应估计与已知答案对照检验，再在未参与训练的留出模拟市场中，于相同预算下比较各投放规则。',
+        'takeaway': '学习器未达到效应还原基准。在预算实验中，均匀分配带来的增量出行次数也多于基于模型的规则。',
+        'boundary': '半合成验证，并非对纽约市真实促销活动效应的实测。先知基准（oracle）知道真实的平均效应；它是检验基准，而非可部署的策略。',
+        'short': '定向优惠',
+        'fact': '简单基线在本检验中胜出',
+    },
+    'macroeconomics': {
+        'topic': '预测与信息',
+        'title': '该预测在实时条件下是否依然有效？',
+        'why': '经济统计数据在发布后会被修订。如果回测使用了当时无人知晓的数字，模型在事后看来可能表现更好。',
+        'finding': '更换数据版本（vintage）会改变哪些模型看起来最优。',
+        'method': '我重建官方数据的发布历史，并在三种信息规则下重新运行预测：当时已知的数据、可得性相同的修订值，以及不受限制的最新值。',
+        'takeaway': '只有严格的“截至当时”（as-of）规则能同时避免未来发布与未来修订。即使保持可得性不变，修订值也会改变全部六个模型的 GDP 排名。',
+        'boundary': '固定掩码比较是一种事后诊断（hindsight diagnostic），并非有效的实时预测。结果仅描述本试点研究及其最终留出样本；并不能确立一个普遍最优的模型。',
+        'short': '实时预测',
+        'fact': '数据修订改变模型排名',
+    },
+    'realestate': {
+        'topic': '住房与家庭金融',
+        'title': '低息房贷会把贷款留住吗？',
+        'why': '当新房贷的成本高于房主现有的贷款时，放弃旧贷款的代价就会变高。我研究这类贷款被还清的可能性是否更低。',
+        'finding': '更大的利率差与更少的房贷退出相关。',
+        'method': '我比较不同利率差下的月度还清率，再估计一个控制了可观测贷款特征与本地市场特征的互补双对数（complementary log-log）风险模型。',
+        'takeaway': '调整后模型显示，利率差每扩大一个百分点，风险比为 0.817。未加权的样本占比呈现出大致的排序，但并非总体退出概率。',
+        'boundary': '这是相关关系，而非因果估计。还清与到期被合并处理；无法区分与再融资相关和与出售相关的还清。家庭搬迁未被观测。这是一个经过筛选的 Freddie Mac 样本。',
+        'short': '房贷锁定',
+        'fact': '利率更低，贷款退出更少',
+    },
+    'tariff-incidence': {
+        'topic': '贸易与公共政策',
+        'title': '谁承担了关税？',
+        'why': '美国提高进口关税时，外国供应商可能降价——也可能是进口商支付更多。二者的区别决定了初始成本由谁承担。',
+        'finding': '证据指向美国进口商成本上升。',
+        'method': '我将每一批被加征关税的产品与从未被加征关税的产品进行比较，追踪政策前后的进口单位价值，并检验三个样本窗口。',
+        'takeaway': '不含关税的单位价值未出现明显的抵消性下降。含关税的单位价值上升。这一模式在样本范围内支持关税归宿落在进口商一侧。',
+        'boundary': '单位价值并非单笔交易价格。含关税指标在构造上即包含关税；因此税前序列至关重要。数量指标未通过日期安慰剂检验。',
+        'short': '关税归宿',
+        'fact': '加征关税后进口成本上升',
+    },
+    'microstructure': {
+        'topic': '市场微观结构',
+        'title': '订单流蕴含多少短周期优势？',
+        'why': '订单流失衡可以预判小幅价格变动。要正确衡量这一优势，需要在贴近现实的执行延迟和明确的费用门槛下对其进行回放。',
+        'finding': '在 144 个执行情景中的 110 个里，订单流呈现正的毛优势（gross edge）。',
+        'method': '我回放一段时长四小时的 BTC/ETH 订单簿采集数据，覆盖两个评估阶段、四个预测期限和九种延迟组合，并采用固定的 4 bp 费用。',
+        'takeaway': '最佳毛优势达到 2.39 bp，对照的是固定的 4 bp 吃单（taker）费用；更低成本的执行是下一步检验。',
+        'boundary': '探索性模拟 · 仅供研究参考 · 非实盘交易。这 144 个情景相互重叠，既不是独立实验，也不构成可以相加的投资组合。',
+        'short': '订单流优势',
+        'fact': '144 个情景中有 110 个存在毛优势',
+    },
+    'em-factor-timing': {
+        'topic': '新兴市场因子择时',
+        'title': '机器学习能否对股票因子进行择时？',
+        'why': '因子收益随时间变化。我检验在新兴市场中，学习型预测能否在合并（pooled）收缩均值基准之外带来增量价值。',
+        'finding': '表面上的可预测性在很大程度上可由合并（pooling）解释。',
+        'method': '我在 JKP 全球因子上比较线性、树模型和神经网络的样本外预测，检验从发达市场到新兴市场的迁移，并评估扣除换手成本后的择时表现。',
+        'takeaway': '在设上限的市值加权因子上，所有学习型预测的样本外 R² 均不及收缩均值。在基准交易成本下，收缩均值倾斜组合也优于学习型择时组合。',
+        'boundary': '样本外预测性关联。结果取决于因子加权方式与交易成本；等权因子的结果不同。因子收益不含其自身的再平衡成本。',
+        'short': '新兴市场因子择时',
+        'fact': '收缩均值胜过学习型择时',
+    },
+    'polymarket-factors': {
+        'topic': 'Polymarket 与预测市场',
+        'title': '哪些预测市场信号能经受住贴近现实的回测？',
+        'why': '价格有界、提前结算和陈旧报价都可能制造表面上的可预测性。我研究在修正这些假象之后，哪些横截面信号依然成立。',
+        'finding': '反转、波动率和非流动性在修正后依然成立。',
+        'method': '我研究 4,000 个 Polymarket 市场，剔除五类回测假象，控制价格水平，并在留出的一半面板数据上评估因子符号。',
+        'takeaway': '五类回测假象将 30 日动量 IC 放大了八倍（−0.440 至 −0.054）；价格中性的样本外 IC 对非流动性（−0.072）、波动率（−0.069）和反转（−0.032）依然显著。',
+        'boundary': '回测关联，而非实盘执行。容量约为每个头寸 $100–200。组合策略的权重是在样本内选定的，且按日收盘价成交的假设忽略了日内滑点。',
+        'short': 'Polymarket 因子',
+        'fact': '非流动性样本外 IC −0.072',
+    },
+    'crypto-factors': {
+        'topic': '加密货币资金费率与持仓',
+        'title': '股票微观结构因子能否迁移到加密市场？',
+        'why': '加密市场提供公开的分钟级 K 线与永续合约数据。我检验源自一个 A 股微观结构研究系列的思路能否迁移到这个不同的市场。',
+        'finding': '多数因子无法迁移；资金费率与持仓类因子表现更稳健。',
+        'method': '我在 105 个币种上检验横截面因子，检查分样本与参数，在 OKX 上对比资金费率，并在发布后追踪复合组合。',
+        'takeaway': '资金费率（Sharpe +1.42）、散户持仓（+1.39）和低价振幅因子（+1.63）在 730 天面板中支撑了一个市场中性复合组合。这些已发布的多空 Sharpe 每边仅计入约 2.5 bp 成本，而非声明的 5 bp，因此在重新运行之前应视为上限。发布后的窗口期既有收益也有亏损。',
+        'boundary': '回测及样本外回测关联，而非实盘交易。以完成信号计算的那个收盘价成交，未考虑执行滞后或市场冲击；已发布的多空成本少计了一半。样本处于山寨币熊市，且 OKX 验证期较短。',
+        'short': '加密因子迁移',
+        'fact': '资金费率与持仓迁移效果最好',
+    },
+}
+
+
+CHARTS_ZH = {
+    # --- 01 CasualLab -------------------------------------------------------
+    'effect-recovery': {
+        'title': '模型未达到简单基准',
+        'subtitle': '效应估计误差 · 越低越好',
+        'caption': '定向模型的误差高于一个已知真实平均效应的常数基准。本检验不支持“该模型能可靠识别谁获益更多”的说法。',
+        'columns': ['估计量', 'RMSE'],
+    },
+    'policy-budget': {
+        'title': '预算相同，定向无优势',
+        'subtitle': '增量出行次数 · 八个留出模拟市场',
+        'caption': '在每个市场预算均为 1,000 的情况下，基于模型的策略平均带来 64.50 次额外出行，而均匀分配为 68.50 次。这些是模拟的策略结果，而非实地实验估计。',
+        'columns': ['分配规则', '平均增量出行次数'],
+    },
+    # --- 02 Macroeconomics --------------------------------------------------
+    'information-audit': {
+        'title': '事后信息经由两条途径进入',
+        'subtitle': '每种规则下审计 7,985 个特征单元格',
+        'caption': '严格的“截至当时”规则只使用当时已知的信息。固定掩码保留原始发布可得性，但引入了 5,464 个后续修订。不受限制的最新值还会引入 863 个未来发布。两项计数可能重叠；不得相加。',
+        'columns': ['信息规则', '未来发布单元格', '未来修订单元格'],
+    },
+    'gdp-ranking': {
+        'title': '全部六个 GDP 模型的排名均发生变化',
+        'subtitle': '可得性相同、数据修订不同 · 8 次最终留出预测 · 预测期限 0',
+        'caption': '在最终 GDP 留出样本中，当后续修订值替换原始值时，Elastic Net 从第四升至第一，AR(1) 从第一降至第二。预测变量值与评分目标均被修订，而发布可得性保持不变。八次预测（2024 年 7 月–2026 年 4 月）太少，不足以确立模型的普遍优越性。',
+        'columns': ['模型', '严格截至当时排名', '修订值固定掩码排名'],
+    },
+    # --- 03 RealEstate ------------------------------------------------------
+    'mortgage-model': {
+        'title': '调整后的关联仍为负',
+        'subtitle': '互补双对数模型 · 估计样本，2021–2023 年',
+        'caption': '在该模型中，利率差扩大一个百分点与条件风险降低 18.3%（1 − 0.817）相关。这是相对关联，而非月度概率下降 18.3 个百分点。图中未显示置信区间；这不是因果估计。',
+        'columns': ['模型', '利率差系数', '风险比', '贷款-月数'],
+    },
+    'mortgage-gap': {
+        'title': '样本呈现大致的利率差模式',
+        'subtitle': '未加权估计样本 · 2021–2023 年',
+        'caption': '每个点代表一个利率差分组，置于其平均利率差处。样本中退出的贷款占比偏高；这些未加权占比并非总体月度概率。下降模式中存在反转，且与上方的调整后模型不同。',
+        'columns': ['利率差分组', '平均利率差（pp）', '未加权样本退出占比（%）', '贷款-月数'],
+    },
+    # --- 04 TariffIncidence -------------------------------------------------
+    'tariff-windows': {
+        'title': '含关税成本上升；税前价值几乎不变',
+        'subtitle': '三个样本窗口中加征关税后的平均效应',
+        'caption': '在所有窗口中，税前效应都保持在 +0.025 对数点附近，而没有呈现供应商一侧的大幅降价。含关税效应保持在 +0.15 附近。单位价值是不完美的价格代理指标。',
+        'columns': ['窗口', '不含关税（对数点）', '含关税（对数点）'],
+    },
+    'tariff-event': {
+        'title': '分化出现在加征关税之后',
+        'subtitle': '堆叠事件研究 · 以从未受处理的产品为对照',
+        'caption': '细竖线表示报告的 95% 区间。被省略的参照月为 −3。税前价值未出现持续的抵消性下降；含关税价值在处理后上升。本图使用报告中经四舍五入的估计值。',
+        'columns': ['事件月', '不含关税', '置信区间下限', '置信区间上限', '含关税', '置信区间下限', '置信区间上限'],
+    },
+    # --- 05 Microstructure --------------------------------------------------
+    'trading-all-scenarios': {
+        'title': '144 个情景的毛优势',
+        'subtitle': '每个点代表一个费用与延迟情景 · 虚线标示固定的 4 bp 费用',
+        'caption': '每个点代表一个情景每单位换手的毛优势，按从低到高排序；144 个中有 110 个高于零，最佳达到 2.39 bp。虚线标示固定的 4 bp 吃单费用。相互重叠的情景不得相加。',
+        'columns': ['交易品种', '阶段', '预测期限', '决策延迟（事件数）', '下单延迟（事件数）', '毛优势（bp）'],
+    },
+    'trading-positive': {
+        'title': '每个预测期限上毛优势均为正',
+        'subtitle': '各预测期限 36 个情景中毛优势为正的情景数',
+        'caption': '每个预测期限上，36 个情景中至少有 22 个毛优势为正；在 100 个事件的预测期限上为 36 个中的 35 个。这只是一段四小时的探索性采集数据，并非对实盘盈利能力或跨日可靠性的检验。',
+        'columns': ['预测期限', '毛优势为正的情景数', '情景总数'],
+    },
+    # --- 06 EMFactorTiming --------------------------------------------------
+    'em-static-vs-timing': {
+        'title': '收缩均值的样本外 R² 胜过所有学习型择时模型',
+        'subtitle': '相对于未合并自身均值的样本外 R²（%）· 801,536 个国家-因子-月',
+        'caption': '相对于未合并的自身均值，每个模型的样本外 R² 均为正（+0.83% 至 +1.16%），但不做择时的区域收缩均值单独即可达到 +1.20%（t = 9.05）。以收缩均值为基准衡量，所有学习型模型的样本外 R² 均为负。',
+        'columns': ['模型 / 范围', '样本外 R²（相对自身均值，%）', '样本外 R²（相对收缩均值，%）', '净 Sharpe（20 bp）'],
+    },
+    'em-factor-themes': {
+        'title': '扣除换手成本后，收缩均值倾斜组合的净 Sharpe 领先',
+        'subtitle': '扣除 20 bp 换手成本后的年化 Sharpe 比率 · 2000–2025 年样本外',
+        'caption': '由于学习型择时规则每月换手率为 41%–61%，而收缩均值倾斜组合仅为 6.1%，收缩均值组合取得了最高的净 Sharpe（1.91），领先于静态等权（1.48）和 GBRT（1.26）。',
+        'columns': ['组合规则', '净 Sharpe（20 bp）', '月度换手率'],
+    },
+    # --- 07 PolymarketFactors -----------------------------------------------
+    'polymarket-factor-ic': {
+        'title': '控制价格水平后，非流动性、波动率与反转依然成立',
+        'subtitle': '样本外价格中性秩 IC · 54 个五日周期，覆盖 4,000 个市场',
+        'caption': '对 [1, p, p²] 取残差后，非流动性（PM-LIQ，IC = −0.072）、低波动率（PM-VOL，−0.069）、30 日反转（PM-MOM，−0.032）和距结算时间（PM-TTR，−0.028）在样本外仍具统计显著性。',
+        'columns': ['因子', '价格中性 IC（样本外）', '原始 Δp IC（样本外）', '解读'],
+    },
+    'polymarket-category-ic': {
+        'title': '五类回测假象将朴素动量 IC 放大八倍',
+        'subtitle': '逐步剔除假象各阶段的 30 日动量原始 IC',
+        'caption': '接近零的百分比收益、极端价格边界、同一根 K 线内的反弹、结算前漂移以及陈旧且不可执行的报价，夸大了表面上的 30 日反转 IC：原始 IC 从 −0.440 到 −0.054（价格中性为 −0.032）。',
+        'columns': ['清洗阶段', '原始 IC', '价格中性 IC'],
+    },
+    # --- 08 CryptoFactors ---------------------------------------------------
+    'crypto-factor-transfer': {
+        'title': '资金费率、散户持仓与低价振幅可迁移到加密市场',
+        'subtitle': '已发布的 730 天日度五分位多空 Sharpe（实际成本 ~2.5 bp/边，而非 5 bp）· 105 个币种',
+        'caption': '低价振幅（+1.63）、资金费率逆向套息（+1.42）和散户多空持仓（+1.39）在 730 天 Binance 面板与 OKX 交叉验证中均表现稳健，而横截面动量（−0.38）未能迁移。这些已发布 Sharpe 所依据的成本公式每边仅计入约 2.5 bp，而非声明的 5 bp；在重新运行之前，应将其视为上限。',
+        'columns': ['因子', '730 天多空 Sharpe', '审计结论'],
+    },
+    'crypto-postpub-composite': {
+        'title': '发布后的样本外窗口既有收益也有回撤',
+        'subtitle': '冻结的 3 因子复合组合在发布后 92 天（2026 年 6–8 月）内的收益（%）',
+        'caption': '在 2026 年 5 月截止日之后不重新拟合、进行样本外追踪，等权复合组合于 2026 年 6 月上涨 +4.57%，随后 7 月亏损 −6.93%、8 月亏损 −3.97%（累计 −6.55%），凸显其对市场状态的敏感性。',
+        'columns': ['发布后窗口', '净收益（%）', '最大回撤（%）'],
+    },
+}
+
+
+# MONITOR_ZH -- fragments of build_architecture_and_monitor_html().
+#
+# Values are HTML (same inline tags as the English literals; insert without esc()).
+# Templates use str.format; placeholder names and the English expression each replaces:
+#   {rel_prefix}           -> rel_prefix (function argument; '' or '../')
+#   {total_files:,}        -> EVIDENCE["portfolio"]["total_files"]
+#   {generated_at_utc}     -> esc(mon["generated_at_utc"])
+#   {rev_mtd:+.2f}         -> rev_mtd
+#   {rev_sep1:+.2f}        -> rev_sep1
+#   {rev_rec:+.2f}         -> rev_rec
+#   {inv_mtd:+.2f}         -> inv_mtd
+#   {mom_last4_str}        -> mom_last4_str
+#   {binance_settled_date} -> esc(cf["latest_binance_settled_date"])
+#   {okx_utc_date}         -> esc(cf["latest_okx_utc_date"])
+#   {us_trading_date}      -> esc(em["latest_us_trading_date"])
+#   {session_state}        -> MONITOR_ZH['em_state_live'] if em["latest_is_live"] else MONITOR_ZH['em_state_settled']
+#                             (English: " (Intraday Live)" / " (Settled Close)")
+#   {n_prereg}             -> len(prereg_rows_html)
+#   {em_first_day}         -> esc(em["day_headers"][0])
+#   {em_last_day}          -> esc(em["day_headers"][-1])
+# Literal hrefs in the English (GitHub repo, HF dataset, HF Space) are kept literally.
+# Link labels (link_*) are the anchor text only; their hrefs stay source_url(...) as in English.
+# Data-driven header labels (cf["recent_settled_label"], cf["recent_all_label"], cf["oct_label"],
+# em["recent_cum_label"], em["oct_label"], day headers) and table row names/categories come from
+# daily_trading_monitor.json and are not covered here.
+MONITOR_ZH = {
+    # --- Architecture section ----------------------------------------------
+    'arch_kicker': '统一的 monorepo 架构',
+    'arch_heading': '一套代码库。八项研究。<br>共享的统计严谨性。',
+    'arch_lead': '全部八个项目均整合在 <a href="https://github.com/YangXiaoShawn/open-economic-quant" style="color:var(--accent);font-weight:600">open-economic-quant</a> monorepo 中，共享一个核心计量经济与投资组合引擎（<code>oeq-core v0.2.0</code>）以及自动化 CI 验证。',
+
+    'layer1_kicker': '第 01 层 · 共享引擎',
+    'layer1_heading': '<code>oeq-core v0.2.0</code> 基础设施',
+    'layer1_lead': '集中化的统计与投资组合基础组件，供各子项目导入，单元测试覆盖率 100%：',
+    'layer1_li_shrinkage': '<strong>收缩与协方差：</strong>经验贝叶斯自适应横截面收缩，以及 Ledoit-Wolf 协方差正则化。',
+    'layer1_li_inference': '<strong>统计推断与多重检验：</strong>Newey-West HAC t 统计量、Politis-Romano 平稳自助法、White 现实检验（Reality Check），以及紧缩 Sharpe 比率（Deflated Sharpe Ratio，DSR）。',
+    'layer1_li_execution': '<strong>执行缺口：</strong>换手抑制权重、盈亏平衡费率求解器，以及 Almgren-Chriss 平方根市场冲击。',
+
+    'layer2_kicker': '第 02 层 · 八个子项目',
+    'layer2_heading': '三大研究支柱',
+    'layer2_lead': '标准化的 <code>pyproject.toml</code> + <code>src/</code> 包结构，含 48 个规范的数据与报告产物：',
+    'layer2_li_causal': '<strong>因果与政策（01–04）：</strong><a href="{rel_prefix}projects/casuallab/">CasualLab</a>、<a href="{rel_prefix}projects/macroeconomics/">Macroeconomics</a>、<a href="{rel_prefix}projects/realestate/">RealEstate</a>、<a href="{rel_prefix}projects/tariff-incidence/">TariffIncidence</a>。',  # {rel_prefix} = rel_prefix
+    'layer2_li_micro': '<strong>微观结构与预测（05、07）：</strong><a href="{rel_prefix}projects/microstructure/">Microstructure</a>（144 个 L2 延迟情景）、<a href="{rel_prefix}projects/polymarket-factors/">PolymarketFactors</a>（4,000 个市场）。',  # {rel_prefix} = rel_prefix
+    'layer2_li_live': '<strong>实时追踪的因子择时（06、08）：</strong><a href="{rel_prefix}projects/em-factor-timing/">EMFactorTiming</a>（22 个新兴市场国家与 49 只 ETF）、<a href="{rel_prefix}projects/crypto-factors/">CryptoFactors</a>（105 个永续合约）。',  # {rel_prefix} = rel_prefix
+
+    'layer3_kicker': '第 03 层 · 实时验证',
+    'layer3_heading': '自动同步与压力审计',
+    'layer3_lead': '每次更新都会在 GitHub 与 Hugging Face 上运行 <code>verify_monorepo.py</code> 和 <code>sync_ecosystem.py</code>：',
+    'layer3_li_audit': '<strong>4 部分实盘就绪审计：</strong>执行延迟（0m / 1m / 5m / 1h / 24h）、贴近现实的 24 个永续合约空头对冲（含 8h 资金费率）、容量压力测试（$10k–$5M），以及交易前异常报价（bad print）防护。',
+    'layer3_li_repro': '<strong>公开可复现：</strong>固定版本的 <a href="https://huggingface.co/datasets/ShawnChamberlain/open-economic-quant-research-data">HF Dataset</a>（{total_files:,} 个文件）与 <a href="https://huggingface.co/spaces/ShawnChamberlain/open-economic-quant-research-observatory">HF Space</a>。',  # {total_files} = EVIDENCE["portfolio"]["total_files"]
+
+    # --- Daily monitor: heading --------------------------------------------
+    'mon_kicker': '实时样本外监测 · 更新于 {generated_at_utc}',  # {generated_at_utc} = esc(mon["generated_at_utc"])
+    'mon_heading': '逐日交易结果。',
+    'mon_lead': '逐日追踪的已实现样本外收益，覆盖 105 个加密永续合约（Binance Vision + OKX UTC）和 49 只美国上市的新兴/发达市场 ETF。',
+
+    # --- Daily monitor: KPI cards ------------------------------------------
+    'kpi_prodb_label': '加密交付策略 · 产品 B',
+    'kpi_prodb_value': '+28.41%',
+    'kpi_prodb_note': '537 天净收益（Sharpe +0.81），条件为贴近现实的 24 个永续合约空头对冲、8h 资金费率与 1 分钟延迟（容量 $500k–$1M）',
+    'kpi_rev_label': '加密高成交量反转',
+    'kpi_rev_value': '{rev_mtd:+.2f}%',
+    'kpi_rev_note': '2026 年 10 月月初至今净收益（自 9 月 1 日起 {rev_sep1:+.2f}%），最近 7 个已结算日（10 月 21–27 日）为 {rev_rec:+.2f}%',
+    'kpi_em_tilt_label': '新兴市场收缩因子倾斜',
+    'kpi_em_tilt_value': '517–1,720 bp',
+    'kpi_em_tilt_note': '2026 年样本外的盈亏平衡交易成本（2026 年初至今可交易 ETF 超额收益 +1.98%，EEM 为 −5.71%）',
+    'kpi_inv_label': '新兴市场保守投资',
+    'kpi_inv_value': '{inv_mtd:+.2f}%',
+    'kpi_inv_note': '2026 年 10 月月初至今价差收益（IWD − IWF），在 10 月 22 日股市抛售期间提供 +3.09% 的危机 alpha',
+
+    # --- Daily monitor: block 01 CryptoFactors -----------------------------
+    'cf_block_heading': '01 · CryptoFactors 逐日已实现净收益（105 个币种，UTC 日）',
+    'cf_block_status': 'Binance 已结算：{binance_settled_date} · OKX UTC：{okx_utc_date}',  # {binance_settled_date} = esc(cf["latest_binance_settled_date"]); {okx_utc_date} = esc(cf["latest_okx_utc_date"])
+    'cf_note': '每一列报告该 UTC 日实现的净收益，信号形成于前一个 00:00 UTC 收盘（单因子已扣除 10 bp 往返成本，产品 B 已扣除 15 bp 每周再平衡成本，并计入 8h 永续合约资金费率）。在 10 月 22–25 日的去杠杆抛售中（Big-24 等权 −7.70%），<strong>低价振幅</strong>在连续四个正收益日中上涨 +7.73%，<strong>产品 B Beta 对冲</strong>在 10 月 22 日暴跌日上涨 +1.52%；在 10 月 26–27 日的空头挤压中，<strong>主动买入 / 大单 OFI</strong> 和 <strong>高成交量反转</strong>领先。',
+    'th_strategy': '策略 / 因子 / 基准',
+    'th_type': '类型',
+    'th_since_sep29': '自 9 月 29 日起',
+    'th_since_sep01': '自 9 月 1 日起',
+
+    # Pre-registered 2026-10-23 signal book (<details>)
+    'prereg_summary': '逐日查看预注册的 2026-10-23 固定持仓信号簿（{n_prereg} 个 UTC 日）',  # {n_prereg} = len(prereg_rows_html)
+    'prereg_book_cell': '冻结的 2026-10-23 信号簿',  # literal table cell 'Frozen 2026-10-23 Book'
+    'th_utc_date': 'UTC 日期',
+    'th_book': '信号簿',
+    'th_btc': 'BTC',
+    'th_eth': 'ETH',
+    'th_big24_ew': 'Big-24 等权',
+    'th_wide105_ew': 'Wide-105 等权',
+    'th_prodb_long8': '产品 B 做多前 8',
+    'th_prodb_mkt_neutral': '产品 B 市场中性',
+    'th_prodb_top8_bot5': '产品 B 前 8 减后 5',
+    'th_retail_ls': '散户多空',
+    'th_funding_ls': '资金费率多空',
+    'th_low_price_range_ls': '低价振幅多空',
+    'th_reversal_ls': '反转多空',
+
+    'link_cf_csv': '下载 CryptoFactors 逐日 CSV ↗',
+    'link_cf_audit': '阅读实盘就绪压力审计 ↗',
+
+    # --- Daily monitor: block 02 EMFactorTiming ----------------------------
+    'em_block_heading': '02 · EMFactorTiming 逐日已实现收益（49 只美国上市新兴/发达市场 ETF）',
+    'em_block_status': '最新美国交易时段：{us_trading_date}{session_state}',  # {us_trading_date} = esc(em["latest_us_trading_date"]); {session_state} = em_state_live / em_state_settled
+    'em_state_live': '（盘中实时）',  # English ' (Intraday Live)'
+    'em_state_settled': '（已结算收盘）',  # English ' (Settled Close)'
+    'em_note': '涵盖 7 个可交易的全球/新兴市场风格因子、2 个复合择时组合和 21 只 MSCI 新兴市场国家 ETF 的每日因子价差与国家 ETF 收益。10 月 22 日（星期四），EEM 下跌 −2.91%、SPY 下跌 −1.18%，全部六个基本面/防御型风格因子均上涨（<strong>投资</strong> +3.09%，<strong>低风险</strong> +1.65%，<strong>价值</strong> +1.03%，<strong>收缩倾斜</strong> +1.27%）；10 月 23–28 日，<strong>动量</strong>连续四个交易日反弹（{mom_last4_str}）。',  # {mom_last4_str} = mom_last4_str
+    'th_factor_spread': '因子价差 / 择时组合 / 基准',
+    'th_category': '类别',
+    'th_ytd_2026': '2026 年初至今',
+
+    # EM 21 country ETFs (<details>)
+    'cty_summary': '逐日查看全部 21 只 MSCI 新兴市场国家 ETF（{em_first_day} 至 {em_last_day}）',  # {em_first_day} = esc(em["day_headers"][0]); {em_last_day} = esc(em["day_headers"][-1])
+    'th_country_etf': '国家 ETF',
+    'th_universe': '标的池',
+    'badge_msci_em_country': 'MSCI 新兴市场国家',  # literal badge 'MSCI EM Country'
+
+    'link_em_csv': '下载 EMFactorTiming 逐日 CSV ↗',
+    'link_em_audit': '阅读新兴市场实盘就绪审计 ↗',
+}

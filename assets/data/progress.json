@@ -1,0 +1,1489 @@
+{
+  "finance_os": {
+    "capabilities": [
+      {
+        "label": {
+          "en": "Eight-step portfolio builder",
+          "zh": "八步组合构建"
+        },
+        "summary": {
+          "en": "Market, style, factors, themes, institutions, direct picks, event positions, and return and volatility targeting.",
+          "zh": "市场、风格、因子、话题、机构、直接选股、事件仓，以及收益率与波动率管理。"
+        }
+      },
+      {
+        "label": {
+          "en": "Two-tier universe",
+          "zh": "两层标的体系"
+        },
+        "summary": {
+          "en": "About 250 curated instruments with three years of history, and about 33,000 instruments in the live full-market universe.",
+          "zh": "约 250 个带三年历史的精选标的，以及约 33,000 个全市场实时标的。"
+        }
+      },
+      {
+        "label": {
+          "en": "Factors and themes",
+          "zh": "因子与话题"
+        },
+        "summary": {
+          "en": "17 factors and 15 cross-market theme baskets for scoring and screening.",
+          "zh": "17 个因子与 15 个跨市场主题篮子，用于打分与筛选。"
+        }
+      },
+      {
+        "label": {
+          "en": "Institutional holdings",
+          "zh": "机构持仓"
+        },
+        "summary": {
+          "en": "Latest SEC 13F filings from 16 institutions, plus ARK daily holdings.",
+          "zh": "16 家机构的 SEC 13F 最新披露，以及 ARK 每日持仓。"
+        }
+      },
+      {
+        "label": {
+          "en": "Event positions",
+          "zh": "事件仓"
+        },
+        "summary": {
+          "en": "Prediction-market binary contracts held as small positions, with user-supplied probabilities and Kelly sizing.",
+          "zh": "把预测市场二元合约作为小比例仓位，可填入自己的概率判断并给出凯利仓位。"
+        }
+      },
+      {
+        "label": {
+          "en": "Risk and compliance",
+          "zh": "风控与合规"
+        },
+        "summary": {
+          "en": "Risk contribution, efficient frontier, historical simulation, suitability assessment, pre-trade compliance checks and an audit trail.",
+          "zh": "风险贡献、有效前沿、历史模拟、适当性评估、交易前合规检查与审计留痕。"
+        }
+      },
+      {
+        "label": {
+          "en": "Operational reliability",
+          "zh": "运行保障"
+        },
+        "summary": {
+          "en": "State backup and restore, run history, alerts, daily health checks, and deployment gated by tests.",
+          "zh": "状态备份与恢复、运行历史、告警、每日巡检，以及测试把关的自动部署。"
+        }
+      },
+      {
+        "label": {
+          "en": "In-house research integration",
+          "zh": "自有研究接入"
+        },
+        "summary": {
+          "en": "Compact indexes of the owner's research libraries and replication results, and daily signal recomputation for in-house strategies that stops on any failure.",
+          "zh": "接入自有研究库与复现成果的精简索引；自有策略每日重算信号，任何环节失败即停止。"
+        }
+      }
+    ],
+    "disclaimer": {
+      "en": "For research reference only; not investment advice. All fills and net asset values are simulated.",
+      "zh": "所有内容仅供研究参考，不构成投资建议。成交与净值均为模拟。"
+    },
+    "metrics": [
+      {
+        "detail": {
+          "en": "Current release",
+          "zh": "当前版本"
+        },
+        "label": {
+          "en": "Version",
+          "zh": "版本"
+        },
+        "value": "v0.5"
+      },
+      {
+        "detail": {
+          "en": "A-shares, US equities, other major markets, emerging markets, crypto and prediction markets",
+          "zh": "A股、美股、其他主要市场、新兴市场、加密资产与预测市场"
+        },
+        "label": {
+          "en": "Market groups covered",
+          "zh": "覆盖市场类别"
+        },
+        "value": "6"
+      },
+      {
+        "detail": {
+          "en": "Plus a curated core pool of about 250 with three years of history",
+          "zh": "另有约 250 个带三年历史的精选核心池标的"
+        },
+        "label": {
+          "en": "Instruments in the full-market universe",
+          "zh": "全市场标的"
+        },
+        "value": "~33,000"
+      },
+      {
+        "detail": {
+          "en": "11 of them approximated on the full-market cross-section",
+          "zh": "其中 11 个可在全市场截面上近似计算"
+        },
+        "label": {
+          "en": "Factors",
+          "zh": "因子"
+        },
+        "value": "17"
+      },
+      {
+        "detail": {
+          "en": "Used for screening and portfolio tilts",
+          "zh": "用于选股与组合倾斜"
+        },
+        "label": {
+          "en": "Cross-market theme baskets",
+          "zh": "跨市场主题篮子"
+        },
+        "value": "15"
+      },
+      {
+        "detail": {
+          "en": "Latest quarterly SEC filings, plus ARK daily holdings",
+          "zh": "SEC 最新季度披露，另含 ARK 每日持仓"
+        },
+        "label": {
+          "en": "Institutions tracked via 13F filings",
+          "zh": "13F 披露跟踪机构"
+        },
+        "value": "16"
+      },
+      {
+        "detail": {
+          "en": "Across 8 sections; 11 more planned",
+          "zh": "分布于 8 大板块；另有 11 个规划中"
+        },
+        "label": {
+          "en": "Modules ready",
+          "zh": "已上线模块"
+        },
+        "value": "32 / 43"
+      }
+    ],
+    "milestones": [
+      {
+        "date": "2026-12-03",
+        "label": {
+          "en": "Version 0.5.0: state backup and restore, run history, alerts, health checks, tests and CI",
+          "zh": "0.5.0 版：状态备份与恢复、运行历史、告警、巡检、测试与 CI"
+        },
+        "status": "done"
+      },
+      {
+        "date": "2026-12-03",
+        "label": {
+          "en": "Planned in the current release: 11 modules, including a financial calendar, alternative data, AI research Q&A, scheduled rebalancing and risk alerts; any live-trading channel only after separate authorisation and compliance review",
+          "zh": "当前版本已规划模块 11 个，包括财经日历、另类数据、AI 研究问答、定时调仓与风控预警；实盘通道须单独授权并经合规审查"
+        },
+        "status": "planned"
+      }
+    ],
+    "progress": [
+      {
+        "done": 32,
+        "label": {
+          "en": "Platform modules ready",
+          "zh": "平台模块上线"
+        },
+        "total": 43,
+        "unit": {
+          "en": "modules",
+          "zh": "个"
+        }
+      }
+    ],
+    "streams": [
+      {
+        "id": "portal",
+        "label": {
+          "en": "Information portal",
+          "zh": "信息门户"
+        },
+        "metrics": [
+          {
+            "label": {
+              "en": "Modules ready",
+              "zh": "已上线模块"
+            },
+            "value": "5"
+          },
+          {
+            "label": {
+              "en": "Modules planned",
+              "zh": "规划中模块"
+            },
+            "value": "1"
+          }
+        ],
+        "status": "active",
+        "summary": {
+          "en": "Cross-market quotes, theme heat, prediction markets and news in one place.",
+          "zh": "跨市场行情、话题热度、预测市场与资讯的统一入口。"
+        },
+        "updated": "2026-12-03"
+      },
+      {
+        "id": "data",
+        "label": {
+          "en": "Data",
+          "zh": "数据库"
+        },
+        "metrics": [
+          {
+            "label": {
+              "en": "Modules ready",
+              "zh": "已上线模块"
+            },
+            "value": "5"
+          },
+          {
+            "label": {
+              "en": "Modules planned",
+              "zh": "规划中模块"
+            },
+            "value": "1"
+          }
+        ],
+        "status": "active",
+        "summary": {
+          "en": "Instrument master data, live quotes, fundamentals and connectors for one's own data.",
+          "zh": "资产主数据、行情、基本面与自有数据接入。"
+        },
+        "updated": "2026-12-03"
+      },
+      {
+        "id": "research",
+        "label": {
+          "en": "Research library",
+          "zh": "研究库"
+        },
+        "metrics": [
+          {
+            "label": {
+              "en": "Modules ready",
+              "zh": "已上线模块"
+            },
+            "value": "5"
+          },
+          {
+            "label": {
+              "en": "Modules planned",
+              "zh": "规划中模块"
+            },
+            "value": "1"
+          }
+        ],
+        "status": "active",
+        "summary": {
+          "en": "Research documents, factor tests and methodology notes.",
+          "zh": "研究文档、因子检验与方法论沉淀。"
+        },
+        "updated": "2026-12-03"
+      },
+      {
+        "id": "strategy",
+        "label": {
+          "en": "Strategy library",
+          "zh": "策略库"
+        },
+        "metrics": [
+          {
+            "label": {
+              "en": "Modules ready",
+              "zh": "已上线模块"
+            },
+            "value": "4"
+          },
+          {
+            "label": {
+              "en": "Modules planned",
+              "zh": "规划中模块"
+            },
+            "value": "1"
+          }
+        ],
+        "status": "active",
+        "summary": {
+          "en": "Strategy templates, saved portfolios and in-house strategy integration.",
+          "zh": "策略模板、已保存组合与自有策略接入。"
+        },
+        "updated": "2026-12-03"
+      },
+      {
+        "id": "terminal",
+        "label": {
+          "en": "Trading terminal",
+          "zh": "交易终端"
+        },
+        "metrics": [
+          {
+            "label": {
+              "en": "Modules ready",
+              "zh": "已上线模块"
+            },
+            "value": "3"
+          },
+          {
+            "label": {
+              "en": "Modules planned",
+              "zh": "规划中模块"
+            },
+            "value": "2"
+          }
+        ],
+        "status": "active",
+        "summary": {
+          "en": "Portfolio construction, paper trading and rebalancing.",
+          "zh": "组合构建、模拟交易与再平衡。"
+        },
+        "updated": "2026-12-03"
+      },
+      {
+        "id": "support",
+        "label": {
+          "en": "Customer support",
+          "zh": "客服体系"
+        },
+        "metrics": [
+          {
+            "label": {
+              "en": "Modules ready",
+              "zh": "已上线模块"
+            },
+            "value": "2"
+          },
+          {
+            "label": {
+              "en": "Modules planned",
+              "zh": "规划中模块"
+            },
+            "value": "2"
+          }
+        ],
+        "status": "active",
+        "summary": {
+          "en": "Help centre and ticket workflow.",
+          "zh": "帮助中心与工单流转。"
+        },
+        "updated": "2026-12-03"
+      },
+      {
+        "id": "marketing",
+        "label": {
+          "en": "Marketing",
+          "zh": "营销体系"
+        },
+        "metrics": [
+          {
+            "label": {
+              "en": "Modules ready",
+              "zh": "已上线模块"
+            },
+            "value": "3"
+          },
+          {
+            "label": {
+              "en": "Modules planned",
+              "zh": "规划中模块"
+            },
+            "value": "2"
+          }
+        ],
+        "status": "active",
+        "summary": {
+          "en": "Product page, lead management and content distribution.",
+          "zh": "产品介绍、线索管理与内容分发。"
+        },
+        "updated": "2026-12-03"
+      },
+      {
+        "id": "compliance",
+        "label": {
+          "en": "Compliance",
+          "zh": "合规"
+        },
+        "metrics": [
+          {
+            "label": {
+              "en": "Modules ready",
+              "zh": "已上线模块"
+            },
+            "value": "5"
+          },
+          {
+            "label": {
+              "en": "Modules planned",
+              "zh": "规划中模块"
+            },
+            "value": "1"
+          }
+        ],
+        "status": "active",
+        "summary": {
+          "en": "Risk disclosure, suitability, pre-trade checks and audit trail.",
+          "zh": "风险揭示、适当性、交易前检查与留痕。"
+        },
+        "updated": "2026-12-03"
+      }
+    ],
+    "summary": {
+      "en": "A research and portfolio engine spanning 6 market groups, combining live full-market quotes, disclosed institutional holdings, academic search and in-house research.",
+      "zh": "覆盖 6 类市场的投研与组合引擎，集实时全市场行情、真实机构持仓披露、学术研究检索与自有研究于一体。"
+    },
+    "updated": "2026-12-03",
+    "version": "v0.5"
+  },
+  "generated_at": "2026-12-12",
+  "research_bank": {
+    "metrics": [
+      {
+        "detail": {
+          "en": "50 original papers, 69 top-five-journal modules and 18 candidates",
+          "zh": "原有 50 篇、五大期刊复现模块 69 篇、候选 18 篇"
+        },
+        "label": {
+          "en": "Papers in the core catalogue",
+          "zh": "核心目录论文"
+        },
+        "value": "137"
+      },
+      {
+        "detail": {
+          "en": "50 earlier papers brought up to the current standard plus 250 sampled from six finance journals (2016–2025)",
+          "zh": "50 篇既有论文按现行标准补齐，另从六大金融期刊（2016–2025）分层抽样 250 篇"
+        },
+        "label": {
+          "en": "Round-one papers",
+          "zh": "首轮论文"
+        },
+        "value": "300"
+      },
+      {
+        "detail": {
+          "en": "Every research layer and quality check done; the final review is held until the round ends",
+          "zh": "各研究层与质量检查均已完成；终审在首轮结束后统一进行"
+        },
+        "label": {
+          "en": "Round-one dossiers complete",
+          "zh": "首轮完整档案"
+        },
+        "value": "77"
+      },
+      {
+        "detail": {
+          "en": "From the merged project's central ledger; not yet re-certified under the bank's current quality gates",
+          "zh": "取自并入项目的中央账本，尚未按本库现行质量门重新核定"
+        },
+        "label": {
+          "en": "Top-five-journal modules with executed results",
+          "zh": "已有实际执行结果的五大期刊模块"
+        },
+        "value": "65"
+      },
+      {
+        "detail": {
+          "en": "Counted as complete in the same ledger",
+          "zh": "同一账本中计为完成"
+        },
+        "label": {
+          "en": "Main conclusions reproduced (scoped)",
+          "zh": "主要结论复现（限定范围）"
+        },
+        "value": "50"
+      },
+      {
+        "detail": {
+          "en": "Same ledger",
+          "zh": "同一账本口径"
+        },
+        "label": {
+          "en": "Full-paper replications",
+          "zh": "全文复现"
+        },
+        "value": "6"
+      },
+      {
+        "detail": {
+          "en": "Long-run scope beyond round one",
+          "zh": "首轮之后的长期范围"
+        },
+        "label": {
+          "en": "Finance six-journal catalogue, 2016–2025",
+          "zh": "金融六刊目录（2016–2025）"
+        },
+        "value": "5,824"
+      },
+      {
+        "detail": {
+          "en": "Shared replication bank, main branch",
+          "zh": "复现库主分支"
+        },
+        "label": {
+          "en": "Commits in the last 30 days",
+          "zh": "近 30 天提交"
+        },
+        "value": "1,401"
+      }
+    ],
+    "milestones": [
+      {
+        "date": "2026-10-15",
+        "label": {
+          "en": "Top-five-journal replication project imported into the bank",
+          "zh": "五大期刊复现项目导入复现库"
+        },
+        "status": "done"
+      },
+      {
+        "date": "2026-10-24",
+        "label": {
+          "en": "Merged paper by paper into a 137-paper core catalogue",
+          "zh": "逐篇并入，核心目录扩至 137 篇"
+        },
+        "status": "done"
+      },
+      {
+        "date": "2026-11-03",
+        "label": {
+          "en": "Finance six-journal catalogue compiled and the round-one sample drawn",
+          "zh": "建成金融六刊目录并完成首轮抽样"
+        },
+        "status": "done"
+      },
+      {
+        "date": "2026-11-18",
+        "label": {
+          "en": "Research-report stream audited; template-generated modules reset to “not reproduced”",
+          "zh": "研报复现分支全面核查，模板生成的模块统一改记为“未复现”"
+        },
+        "status": "done"
+      },
+      {
+        "date": "2026-11-23",
+        "label": {
+          "en": "Macro and trade streams: original sources and full texts verified in batches",
+          "zh": "宏观与贸易分支：分批核实原文与全文来源"
+        },
+        "status": "done"
+      },
+      {
+        "date": "2026-12-07",
+        "label": {
+          "en": "Research-report stream: data cache restored, earlier backtests re-run and model papers retrained",
+          "zh": "研报复现分支：恢复数据缓存，重跑既有回测并重新训练模型类论文"
+        },
+        "status": "done"
+      },
+      {
+        "date": "2026-11-03",
+        "label": {
+          "en": "Round one under way since this date: 300 papers taken to full research dossiers",
+          "zh": "首轮自该日起进行：300 篇论文逐篇建立完整研究档案"
+        },
+        "status": "active"
+      },
+      {
+        "date": "2026-11-03",
+        "label": {
+          "en": "Planned (recorded on this date, no fixed deadline): a unified final review after round one, then later rounds covering the imported top-five modules and more years and journals",
+          "zh": "规划（该日写入，不设截止日）：首轮结束后统一终审，后续轮次纳入已导入的五大期刊模块并扩展年份与期刊"
+        },
+        "status": "planned"
+      }
+    ],
+    "progress": [
+      {
+        "done": 77,
+        "label": {
+          "en": "Round one: complete research dossiers",
+          "zh": "首轮：完整研究档案"
+        },
+        "total": 300,
+        "unit": {
+          "en": "papers",
+          "zh": "篇"
+        }
+      },
+      {
+        "done": 126,
+        "label": {
+          "en": "Round one: original-paper replication layer",
+          "zh": "首轮：原文复现层"
+        },
+        "total": 300,
+        "unit": {
+          "en": "papers",
+          "zh": "篇"
+        }
+      },
+      {
+        "done": 65,
+        "label": {
+          "en": "Top-five-journal modules with executed results",
+          "zh": "五大期刊模块：已有执行结果"
+        },
+        "total": 69,
+        "unit": {
+          "en": "modules",
+          "zh": "篇"
+        }
+      },
+      {
+        "done": 50,
+        "label": {
+          "en": "Top-five-journal modules with main conclusions reproduced",
+          "zh": "五大期刊模块：主要结论已复现"
+        },
+        "total": 69,
+        "unit": {
+          "en": "modules",
+          "zh": "篇"
+        }
+      }
+    ],
+    "streams": [
+      {
+        "id": "a-share-research-reports",
+        "label": {
+          "en": "A-share financial engineering replication",
+          "zh": "A股金融工程研报复现"
+        },
+        "metrics": [
+          {
+            "detail": {
+              "en": "Each module records page-level figures from the original report",
+              "zh": "逐篇模块注明原文页码与印刷数字"
+            },
+            "label": {
+              "en": "Reports with real-data backtests",
+              "zh": "已有真实行情回测的研报"
+            },
+            "value": "836"
+          },
+          {
+            "detail": {
+              "en": "Non-model papers re-run on the restored data cache; 67 model papers retrained separately",
+              "zh": "非模型类论文在恢复的数据缓存上重跑；另有 67 篇模型类论文单独重训"
+            },
+            "label": {
+              "en": "Re-runs matching stored results",
+              "zh": "重跑与已存结果一致"
+            },
+            "value": "612 / 769"
+          },
+          {
+            "detail": {
+              "en": "Main branch",
+              "zh": "主分支"
+            },
+            "label": {
+              "en": "Commits in the last 30 days",
+              "zh": "近 30 天提交"
+            },
+            "value": "281"
+          }
+        ],
+        "status": "active",
+        "summary": {
+          "en": "Replicating Chinese brokerage financial-engineering research reports (2011–2026) against their printed results; the current focus is re-verifying reports that already have real-data backtests.",
+          "zh": "逐篇对照原文复现国内券商金融工程研报（2011–2026）；当前主线是核验已有真实行情回测的篇目。"
+        },
+        "updated": "2026-12-07"
+      },
+      {
+        "id": "international-trade",
+        "label": {
+          "en": "International trade literature and replication",
+          "zh": "国际贸易文献与复现"
+        },
+        "metrics": [
+          {
+            "detail": {
+              "en": "Harvested from open scholarly sources and de-duplicated",
+              "zh": "多源公开学术数据采集并去重"
+            },
+            "label": {
+              "en": "Literature records",
+              "zh": "文献记录"
+            },
+            "value": "724,237"
+          },
+          {
+            "detail": {
+              "en": "Audited against page-cited figures; includes partial modules and earlier-standard modules awaiting rework",
+              "zh": "对照原文页码与数字审查；含部分完成及待按新标准返工的模块"
+            },
+            "label": {
+              "en": "Paper-level reproduction modules",
+              "zh": "逐篇复现模块"
+            },
+            "value": "59"
+          },
+          {
+            "detail": {
+              "en": "Ordered by open full text, topic match and citations",
+              "zh": "按开放全文、主题匹配与被引次数排序"
+            },
+            "label": {
+              "en": "Papers in the reproduction queue",
+              "zh": "复现工作队列"
+            },
+            "value": "86,034"
+          },
+          {
+            "detail": {
+              "en": "Main branch",
+              "zh": "主分支"
+            },
+            "label": {
+              "en": "Commits in the last 30 days",
+              "zh": "近 30 天提交"
+            },
+            "value": "24"
+          }
+        ],
+        "status": "active",
+        "summary": {
+          "en": "A large international-trade literature corpus with full-text resolution, and paper-by-paper reproductions audited against the original text.",
+          "zh": "国际贸易文献全量库与原文解析，并逐篇对照原文开展可审计的复现。"
+        },
+        "updated": "2026-12-09"
+      },
+      {
+        "id": "market-microstructure",
+        "label": {
+          "en": "Market microstructure and high-frequency trading",
+          "zh": "市场微观结构与高频交易"
+        },
+        "metrics": [
+          {
+            "detail": {
+              "en": "35 at result level and 13 at method level; the rest documented as not reproducible",
+              "zh": "结果级 35 篇、方法级 13 篇；其余逐篇记录无法复现的原因"
+            },
+            "label": {
+              "en": "Most-cited papers reproduced against the original",
+              "zh": "高被引论文对照原文复现"
+            },
+            "value": "48 / 100"
+          },
+          {
+            "detail": {
+              "en": "Not yet de-duplicated",
+              "zh": "尚未去重清理"
+            },
+            "label": {
+              "en": "Bibliography entries",
+              "zh": "书目条目"
+            },
+            "value": "34,631"
+          },
+          {
+            "detail": {
+              "en": "Main branch",
+              "zh": "主分支"
+            },
+            "label": {
+              "en": "Commits in the last 30 days",
+              "zh": "近 30 天提交"
+            },
+            "value": "88"
+          }
+        ],
+        "status": "active",
+        "summary": {
+          "en": "A bibliography of market-microstructure research, with the most-cited papers reproduced one by one against the original text.",
+          "zh": "市场微观结构文献书目，并对高被引论文逐篇对照原文复现。"
+        },
+        "updated": "2026-12-09"
+      },
+      {
+        "id": "macroeconomics",
+        "label": {
+          "en": "Macroeconomics literature and replication",
+          "zh": "宏观经济学文献与复现"
+        },
+        "metrics": [
+          {
+            "detail": {
+              "en": "Out of 482 downloadable replication packages located",
+              "zh": "已定位可下载复现包 482 个"
+            },
+            "label": {
+              "en": "Papers recomputed from public replication packages",
+              "zh": "利用公开复现包重算的论文"
+            },
+            "value": "48"
+          },
+          {
+            "detail": {
+              "en": "De-duplicated across open scholarly sources",
+              "zh": "多源公开学术数据去重后"
+            },
+            "label": {
+              "en": "Literature records",
+              "zh": "文献记录"
+            },
+            "value": "184,682"
+          },
+          {
+            "detail": {
+              "en": "Main branch",
+              "zh": "主分支"
+            },
+            "label": {
+              "en": "Commits in the last 30 days",
+              "zh": "近 30 天提交"
+            },
+            "value": "44"
+          }
+        ],
+        "status": "active",
+        "summary": {
+          "en": "A global macroeconomics and monetary-economics literature corpus, with results recomputed from public replication packages.",
+          "zh": "全球宏观与货币经济学文献库，并利用公开复现包逐篇重算可核对的结果。"
+        },
+        "updated": "2026-12-09"
+      },
+      {
+        "id": "mathematical-economics",
+        "label": {
+          "en": "Mathematical economics working papers",
+          "zh": "数理经济学工作论文"
+        },
+        "metrics": [
+          {
+            "detail": {
+              "en": "Each with code, tests and verification records",
+              "zh": "每篇含代码、测试与核验记录"
+            },
+            "label": {
+              "en": "Working papers",
+              "zh": "工作论文"
+            },
+            "value": "6"
+          },
+          {
+            "detail": {
+              "en": "Main branch",
+              "zh": "主分支"
+            },
+            "label": {
+              "en": "Commits in the last 30 days",
+              "zh": "近 30 天提交"
+            },
+            "value": "119"
+          }
+        ],
+        "status": "active",
+        "summary": {
+          "en": "Working papers in mathematical economics, each with installable code, unit tests, replication scripts and verification records, plus formal proof checks in Lean.",
+          "zh": "数理经济学工作论文，每篇配有可安装代码、单元测试、复现脚本与核验记录，并附 Lean 形式化证明检查。"
+        },
+        "updated": "2026-12-09"
+      }
+    ],
+    "summary": {
+      "en": "A shared economics and finance replication bank: a 137-paper core catalogue, with a first round of 300 finance-journal papers being worked up into full research dossiers.",
+      "zh": "经济学与金融学论文复现库：核心目录 137 篇，首轮 300 篇金融期刊论文正逐篇建立完整研究档案。"
+    },
+    "updated": "2026-12-09"
+  },
+  "trove_quant": {
+    "metrics": [
+      {
+        "detail": {
+          "en": "31 archived after consolidation",
+          "zh": "整合后已归档 31 个"
+        },
+        "label": {
+          "en": "Repositories",
+          "zh": "仓库"
+        },
+        "value": "43"
+      },
+      {
+        "detail": {
+          "en": "Grouped from repository names and descriptions",
+          "zh": "依据仓库名称与描述归类"
+        },
+        "label": {
+          "en": "Strategy families",
+          "zh": "策略类别"
+        },
+        "value": "12"
+      },
+      {
+        "detail": {
+          "en": "Not archived and pushed within the window",
+          "zh": "未归档且窗口内有推送"
+        },
+        "label": {
+          "en": "Active in the last 30 days",
+          "zh": "近 30 天活跃"
+        },
+        "value": "4"
+      },
+      {
+        "detail": {
+          "en": "Most recent push across the organisation",
+          "zh": "组织内最近一次推送"
+        },
+        "label": {
+          "en": "Latest update",
+          "zh": "最近更新"
+        },
+        "value": "2026-12-05"
+      },
+      {
+        "detail": {
+          "en": "Across 4 asset-class collections",
+          "zh": "分布于 4 个资产类别合集"
+        },
+        "label": {
+          "en": "Strategy projects in collections",
+          "zh": "合集中的策略项目"
+        },
+        "value": "27"
+      },
+      {
+        "detail": {
+          "en": "Run from inputs to results; an engineering capability, not a claim of exact replication",
+          "zh": "可从输入运行到结果；指工程能力，不代表严格复现原文"
+        },
+        "label": {
+          "en": "End-to-end backtest pipelines",
+          "zh": "端到端回测管线"
+        },
+        "value": "21"
+      },
+      {
+        "detail": {
+          "en": "Remote run, report, artifact and write-back confirmed",
+          "zh": "远程运行、报告、产物与回写均已核实"
+        },
+        "label": {
+          "en": "Verified end to end in CI",
+          "zh": "CI 端到端核验通过"
+        },
+        "value": "22"
+      }
+    ],
+    "milestones": [
+      {
+        "date": "2026-03-04",
+        "label": {
+          "en": "First strategy research repositories created",
+          "zh": "首批策略研究仓库建立"
+        },
+        "status": "done"
+      },
+      {
+        "date": "2026-11-02",
+        "label": {
+          "en": "Strategy projects consolidated into asset-class collections and a tooling collection",
+          "zh": "策略项目整合为按资产类别划分的合集与工具合集"
+        },
+        "status": "done"
+      },
+      {
+        "date": "2026-11-05",
+        "label": {
+          "en": "Legacy standalone repositories redirected to the collections and archived",
+          "zh": "旧独立仓库指向新合集并归档"
+        },
+        "status": "done"
+      },
+      {
+        "date": "2026-12-05",
+        "label": {
+          "en": "Market-data pipelines and active strategies on regular refresh",
+          "zh": "行情数据管道与在研策略持续更新"
+        },
+        "status": "active"
+      }
+    ],
+    "progress": [
+      {
+        "done": 22,
+        "label": {
+          "en": "Strategy projects verified end to end in CI",
+          "zh": "策略项目：CI 端到端核验"
+        },
+        "total": 27,
+        "unit": {
+          "en": "projects",
+          "zh": "个"
+        }
+      },
+      {
+        "done": 21,
+        "label": {
+          "en": "Strategy projects with an end-to-end backtest pipeline",
+          "zh": "策略项目：端到端回测管线"
+        },
+        "total": 27,
+        "unit": {
+          "en": "projects",
+          "zh": "个"
+        }
+      }
+    ],
+    "streams": [
+      {
+        "id": "equity-selection",
+        "label": {
+          "en": "Equity selection and factors",
+          "zh": "股票选股与因子"
+        },
+        "metrics": [
+          {
+            "detail": {
+              "en": "7 archived",
+              "zh": "其中 7 个已归档"
+            },
+            "label": {
+              "en": "Repositories",
+              "zh": "仓库"
+            },
+            "value": "9"
+          },
+          {
+            "detail": {
+              "en": "Not archived and pushed within the window",
+              "zh": "未归档且窗口内有推送"
+            },
+            "label": {
+              "en": "Active in the last 30 days",
+              "zh": "近 30 天活跃"
+            },
+            "value": "0"
+          }
+        ],
+        "status": "maintained",
+        "summary": {
+          "en": "Stock-selection and factor strategies, mainly on A-shares.",
+          "zh": "以 A 股为主的选股与因子策略。"
+        },
+        "updated": "2026-11-09"
+      },
+      {
+        "id": "index-timing",
+        "label": {
+          "en": "Index timing and rotation",
+          "zh": "指数择时与轮动"
+        },
+        "metrics": [
+          {
+            "detail": {
+              "en": "5 archived",
+              "zh": "其中 5 个已归档"
+            },
+            "label": {
+              "en": "Repositories",
+              "zh": "仓库"
+            },
+            "value": "5"
+          },
+          {
+            "detail": {
+              "en": "Not archived and pushed within the window",
+              "zh": "未归档且窗口内有推送"
+            },
+            "label": {
+              "en": "Active in the last 30 days",
+              "zh": "近 30 天活跃"
+            },
+            "value": "0"
+          }
+        ],
+        "status": "maintained",
+        "summary": {
+          "en": "Market-timing strategies and sector and style rotation.",
+          "zh": "指数择时与板块、风格轮动策略。"
+        },
+        "updated": "2026-11-09"
+      },
+      {
+        "id": "futures-commodities",
+        "label": {
+          "en": "Futures and commodities",
+          "zh": "期货与商品"
+        },
+        "metrics": [
+          {
+            "detail": {
+              "en": "2 archived",
+              "zh": "其中 2 个已归档"
+            },
+            "label": {
+              "en": "Repositories",
+              "zh": "仓库"
+            },
+            "value": "3"
+          },
+          {
+            "detail": {
+              "en": "Not archived and pushed within the window",
+              "zh": "未归档且窗口内有推送"
+            },
+            "label": {
+              "en": "Active in the last 30 days",
+              "zh": "近 30 天活跃"
+            },
+            "value": "0"
+          }
+        ],
+        "status": "maintained",
+        "summary": {
+          "en": "Futures and commodity strategies, including an audited multi-contract futures collection.",
+          "zh": "期货与商品策略，含经审计的多品种期货合集。"
+        },
+        "updated": "2026-11-09"
+      },
+      {
+        "id": "fixed-income",
+        "label": {
+          "en": "Fixed income and treasury",
+          "zh": "固定收益与国债"
+        },
+        "metrics": [
+          {
+            "detail": {
+              "en": "2 archived",
+              "zh": "其中 2 个已归档"
+            },
+            "label": {
+              "en": "Repositories",
+              "zh": "仓库"
+            },
+            "value": "3"
+          },
+          {
+            "detail": {
+              "en": "Not archived and pushed within the window",
+              "zh": "未归档且窗口内有推送"
+            },
+            "label": {
+              "en": "Active in the last 30 days",
+              "zh": "近 30 天活跃"
+            },
+            "value": "0"
+          }
+        ],
+        "status": "maintained",
+        "summary": {
+          "en": "Government-bond curve and treasury strategies.",
+          "zh": "国债与政策性金融债收益率曲线等固定收益策略。"
+        },
+        "updated": "2026-11-05"
+      },
+      {
+        "id": "convertible-bonds",
+        "label": {
+          "en": "Convertible bonds",
+          "zh": "可转债"
+        },
+        "metrics": [
+          {
+            "detail": {
+              "en": "3 archived",
+              "zh": "其中 3 个已归档"
+            },
+            "label": {
+              "en": "Repositories",
+              "zh": "仓库"
+            },
+            "value": "4"
+          },
+          {
+            "detail": {
+              "en": "Not archived and pushed within the window",
+              "zh": "未归档且窗口内有推送"
+            },
+            "label": {
+              "en": "Active in the last 30 days",
+              "zh": "近 30 天活跃"
+            },
+            "value": "1"
+          }
+        ],
+        "status": "active",
+        "summary": {
+          "en": "Convertible-bond factor and allocation strategies.",
+          "zh": "可转债因子与配置策略。"
+        },
+        "updated": "2026-12-05"
+      },
+      {
+        "id": "multi-asset",
+        "label": {
+          "en": "Multi-asset and permanent portfolios",
+          "zh": "多资产与永久组合"
+        },
+        "metrics": [
+          {
+            "detail": {
+              "en": "1 archived",
+              "zh": "其中 1 个已归档"
+            },
+            "label": {
+              "en": "Repositories",
+              "zh": "仓库"
+            },
+            "value": "2"
+          },
+          {
+            "detail": {
+              "en": "Not archived and pushed within the window",
+              "zh": "未归档且窗口内有推送"
+            },
+            "label": {
+              "en": "Active in the last 30 days",
+              "zh": "近 30 天活跃"
+            },
+            "value": "0"
+          }
+        ],
+        "status": "maintained",
+        "summary": {
+          "en": "Cross-asset allocation, including permanent-portfolio designs.",
+          "zh": "跨资产配置，含永久组合类设计。"
+        },
+        "updated": "2026-11-05"
+      },
+      {
+        "id": "high-frequency-crypto",
+        "label": {
+          "en": "High-frequency and crypto",
+          "zh": "高频与加密资产"
+        },
+        "metrics": [
+          {
+            "detail": {
+              "en": "1 archived",
+              "zh": "其中 1 个已归档"
+            },
+            "label": {
+              "en": "Repositories",
+              "zh": "仓库"
+            },
+            "value": "2"
+          },
+          {
+            "detail": {
+              "en": "Not archived and pushed within the window",
+              "zh": "未归档且窗口内有推送"
+            },
+            "label": {
+              "en": "Active in the last 30 days",
+              "zh": "近 30 天活跃"
+            },
+            "value": "1"
+          }
+        ],
+        "status": "active",
+        "summary": {
+          "en": "High-frequency signals and crypto market data.",
+          "zh": "高频信号与加密资产行情数据。"
+        },
+        "updated": "2026-12-01"
+      },
+      {
+        "id": "prediction-markets",
+        "label": {
+          "en": "Prediction markets",
+          "zh": "预测市场"
+        },
+        "metrics": [
+          {
+            "detail": {
+              "en": "0 archived",
+              "zh": "其中 0 个已归档"
+            },
+            "label": {
+              "en": "Repositories",
+              "zh": "仓库"
+            },
+            "value": "1"
+          },
+          {
+            "detail": {
+              "en": "Not archived and pushed within the window",
+              "zh": "未归档且窗口内有推送"
+            },
+            "label": {
+              "en": "Active in the last 30 days",
+              "zh": "近 30 天活跃"
+            },
+            "value": "0"
+          }
+        ],
+        "status": "maintained",
+        "summary": {
+          "en": "Paper trading on prediction-market contracts.",
+          "zh": "预测市场合约的模拟交易。"
+        },
+        "updated": "2026-11-05"
+      },
+      {
+        "id": "ml-factor-mining",
+        "label": {
+          "en": "Machine-learning factor mining",
+          "zh": "机器学习因子挖掘"
+        },
+        "metrics": [
+          {
+            "detail": {
+              "en": "5 archived",
+              "zh": "其中 5 个已归档"
+            },
+            "label": {
+              "en": "Repositories",
+              "zh": "仓库"
+            },
+            "value": "5"
+          },
+          {
+            "detail": {
+              "en": "Not archived and pushed within the window",
+              "zh": "未归档且窗口内有推送"
+            },
+            "label": {
+              "en": "Active in the last 30 days",
+              "zh": "近 30 天活跃"
+            },
+            "value": "0"
+          }
+        ],
+        "status": "maintained",
+        "summary": {
+          "en": "Neural-network and machine-learning research on alpha signals and factors.",
+          "zh": "神经网络与机器学习的 alpha 信号与因子研究。"
+        },
+        "updated": "2026-11-09"
+      },
+      {
+        "id": "market-data",
+        "label": {
+          "en": "Index constituents and market data",
+          "zh": "指数成分与行情数据"
+        },
+        "metrics": [
+          {
+            "detail": {
+              "en": "0 archived",
+              "zh": "其中 0 个已归档"
+            },
+            "label": {
+              "en": "Repositories",
+              "zh": "仓库"
+            },
+            "value": "2"
+          },
+          {
+            "detail": {
+              "en": "Not archived and pushed within the window",
+              "zh": "未归档且窗口内有推送"
+            },
+            "label": {
+              "en": "Active in the last 30 days",
+              "zh": "近 30 天活跃"
+            },
+            "value": "2"
+          }
+        ],
+        "status": "active",
+        "summary": {
+          "en": "Automated pipelines for index constituents, weights and daily market data.",
+          "zh": "指数成分、权重与日频行情的自动化数据管道。"
+        },
+        "updated": "2026-12-05"
+      },
+      {
+        "id": "tooling",
+        "label": {
+          "en": "Research tooling and tests",
+          "zh": "研究工具与测试"
+        },
+        "metrics": [
+          {
+            "detail": {
+              "en": "4 archived",
+              "zh": "其中 4 个已归档"
+            },
+            "label": {
+              "en": "Repositories",
+              "zh": "仓库"
+            },
+            "value": "6"
+          },
+          {
+            "detail": {
+              "en": "Not archived and pushed within the window",
+              "zh": "未归档且窗口内有推送"
+            },
+            "label": {
+              "en": "Active in the last 30 days",
+              "zh": "近 30 天活跃"
+            },
+            "value": "0"
+          }
+        ],
+        "status": "maintained",
+        "summary": {
+          "en": "Shared research tools and skills, backtesting utilities, and test or sandbox repositories.",
+          "zh": "共享研究工具与技能、回测框架，以及测试和沙盒仓库。"
+        },
+        "updated": "2026-11-05"
+      },
+      {
+        "id": "other",
+        "label": {
+          "en": "Other strategy bundles",
+          "zh": "其他策略合集"
+        },
+        "metrics": [
+          {
+            "detail": {
+              "en": "1 archived",
+              "zh": "其中 1 个已归档"
+            },
+            "label": {
+              "en": "Repositories",
+              "zh": "仓库"
+            },
+            "value": "1"
+          },
+          {
+            "detail": {
+              "en": "Not archived and pushed within the window",
+              "zh": "未归档且窗口内有推送"
+            },
+            "label": {
+              "en": "Active in the last 30 days",
+              "zh": "近 30 天活跃"
+            },
+            "value": "0"
+          }
+        ],
+        "status": "paused",
+        "summary": {
+          "en": "Legacy bundles that cannot be classified from their metadata.",
+          "zh": "无法依据元数据归类的旧策略合集。"
+        },
+        "updated": "2026-11-05"
+      }
+    ],
+    "summary": {
+      "en": "A quantitative strategy research organisation: 27 strategy projects consolidated into 4 asset-class collections, plus market-data pipelines and research tooling.",
+      "zh": "量化策略研究组织：27 个策略项目已整合进 4 个按资产类别划分的合集，另有行情数据管道与研究工具。"
+    },
+    "updated": "2026-12-05"
+  }
+}
