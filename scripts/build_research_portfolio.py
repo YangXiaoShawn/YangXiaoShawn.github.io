@@ -13,7 +13,7 @@ import re
 from pathlib import Path
 
 from project_sources import source_text
-from site_i18n_zh import CHARTS_ZH, STORIES_ZH
+from site_i18n_zh import CHARTS_ZH, FIGURE_TEXT_ZH, STORIES_ZH
 from site_layout import bi, bt, crumbs, page, section
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -154,6 +154,12 @@ def bars(title, labels, values, unit, max_value=None, colors=None, digits=2):
     return svg(title, body, height)
 
 
+# Website figures move a negative bar's value label to the empty side of the zero line when
+# it would cover the category label. The Space keeps its published figures, so build() turns
+# this on only while it draws the website copies.
+CLEAR_LABELS = False
+
+
 def signed_bars(title, labels, values, unit, min_val, max_val, colors=None, digits=3):
     height = max(250, len(labels) * 38 + 100)
     left, right, top = 188, 535, 48
@@ -174,9 +180,12 @@ def signed_bars(title, labels, values, unit, min_val, max_val, colors=None, digi
         w = max(abs(val_x - zero_x), 1.5)
         col = (colors or [BLUE] * len(values))[i]
         body += f'<rect x="{x0:.2f}" y="{y:.2f}" width="{w:.2f}" height="21" rx="2" fill="{col}"/>'
+        label = f'{value:+.{digits}f}'
         tx = val_x + 7 if value >= 0 else val_x - 7
         anchor = 'start' if value >= 0 else 'end'
-        body += text(tx, y + 15, f'{value:+.{digits}f}', 12, INK, anchor, 600)
+        if CLEAR_LABELS and value < 0 and tx - 7.2 * len(label) < left:
+            tx, anchor = zero_x + 7, 'start'
+        body += text(tx, y + 15, label, 12, INK, anchor, 600)
     return svg(title, body, height)
 
 
@@ -447,11 +456,6 @@ def figure(c, prefix, full=True):
     return f'<figure class="evidence-figure"><figcaption><h3>{esc(c["title"])}</h3><p>{esc(c["subtitle"])}</p></figcaption><div class="figure-chart" tabindex="0" role="group" aria-label="Chart; scroll horizontally on narrow screens"><img src="{prefix}{c["id"]}.svg" alt="{esc(c["title"])}" width="600" height="{height}" loading="lazy"/></div>{caption}{table}</figure>'
 
 
-def card(slug, charts, number):
-    s=STORIES[slug]
-    return f'<article class="research-study" id="{slug}"><div class="story-copy"><div class="story-index">{number:02d} <span>{esc(s["topic"])}</span></div><h3><a href="projects/{slug}/">{esc(s["title"])}</a></h3><p class="story-context">{esc(s["why"])}</p><div class="story-verdict"><span>What I found</span><h4>{esc(s["finding"])}</h4></div><p class="story-method"><strong>How I tested it.</strong> {esc(s["method"])}</p><p class="story-boundary">{esc(s["boundary"])}</p><div class="story-links"><a href="projects/{slug}/">Read the study →</a><a href="{SPACE}?project={slug}">Explore the evidence ↗</a></div></div>{figure(charts[slug][0],"assets/figures/",False)}</article>'
-
-
 def replace_region(content,start,end,replacement):
     if start in content:
         return content[:content.index(start)]+start+replacement+end+content[content.index(end)+len(end):]
@@ -466,202 +470,33 @@ def fmt_pct(val: float) -> str:
     return f'<td class="{cls}">{sign}{val:.2f}%</td>'
 
 
-def build_architecture_and_monitor_html(rel_prefix: str = '') -> str:
-    mon_path = ROOT / 'assets/data/daily_trading_monitor.json'
-    if not mon_path.exists():
-        return ''
-    mon = json.loads(mon_path.read_text(encoding='utf-8'))
-    cf = mon['crypto_factors']
-    em = mon['em_factor_timing']
-
-    # Build CryptoFactors Day-by-Day Table
-    cf_day_ths = ''.join(f'<th scope="col">{esc(h)}</th>' for h in cf['day_headers'])
-    cf_rows_html = []
-    for r in cf['rows']:
-        hl = ' class="row-highlight"' if r['category'] in ('Deliverable', 'Composite') else ''
-        d_cells = ''.join(fmt_pct(v) for v in r['daily'])
-        cf_rows_html.append(
-            f'<tr{hl}>'
-            f'<td><strong>{esc(r["name"])}</strong></td>'
-            f'<td><span class="badge-cat">{esc(r["category"])}</span></td>'
-            f'{d_cells}'
-            f'{fmt_pct(r["recent_settled_pct"])}'
-            f'{fmt_pct(r["recent_incl_live_pct"])}'
-            f'{fmt_pct(r["oct_mtd_pct"])}'
-            f'{fmt_pct(r["since_sep29_pct"])}'
-            f'{fmt_pct(r["since_sep01_pct"])}'
-            f'</tr>'
-        )
-    cf_table = (
-        f'<div class="monitor-table-wrap"><table class="monitor-table">'
-        f'<thead><tr><th scope="col">Strategy / Factor / Benchmark</th><th scope="col">Type</th>'
-        f'{cf_day_ths}'
-        f'<th scope="col">{esc(cf["recent_settled_label"])}</th>'
-        f'<th scope="col">{esc(cf["recent_all_label"])}</th>'
-        f'<th scope="col">{esc(cf["oct_label"])}</th>'
-        f'<th scope="col">Since Sep 29</th>'
-        f'<th scope="col">Since Sep 01</th>'
-        f'</tr></thead><tbody>{"".join(cf_rows_html)}</tbody></table></div>'
-    )
-
-    # Pre-registered 2026-10-23 signal book table
-    prereg_rows_html = []
-    for r in cf.get('preregistered_book_2026_10_23', []):
-        prereg_rows_html.append(
-            f'<tr>'
-            f'<td><strong>{esc(r["date_utc"])}</strong></td>'
-            f'<td>Frozen 2026-10-23 Book</td>'
-            f'{fmt_pct(r["BTC_pct"])}'
-            f'{fmt_pct(r["ETH_pct"])}'
-            f'{fmt_pct(r["Big24_EW_pct"])}'
-            f'{fmt_pct(r["Wide_EW_pct"])}'
-            f'{fmt_pct(r["ProdB_Long8_pct"])}'
-            f'{fmt_pct(r["ProdB_MktNeutral_pct"])}'
-            f'{fmt_pct(r["ProdB_Top8_vs_Bot5_pct"])}'
-            f'{fmt_pct(r.get("GLS_LS_pct", 0.0))}'
-            f'{fmt_pct(r.get("FUND_LS_pct", 0.0))}'
-            f'{fmt_pct(r.get("AMP_LS_pct", 0.0))}'
-            f'{fmt_pct(r.get("REV_LS_pct", 0.0))}'
-            f'</tr>'
-        )
-    prereg_table = (
-        f'<details class="figure-values" style="margin-top:16px"><summary>Inspect pre-registered 2026-10-23 fixed-holdings signal book day-by-day ({len(prereg_rows_html)} UTC days)</summary>'
-        f'<div class="monitor-table-wrap" style="margin-top:10px"><table class="monitor-table">'
-        f'<thead><tr><th scope="col">UTC Date</th><th scope="col">Book</th>'
-        f'<th scope="col">BTC</th><th scope="col">ETH</th><th scope="col">Big-24 EW</th><th scope="col">Wide-105 EW</th>'
-        f'<th scope="col">Prod B Long-8</th><th scope="col">Prod B Mkt-Neutral</th><th scope="col">Prod B Top8-Bot5</th>'
-        f'<th scope="col">Retail L/S</th><th scope="col">Funding L/S</th><th scope="col">Low-Price Range L/S</th><th scope="col">Reversal L/S</th>'
-        f'</tr></thead><tbody>{"".join(prereg_rows_html)}</tbody></table></div></details>'
-    )
-
-    # Build EMFactorTiming Day-by-Day Table
-    em_day_ths = ''.join(f'<th scope="col">{esc(h)}</th>' for h in em['day_headers'])
-    em_rows_html = []
-    for r in em['rows']:
-        hl = ' class="row-highlight"' if r['category'] == 'Timing Portfolio' else ''
-        d_cells = ''.join(fmt_pct(v) for v in r['daily'])
-        em_rows_html.append(
-            f'<tr{hl}>'
-            f'<td><strong>{esc(r["name"])}</strong></td>'
-            f'<td><span class="badge-cat">{esc(r["category"])}</span></td>'
-            f'{d_cells}'
-            f'{fmt_pct(r["recent_cum_pct"])}'
-            f'{fmt_pct(r["oct_mtd_pct"])}'
-            f'{fmt_pct(r["ytd_2026_pct"])}'
-            f'</tr>'
-        )
-    em_table = (
-        f'<div class="monitor-table-wrap"><table class="monitor-table">'
-        f'<thead><tr><th scope="col">Factor Spread / Timing Portfolio / Benchmark</th><th scope="col">Category</th>'
-        f'{em_day_ths}'
-        f'<th scope="col">{esc(em["recent_cum_label"])}</th>'
-        f'<th scope="col">{esc(em["oct_label"])}</th>'
-        f'<th scope="col">2026 YTD</th>'
-        f'</tr></thead><tbody>{"".join(em_rows_html)}</tbody></table></div>'
-    )
-
-    # EM 21 Country ETFs table
-    cty_rows_html = []
-    for r in em.get('countries', []):
-        d_cells = ''.join(fmt_pct(v) for v in r['daily'])
-        cty_rows_html.append(
-            f'<tr>'
-            f'<td><strong>{esc(r["country_etf"])}</strong></td>'
-            f'<td><span class="badge-cat">MSCI EM Country</span></td>'
-            f'{d_cells}'
-            f'{fmt_pct(r["recent_cum_pct"])}'
-            f'{fmt_pct(r["oct_mtd_pct"])}'
-            f'{fmt_pct(r["ytd_2026_pct"])}'
-            f'</tr>'
-        )
-    cty_table = (
-        f'<details class="figure-values" style="margin-top:16px"><summary>Inspect all 21 MSCI Emerging-Market country ETFs day-by-day ({esc(em["day_headers"][0])} to {esc(em["day_headers"][-1])})</summary>'
-        f'<div class="monitor-table-wrap" style="margin-top:10px"><table class="monitor-table">'
-        f'<thead><tr><th scope="col">Country ETF</th><th scope="col">Universe</th>'
-        f'{em_day_ths}'
-        f'<th scope="col">{esc(em["recent_cum_label"])}</th>'
-        f'<th scope="col">{esc(em["oct_label"])}</th>'
-        f'<th scope="col">2026 YTD</th>'
-        f'</tr></thead><tbody>{"".join(cty_rows_html)}</tbody></table></div></details>'
-    )
-
-    arch_html = (
-        f'<section class="arch-section" id="architecture"><div class="container">'
-        f'<div class="collection-heading"><div><div class="section-kicker">Unified monorepo architecture</div>'
-        f'<h2>One codebase. Eight studies.<br>Shared statistical rigor.</h2></div>'
-        f'<p>All eight projects are consolidated in the <a href="https://github.com/YangXiaoShawn/open-economic-quant" style="color:var(--accent);font-weight:600">open-economic-quant</a> monorepo, sharing a core econometric &amp; portfolio engine (<code>oeq-core v0.2.0</code>) and automated CI verification.</p></div>'
-        f'<div class="arch-grid">'
-        f'<article class="arch-card"><div class="section-kicker">Layer 01 · Shared Engine</div><h3><code>oeq-core v0.2.0</code> Infrastructure</h3>'
-        f'<p>Centralized statistical and portfolio primitives imported across subprojects with 100% unit-test coverage:</p>'
-        f'<ul>'
-        f'<li><strong>Shrinkage &amp; Covariance:</strong> Empirical Bayes adaptive cross-sectional shrinkage &amp; Ledoit-Wolf covariance regularization.</li>'
-        f'<li><strong>Inference &amp; Multiple Testing:</strong> Newey-West HAC t-statistics, Politis-Romano stationary bootstrap, White Reality Check, and Deflated Sharpe Ratio (DSR).</li>'
-        f'<li><strong>Execution Shortfall:</strong> Turnover-damped weights, break-even fee solvers, and Almgren-Chriss square-root market impact.</li>'
-        f'</ul></article>'
-        f'<article class="arch-card"><div class="section-kicker">Layer 02 · Eight Subprojects</div><h3>Three Research Pillars</h3>'
-        f'<p>Standardized <code>pyproject.toml</code> + <code>src/</code> packages with 48 canonical data &amp; report artifacts:</p>'
-        f'<ul>'
-        f'<li><strong>Causal &amp; Policy (01–04):</strong> <a href="{rel_prefix}projects/casuallab/">CasualLab</a>, <a href="{rel_prefix}projects/macroeconomics/">Macroeconomics</a>, <a href="{rel_prefix}projects/realestate/">RealEstate</a>, <a href="{rel_prefix}projects/tariff-incidence/">TariffIncidence</a>.</li>'
-        f'<li><strong>Microstructure &amp; Prediction (05, 07):</strong> <a href="{rel_prefix}projects/microstructure/">Microstructure</a> (144 L2 latency scenarios), <a href="{rel_prefix}projects/polymarket-factors/">PolymarketFactors</a> (4,000 markets).</li>'
-        f'<li><strong>Live-Tracked Factor Timing (06, 08):</strong> <a href="{rel_prefix}projects/em-factor-timing/">EMFactorTiming</a> (22 EM countries &amp; 49 ETFs), <a href="{rel_prefix}projects/crypto-factors/">CryptoFactors</a> (105 perpetuals).</li>'
-        f'</ul></article>'
-        f'<article class="arch-card"><div class="section-kicker">Layer 03 · Live Verification</div><h3>Automated Sync &amp; Stress Audits</h3>'
-        f'<p>Every update runs <code>verify_monorepo.py</code> and <code>sync_ecosystem.py</code> across GitHub and Hugging Face:</p>'
-        f'<ul>'
-        f'<li><strong>4-Part Live-Readiness Audit:</strong> Execution delay (0m / 1m / 5m / 1h / 24h), realistic 24-perp short hedge with 8h funding, capacity stress ($10k–$5M), and pre-trade bad-print guards.</li>'
-        f'<li><strong>Public Reproducibility:</strong> Pinned <a href="https://huggingface.co/datasets/ShawnChamberlain/open-economic-quant-research-data">HF Dataset</a> ({EVIDENCE["portfolio"]["total_files"]:,} files) &amp; <a href="https://huggingface.co/spaces/ShawnChamberlain/open-economic-quant-research-observatory">HF Space</a>.</li>'
-        f'</ul></article>'
-        f'</div></div></section>'
-    )
-
-    cf_by_name = {r['name']: r for r in cf['rows']}
-    em_by_name = {r['name']: r for r in em['rows']}
-    rev_row = cf_by_name.get('High-Volume Reversal (REV_hi, Wide-105)', {})
-    inv_row = em_by_name.get('Investment / Conservative (IWD - IWF)', {})
-    mom_row = em_by_name.get('Momentum (MTUM - SPY)', {})
-    rev_mtd = rev_row.get('oct_mtd_pct', 8.35)
-    rev_sep1 = rev_row.get('since_sep01_pct', 10.50)
-    rev_rec = rev_row.get('recent_settled_pct', 3.60)
-    inv_mtd = inv_row.get('oct_mtd_pct', 5.99)
-    mom_last4 = mom_row.get('daily', [0.83, 1.05, 1.13, 1.06])[-4:]
-    mom_last4_str = ', '.join(f'{v:+.2f}%' for v in mom_last4)
-
-    monitor_html = (
-        f'<section class="monitor-section" id="daily-monitor"><div class="container">'
-        f'<div class="collection-heading"><div><div class="section-kicker">Live out-of-sample monitor · Updated {esc(mon["generated_at_utc"])}</div>'
-        f'<h2>Day-by-day trading results.</h2></div>'
-        f'<p>Realized out-of-sample returns tracked day by day across 105 crypto perpetuals (Binance Vision + OKX UTC) and 49 US-listed emerging/developed market ETFs.</p></div>'
-        f'<div class="monitor-kpis">'
-        f'<article class="monitor-kpi"><span>Crypto Deliverable · Product B</span><strong>+28.41%</strong><small>537-day net return (+0.81 Sharpe) under realistic 24-perp short hedge, 8h funding &amp; 1-min delay ($500k–$1M capacity)</small></article>'
-        f'<article class="monitor-kpi"><span>Crypto High-Volume Reversal</span><strong>{rev_mtd:+.2f}%</strong><small>October 2026 MTD net return ({rev_sep1:+.2f}% since Sep 1), with {rev_rec:+.2f}% across the last 7 settled days (Oct 21–27)</small></article>'
-        f'<article class="monitor-kpi"><span>EM Shrinkage Factor Tilt</span><strong>517–1,720 bp</strong><small>Break-even transaction cost in 2026 OOS (+1.98% 2026 YTD tradable ETF excess return vs −5.71% EEM)</small></article>'
-        f'<article class="monitor-kpi"><span>EM Conservative Investment</span><strong>{inv_mtd:+.2f}%</strong><small>October 2026 MTD spread return (IWD − IWF), providing +3.09% crisis alpha during the Oct 22 equity sell-off</small></article>'
-        f'</div>'
-        f'<div class="monitor-block">'
-        f'<div class="monitor-block-head"><h3>01 · CryptoFactors Day-by-Day Realized Net Returns (105 Coins, UTC Days)</h3>'
-        f'<span>Binance settled: {esc(cf["latest_binance_settled_date"])} · OKX UTC: {esc(cf["latest_okx_utc_date"])}</span></div>'
-        f'<p class="monitor-note">Each column reports the net return realized on that UTC day from signals formed at the prior 00:00 UTC close (net of 10 bp round-trip cost for single factors and 15 bp weekly rebalance cost for Product B, including 8h perpetual funding accrual). During the Oct 22–25 deleveraging sell-off (Big-24 EW −7.70%), <strong>Low-Price Range</strong> gained +7.73% over four consecutive positive days and <strong>Product B Beta-Hedged</strong> gained +1.52% on the Oct 22 crash day; during the Oct 26–27 short squeeze, <strong>Taker Buy / Large-Trade OFI</strong> and <strong>High-Volume Reversal</strong> led.</p>'
-        f'{cf_table}'
-        f'{prereg_table}'
-        f'<p style="margin:12px 0 0;font-size:13px"><a href="{esc(source_url("CryptoFactors/reports/live_readiness_2026_10/crypto_day_by_day_comparison_2026_10_28.csv"))}" style="color:var(--accent);font-weight:600">Download CryptoFactors day-by-day CSV ↗</a> · <a href="{esc(source_url("CryptoFactors/reports/LIVE_READINESS_AUDIT_2026-10.md"))}" style="color:var(--accent);font-weight:600">Read Live-Readiness Stress Audit ↗</a></p>'
-        f'</div>'
-        f'<div class="monitor-block" style="margin-bottom:0">'
-        f'<div class="monitor-block-head"><h3>02 · EMFactorTiming Day-by-Day Realized Returns (49 US-Listed EM/DM ETFs)</h3>'
-        f'<span>Latest US trading session: {esc(em["latest_us_trading_date"])}{" (Intraday Live)" if em["latest_is_live"] else " (Settled Close)"}</span></div>'
-        f'<p class="monitor-note">Daily factor spreads and country ETF returns across 7 tradable global/EM style factors, 2 composite timing portfolios, and 21 MSCI EM country ETFs. On Thursday Oct 22 (when EEM fell −2.91% and SPY fell −1.18%), all six fundamental/defensive style factors rallied (<strong>Investment</strong> +3.09%, <strong>Low Risk</strong> +1.65%, <strong>Value</strong> +1.03%, <strong>Shrinkage Tilt</strong> +1.27%); across Oct 23–28, <strong>Momentum</strong> rebounded for four consecutive sessions ({mom_last4_str}).</p>'
-        f'{em_table}'
-        f'{cty_table}'
-        f'<p style="margin:12px 0 0;font-size:13px"><a href="{esc(source_url("EMFactorTiming/reports/live_readiness_2026_10/em_day_by_day_comparison_2026_10_28.csv"))}" style="color:var(--accent);font-weight:600">Download EMFactorTiming day-by-day CSV ↗</a> · <a href="{esc(source_url("EMFactorTiming/reports/LIVE_READINESS_AUDIT_2026-10.md"))}" style="color:var(--accent);font-weight:600">Read EM Live-Readiness Audit ↗</a></p>'
-        f'</div>'
-        f'</div></section>'
-    )
-    return arch_html + monitor_html
-
-
 def site_svg(graphic):
     for old, new in SITE_RECOLOR:
         graphic = graphic.replace(old, new)
     return graphic
+
+
+ZH_FONT = "font-family:system-ui,'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans SC',sans-serif"
+
+
+def zh_text(text):
+    """Chinese form of a chart label or data cell; plain numbers pass through."""
+    if not re.search(r'[A-Za-z]{2,}', text):
+        return text
+    if text not in FIGURE_TEXT_ZH:
+        raise SystemExit(f'Missing Chinese chart label in site_i18n_zh.FIGURE_TEXT_ZH: {text!r}')
+    return FIGURE_TEXT_ZH[text]
+
+
+def site_svg_zh(c):
+    """Chinese copy of a site figure: same drawing, translated labels, a CJK font stack."""
+    graphic = site_svg(c['svg'])
+    title = html.escape(CHARTS_ZH[c['id']]['title'], quote=True)
+    graphic = graphic.replace('style="font-family:system-ui,sans-serif"', f'style="{ZH_FONT}"', 1)
+    graphic = re.sub(r'aria-label="[^"]*"', f'aria-label="{title}"', graphic, count=1)
+    graphic = re.sub(r'<title>.*?</title>', f'<title>{title}</title>', graphic, count=1)
+    return re.sub(r'(<text\b[^>]*>)(.*?)(</text>)',
+                  lambda m: m[1] + html.escape(zh_text(html.unescape(m[2])), quote=False) + m[3], graphic)
 
 
 def site_figure(c, prefix):
@@ -670,19 +505,24 @@ def site_figure(c, prefix):
     zcols = z.get('columns') or c['columns']
     height = re.search(r'0 0 600 (\d+)', c['svg'])[1]
     head = ''.join(f'<th scope="col">{bt(en, zh)}</th>' for en, zh in zip(c['columns'], zcols))
-    rows = ''.join('<tr>' + ''.join(f'<td>{esc(x)}</td>' for x in row) + '</tr>' for row in c['rows'])
+    def cell(x):
+        x = str(x)
+        zh = zh_text(x)
+        return esc(x) if zh == x else bt(x, zh)
+    rows = ''.join('<tr>' + ''.join(f'<td>{cell(x)}</td>' for x in row) + '</tr>' for row in c['rows'])
     src = esc(source_url(c['source']))
     reading = bi(f'<strong>What this shows.</strong> {esc(c["caption"])}', f'<strong>图意。</strong>{esc(z.get("caption", c["caption"]))}')
     return (
         f'<figure class="fig" id="fig-{c["id"]}"><figcaption>{bt(c["title"], z.get("title", c["title"]), "h3")}'
         f'{bt(c["subtitle"], z.get("subtitle", c["subtitle"]), "p")}</figcaption>'
         f'<div class="fig-chart" tabindex="0" role="group" aria-label="Chart; scroll horizontally on narrow screens">'
-        f'<img src="{prefix}{c["id"]}.svg" alt="{esc(c["title"])}" width="600" height="{height}" loading="lazy"/></div>'
+        f'<img lang="en" src="{prefix}{c["id"]}.svg" alt="{esc(c["title"])}" width="600" height="{height}" loading="lazy"/>'
+        f'<img lang="zh-Hans" src="{prefix}{c["id"]}.zh.svg" alt="{esc(z.get("title", c["title"]))}" width="600" height="{height}" loading="lazy"/></div>'
         f'<p class="fig-reading">{reading}</p>'
         f'<details><summary>{bt("Exact values & source", "精确数值与来源")}</summary>'
         f'<div class="table-wrap"><table><thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table></div>'
         f'<p class="fig-source">{bt("Source:", "来源：")} <a href="{src}">{esc(c["source"])}</a> · '
-        f'<a href="{prefix}{c["id"]}.svg" download>{bt("Download figure (SVG)", "下载图表（SVG）")}</a></p></details></figure>'
+        f'{bi(f"""<a href="{prefix}{c['id']}.svg" download>Download figure (SVG)</a>""", f"""<a href="{prefix}{c['id']}.zh.svg" download>下载图表（SVG）</a>""")}</p></details></figure>'
     )
 
 
@@ -714,27 +554,24 @@ def project_page(slug, charts, number):
 
 
 def build(check=False):
-    charts=build_charts()
+    global CLEAR_LABELS
+    charts=build_charts()  # the Space's figures, as published
+    CLEAR_LABELS=True
+    site_charts=build_charts()
+    CLEAR_LABELS=False
     outputs={}
-    for items in charts.values():
+    for items in site_charts.values():
         for c in items:
             outputs[ROOT/'assets/figures'/f'{c["id"]}.svg']=site_svg(c['svg'])+'\n'
+            outputs[ROOT/'assets/figures'/f'{c["id"]}.zh.svg']=site_svg_zh(c)+'\n'
+    for items in charts.values():
+        for c in items:
             outputs[ROOT/'apps/space/figures'/f'{c["id"]}.svg']=c['svg']+'\n'
     outputs[ROOT/'apps/space/portfolio.css']=(ROOT/'assets/css/portfolio.css').read_text()
     manifest={slug:{**s,'charts':[{k:v for k,v in c.items() if k!='svg'} for c in charts[slug]]} for slug,s in STORIES.items()}
     outputs[ROOT/'assets/data/research_stories.json']=json.dumps(manifest,ensure_ascii=True,indent=2)+'\n'
-    # Legacy homepage regions: only while the old homepage is still published (build_pages.py
-    # replaces index.html once the new homepage is approved, and it carries no such markers).
-    home=(ROOT/'index.html').read_text()
-    start,end='<!-- RESEARCH STORIES START -->','<!-- RESEARCH STORIES END -->'
-    if start in home:
-        arch_start,arch_end='<!-- ARCHITECTURE AND DAILY MONITOR START -->','<!-- ARCHITECTURE AND DAILY MONITOR END -->'
-        if arch_start in home:
-            home=replace_region(home,arch_start,arch_end,build_architecture_and_monitor_html(''))
-        section_html='<section class="research-collection" id="research"><div class="container"><div class="collection-heading"><div><div class="section-kicker">Selected research</div><h2>One question.<br>A method. A finding.</h2></div><p>Start with the question that interests you. Each study pairs its conclusion with the evidence behind it.</p></div>'+''.join(card(slug,charts,i+1) for i,slug in enumerate(ORDER))+'</div></section>'
-        outputs[ROOT/'index.html']=replace_region(home,start,end,section_html)
     for number, slug in enumerate(ORDER, 1):
-        outputs[ROOT/'projects'/slug/'index.html']=project_page(slug, charts, number)
+        outputs[ROOT/'projects'/slug/'index.html']=project_page(slug, site_charts, number)
     space_path=ROOT/'apps/space/index.html';space=space_path.read_text()
     ss,se='<!-- SPACE EVIDENCE START -->','<!-- SPACE EVIDENCE END -->'
     if ss not in space:

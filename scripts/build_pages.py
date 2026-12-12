@@ -2,12 +2,11 @@
 """Generate the section pages that are not driven by project.yaml files.
 
 Pages: Economics 2030, Professional Courses, Research Bank (/replications/), Trove Quant,
-Enlightenment Technologies, Public Finance, the 404 page and, once approved, the homepage.
+Enlightenment Technologies, Public Finance, the 404 page and the homepage.
 
 Progress figures for private repositories come from assets/data/progress.json, written by
-scripts/build_progress_snapshot.py. The homepage is built from content/profile.json; until
-that file sets "publish": true the homepage is only written as a local preview to
-_preview/index.html (git-excluded) and the published index.html is left untouched.
+scripts/build_progress_snapshot.py. The homepage (index.html) is built from
+content/profile.json, which holds only what the page shows publicly.
 """
 from __future__ import annotations
 
@@ -17,7 +16,7 @@ import math
 import re
 from pathlib import Path
 
-from site_layout import bi, bt, both, crumbs, esc, page, section
+from site_layout import bi, bt, crumbs, esc, page, section
 
 ROOT = Path(__file__).resolve().parents[1]
 PROGRESS_PATH = ROOT / "assets" / "data" / "progress.json"
@@ -324,8 +323,7 @@ def tq_head(no: str, en: str, zh: str, lead: str = "") -> str:
     lead_html = f"<p>{lead}</p>" if lead else ""
     return (
         f'<div class="tq-sec-head"><span class="tq-no">{esc(no)}</span><div class="tq-bar">'
-        f'<h2 class="tq-title"><span class="both b-zh" lang="zh-Hans">{esc(zh)}</span>'
-        f'<span class="both b-en" lang="en">{esc(en)}</span></h2>{lead_html}</div></div>'
+        f'<h2 class="tq-title">{bt(en, zh)}</h2>{lead_html}</div></div>'
     )
 
 
@@ -409,7 +407,7 @@ def page_enlightenment(progress: dict) -> str:
     )
     body = (
         '<section class="hero"><div class="wrap hero-grid no-art"><div>'
-        f'<h1 class="et-h1">{ET_LOCKUP}</h1><p class="both et-lockup-zh" lang="zh-Hans">启蒙运动科技</p>'
+        f'<h1 class="et-h1">{ET_LOCKUP}</h1><p class="et-lockup-zh" lang="zh-Hans">启蒙运动科技</p>'
         f'<p class="eyebrow">{bt("Founder: Yang Xiao · Sapere aude", "创始人：Yang Xiao · 敢于运用你的理智")}</p>'
         f'<div class="lead">{lead}</div></div></div></section>'
     )
@@ -473,8 +471,8 @@ def page_404() -> str:
 
 # ---------------------------------------------------------------- homepage (from content/profile.json)
 
-def page_home(profile: dict, progress: dict, depth: int = 0) -> str:
-    p = "../" * depth
+def page_home(profile: dict, progress: dict) -> str:
+    p = ""
     def link(href: str) -> str:
         return href if re.match(r"^(https?:|mailto:|#)", href) else p + href
 
@@ -506,7 +504,7 @@ def page_home(profile: dict, progress: dict, depth: int = 0) -> str:
         for e in entries:
             org = f'<p class="cv-org">{L(e["org"])}</p>' if e.get("org") else ""
             text = f"<p>{L(e['text'])}</p>" if e.get("text") else ""
-            rows.append(f'<li><span class="cv-when">{esc(e.get("when", ""))}</span><div class="cv-what"><h3>{L(e["title"])}</h3>{org}{text}</div></li>')
+            rows.append(f'<li><span class="cv-when">{L(e["when"]) if isinstance(e.get("when"), dict) else esc(e.get("when", ""))}</span><div class="cv-what"><h3>{L(e["title"])}</h3>{org}{text}</div></li>')
         return f'<ul class="cv-list">{"".join(rows)}</ul>'
 
     numerals = iter(("III", "IV", "V", "VI", "VII"))
@@ -519,9 +517,9 @@ def page_home(profile: dict, progress: dict, depth: int = 0) -> str:
             for s in profile["skills"]
         )
         body += section(next(numerals), "Skills", "技能", f'<ul class="cv-list">{rows}</ul>')
-    return page(depth=depth, active="home", title_en="Yang Xiao", title_zh="Yang Xiao — 经济学与量化研究",
+    return page(depth=0, active="home", title_en="Yang Xiao", title_zh="Yang Xiao — 经济学与量化研究",
                 description="Yang Xiao: economics and quantitative research — Economics 2030, Professional Courses, Research Bank, Individual Research, Trove Quant and Enlightenment Technologies.",
-                body=body, path="", robots="noindex" if depth else "")
+                body=body, path="")
 
 
 # ---------------------------------------------------------------- driver
@@ -537,10 +535,7 @@ def outputs() -> dict[Path, str]:
         ROOT / "public-finance" / "index.html": page_public_finance(),
         ROOT / "404.html": page_404(),
     }
-    if PROFILE_PATH.exists():
-        profile = json.loads(PROFILE_PATH.read_text(encoding="utf-8"))
-        if profile.get("publish"):
-            out[ROOT / "index.html"] = page_home(profile, progress)
+    out[ROOT / "index.html"] = page_home(json.loads(PROFILE_PATH.read_text(encoding="utf-8")), progress)
     return out
 
 
@@ -559,22 +554,8 @@ def build(check: bool = False) -> int:
     return changed
 
 
-def preview_home() -> Path:
-    """Write the unpublished homepage to _preview/index.html (git-excluded) for review."""
-    profile = json.loads(PROFILE_PATH.read_text(encoding="utf-8"))
-    target = ROOT / "_preview" / "index.html"
-    target.parent.mkdir(parents=True, exist_ok=True)
-    target.write_text(page_home(profile, load_progress(), depth=1), encoding="utf-8", newline="\n")
-    print(f"preview written: {target.relative_to(ROOT)}")
-    return target
-
-
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--check", action="store_true", help="Fail if generated pages are stale.")
-    parser.add_argument("--preview-home", action="store_true", help="Write the homepage draft to _preview/ for review.")
     args = parser.parse_args()
-    if args.preview_home:
-        preview_home()
-    else:
-        build(args.check)
+    build(args.check)

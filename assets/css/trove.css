@@ -45,16 +45,15 @@ body.theme-trove :focus-visible { outline-color: var(--amber-700); }
 /* masthead re-skinned */
 body.theme-trove .mast { background: var(--paper); border-bottom-color: var(--rule-2); }
 body.theme-trove .mark-name { font-family: var(--cond); font-weight: 600; font-size: 17px; letter-spacing: .2em; }
-body.theme-trove .nav-item .b-en { font-family: var(--sans); font-size: 14.5px; }
+body.theme-trove .nav-item { font-family: var(--sans); font-size: 14.5px; }
 body.theme-trove .nav-item[aria-current="page"] { border-bottom: 3px solid var(--amber); }
 body.theme-trove .nav-item:hover { color: var(--amber-900); }
 body.theme-trove .lang-toggle, body.theme-trove .menu-toggle { font-family: var(--sans); }
 
-/* the bilingual signature: Chinese line first, English beneath at 0.82× in graphite */
-.tq-title { display: flex; flex-direction: column; gap: 2px; margin: 0 0 14px; }
-.tq-title .both { display: block; }
-.tq-title .b-zh { font-family: var(--serif-zh); font-weight: 700; color: var(--ink); }
-.tq-title .b-en { font-family: var(--cond); font-weight: 600; color: var(--umber); font-size: .82em; letter-spacing: .01em; }
+/* section titles: one language at a time (Barlow Condensed 600 / Source Han Sans Bold) */
+.tq-title { margin: 0 0 14px; }
+.tq-title [lang="en"] { font-family: var(--cond); font-weight: 600; letter-spacing: .01em; }
+.tq-title [lang="zh-Hans"] { font-family: var(--serif-zh); font-weight: 700; }
 
 /* amber short bar: heading start marker, 44 × 3 px */
 .tq-bar::before { content: ''; display: block; width: 44px; height: 3px; background: var(--amber); margin-bottom: 14px; }

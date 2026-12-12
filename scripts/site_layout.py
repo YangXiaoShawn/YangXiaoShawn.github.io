@@ -2,10 +2,11 @@
 """Shared page shell for the site: Enlightenment visual system, bilingual with a language toggle.
 
 Bilingual convention: every human-readable string is written twice, as sibling elements
-with lang="en" and lang="zh-Hans". site.css hides the inactive language; site.js switches
-it and remembers the choice. Elements that must always show both languages (navigation,
-section rail labels) carry the class "both". Chinese text never appears outside a
-lang="zh-Hans" element; scripts/verify_deployment.py enforces that rule.
+with lang="en" and lang="zh-Hans". A page shows one language at a time: site.css hides the
+inactive one, and the header button (site.js) switches language and remembers the choice.
+Only the button's own labels carry the class "both", which exempts them from that rule.
+Chinese text never appears outside a lang="zh-Hans" element; scripts/verify_deployment.py
+enforces that rule.
 """
 from __future__ import annotations
 
@@ -57,21 +58,11 @@ def bt(en: str, zh: str, tag: str = "span", cls: str = "") -> str:
     return bi(esc(en), esc(zh), tag, cls)
 
 
-def both(en: str, zh: str, cls: str = "") -> str:
-    """Both languages always visible (navigation, rail labels). Plain-text input."""
-    extra = f" {cls}" if cls else ""
-    return (
-        f'<span class="both b-en{extra}" lang="en">{esc(en)}</span>'
-        f'<span class="both b-zh{extra}" lang="zh-Hans">{esc(zh)}</span>'
-    )
-
-
 def rail(numeral: str, en: str, zh: str) -> str:
-    """Left-hand section label in the brand's two-column layout: numeral, Chinese, English."""
+    """Left-hand section label in the brand's two-column layout: numeral, then the label."""
     return (
         f'<div class="sec-rail"><span class="sec-num">{esc(numeral)}</span>'
-        f'<span class="both sec-zh" lang="zh-Hans">{esc(zh)}</span>'
-        f'<span class="both sec-en" lang="en">{esc(en)}</span></div>'
+        f'{bt(en, zh, "span", "sec-label")}</div>'
     )
 
 
@@ -95,7 +86,7 @@ def _nav(prefix: str, active: str) -> str:
     for key, path, en, zh in NAV:
         current = ' aria-current="page"' if key == active else ""
         href = f"{prefix}{path}" if path else f"{prefix}index.html"
-        items.append(f'<a class="nav-item" href="{href}"{current}>{both(en, zh)}</a>')
+        items.append(f'<a class="nav-item" href="{href}"{current}>{bt(en, zh)}</a>')
     return "".join(items)
 
 
@@ -108,9 +99,10 @@ def header(prefix: str, active: str) -> str:
         f'<span class="mark-sub">{bt("Economics · Quantitative Research", "经济学 · 量化研究")}</span>'
         "</a>"
         '<div class="mast-tools">'
-        '<button class="lang-toggle" type="button" data-lang-toggle aria-label="Switch language / 切换语言">'
-        '<span class="both lt-en" lang="en">EN</span><span class="lt-sep" aria-hidden="true">/</span>'
-        '<span class="both lt-zh" lang="zh-Hans">中文</span></button>'
+        # The button names the language it switches to.
+        '<button class="lang-toggle" type="button" data-lang-toggle>'
+        '<span class="both lt-to-zh" lang="zh-Hans">中文</span>'
+        '<span class="both lt-to-en" lang="en">English</span></button>'
         '<button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="site-nav">'
         f'{bt("Menu", "目录")}</button>'
         "</div></div>"

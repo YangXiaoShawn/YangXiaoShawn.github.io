@@ -18,7 +18,7 @@ from pathlib import Path
 
 from build_pages import hero, prism
 from build_research_portfolio import EVIDENCE, ORDER, SPACE, STORIES, fmt_pct, source_url
-from site_i18n_zh import MONITOR_ZH, STORIES_ZH
+from site_i18n_zh import COUNTRY_ZH, MONITOR_NAME_ZH, MONITOR_ZH, STORIES_ZH
 from site_layout import SITE_URL, bi, bt, crumbs, esc, page, section
 
 try:
@@ -254,6 +254,18 @@ MONTHS = {m: i for i, m in enumerate(("Jan", "Feb", "Mar", "Apr", "May", "Jun", 
 _INLINE_STYLE = re.compile(r' style="[^"]*"')
 
 
+def row_name(name: str) -> str:
+    """A monitor row name in both languages: strategy names from MONITOR_NAME_ZH,
+    country rows such as "KOR (EWY)" from COUNTRY_ZH."""
+    zh = MONITOR_NAME_ZH.get(name)
+    m = re.fullmatch(r"([A-Z]{3}) \(([A-Z]+)\)", name)
+    if zh is None and m and m[1] in COUNTRY_ZH:
+        zh = f"{COUNTRY_ZH[m[1]]}（{m[2]}）"
+    if zh is None:
+        raise SystemExit(f"Missing Chinese monitor row name in site_i18n_zh: {name!r}")
+    return bt(name, zh)
+
+
 def zh_label(label: str) -> str:
     """Chinese form of the monitor's date and period labels, e.g. 'Oct MTD (to Oct 28)'."""
     m = re.fullmatch(r"([A-Z][a-z]{2}) MTD \(to ([A-Z][a-z]{2}) (\d{1,2})\)", label)
@@ -317,7 +329,7 @@ def monitor_sections(rel_prefix: str, first: int) -> str:
         cells = "".join(fmt_pct(v) for v in r["daily"]) + "".join(
             fmt_pct(r[k]) for k in ("recent_settled_pct", "recent_incl_live_pct", "oct_mtd_pct", "since_sep29_pct", "since_sep01_pct")
         )
-        cf_rows.append(f'<tr{hl}><td><strong>{esc(r["name"])}</strong></td><td>{cat(r["category"])}</td>{cells}</tr>')
+        cf_rows.append(f'<tr{hl}><td><strong>{row_name(r["name"])}</strong></td><td>{cat(r["category"])}</td>{cells}</tr>')
     cf_head = (th("th_strategy") + th("th_type") + "".join(th_label(h) for h in cf["day_headers"])
                + th_label(cf["recent_settled_label"]) + th_label(cf["recent_all_label"]) + th_label(cf["oct_label"])
                + th("th_since_sep29") + th("th_since_sep01"))
@@ -336,7 +348,7 @@ def monitor_sections(rel_prefix: str, first: int) -> str:
     for r in em["rows"]:
         hl = ' class="row-highlight"' if r["category"] == "Timing Portfolio" else ""
         cells = "".join(fmt_pct(v) for v in r["daily"]) + "".join(fmt_pct(r[k]) for k in ("recent_cum_pct", "oct_mtd_pct", "ytd_2026_pct"))
-        em_rows.append(f'<tr{hl}><td><strong>{esc(r["name"])}</strong></td><td>{cat(r["category"])}</td>{cells}</tr>')
+        em_rows.append(f'<tr{hl}><td><strong>{row_name(r["name"])}</strong></td><td>{cat(r["category"])}</td>{cells}</tr>')
     em_tail = th_label(em["recent_cum_label"]) + th_label(em["oct_label"]) + th("th_ytd_2026")
     em_days = "".join(th_label(h) for h in em["day_headers"])
     em_head = th("th_factor_spread") + th("th_category") + em_days + em_tail
@@ -344,7 +356,7 @@ def monitor_sections(rel_prefix: str, first: int) -> str:
     cty_rows = []
     for r in em.get("countries", []):
         cells = "".join(fmt_pct(v) for v in r["daily"]) + "".join(fmt_pct(r[k]) for k in ("recent_cum_pct", "oct_mtd_pct", "ytd_2026_pct"))
-        cty_rows.append(f'<tr><td><strong>{esc(r["country_etf"])}</strong></td><td><span class="badge-cat">{T("badge_msci_em_country")}</span></td>{cells}</tr>')
+        cty_rows.append(f'<tr><td><strong>{row_name(r["country_etf"])}</strong></td><td><span class="badge-cat">{T("badge_msci_em_country")}</span></td>{cells}</tr>')
     cty_head = th("th_country_etf") + th("th_universe") + em_days + em_tail
 
     def layer(n: int, items: tuple[str, ...]) -> str:

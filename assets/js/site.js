@@ -11,9 +11,6 @@
     root.setAttribute('data-lang', lang);
     root.lang = lang === 'zh' ? 'zh-Hans' : 'en';
     document.title = lang === 'zh' ? titleZh : titleEn;
-    document.querySelectorAll('[data-lang-toggle]').forEach(function (button) {
-      button.setAttribute('aria-pressed', lang === 'zh' ? 'true' : 'false');
-    });
   }
 
   apply(current());
@@ -35,7 +32,7 @@
     });
   }
 
-  /* Sort by the text the reader currently sees (bilingual cells hold both languages). */
+  /* Sort by the text the reader currently sees (each cell holds both languages; one is hidden). */
   function cellText(cell) {
     var visible = cell.querySelector(current() === 'zh' ? '[lang="zh-Hans"]' : '[lang="en"]');
     return (visible || cell).textContent.trim();

@@ -110,7 +110,7 @@ CHARTS_ZH = {
         'title': '模型未达到简单基准',
         'subtitle': '效应估计误差 · 越低越好',
         'caption': '定向模型的误差高于一个已知真实平均效应的常数基准。本检验不支持“该模型能可靠识别谁获益更多”的说法。',
-        'columns': ['估计量', 'RMSE'],
+        'columns': ['估计量', '均方根误差'],
     },
     'policy-budget': {
         'title': '预算相同，定向无优势',
@@ -128,7 +128,7 @@ CHARTS_ZH = {
     'gdp-ranking': {
         'title': '全部六个 GDP 模型的排名均发生变化',
         'subtitle': '可得性相同、数据修订不同 · 8 次最终留出预测 · 预测期限 0',
-        'caption': '在最终 GDP 留出样本中，当后续修订值替换原始值时，Elastic Net 从第四升至第一，AR(1) 从第一降至第二。预测变量值与评分目标均被修订，而发布可得性保持不变。八次预测（2024 年 7 月–2026 年 4 月）太少，不足以确立模型的普遍优越性。',
+        'caption': '在最终 GDP 留出样本中，当后续修订值替换原始值时，弹性网络从第四升至第一，AR(1) 从第一降至第二。预测变量值与评分目标均被修订，而发布可得性保持不变。八次预测（2024 年 7 月–2026 年 4 月）太少，不足以确立模型的普遍优越性。',
         'columns': ['模型', '严格截至当时排名', '修订值固定掩码排名'],
     },
     # --- 03 RealEstate ------------------------------------------------------
@@ -253,15 +253,15 @@ MONITOR_ZH = {
     'layer2_kicker': '第 02 层 · 八个子项目',
     'layer2_heading': '三大研究支柱',
     'layer2_lead': '标准化的 <code>pyproject.toml</code> + <code>src/</code> 包结构，含 48 个规范的数据与报告产物：',
-    'layer2_li_causal': '<strong>因果与政策（01–04）：</strong><a href="{rel_prefix}projects/casuallab/">CasualLab</a>、<a href="{rel_prefix}projects/macroeconomics/">Macroeconomics</a>、<a href="{rel_prefix}projects/realestate/">RealEstate</a>、<a href="{rel_prefix}projects/tariff-incidence/">TariffIncidence</a>。',  # {rel_prefix} = rel_prefix
-    'layer2_li_micro': '<strong>微观结构与预测（05、07）：</strong><a href="{rel_prefix}projects/microstructure/">Microstructure</a>（144 个 L2 延迟情景）、<a href="{rel_prefix}projects/polymarket-factors/">PolymarketFactors</a>（4,000 个市场）。',  # {rel_prefix} = rel_prefix
-    'layer2_li_live': '<strong>实时追踪的因子择时（06、08）：</strong><a href="{rel_prefix}projects/em-factor-timing/">EMFactorTiming</a>（22 个新兴市场国家与 49 只 ETF）、<a href="{rel_prefix}projects/crypto-factors/">CryptoFactors</a>（105 个永续合约）。',  # {rel_prefix} = rel_prefix
+    'layer2_li_causal': '<strong>因果与政策（01–04）：</strong><a href="{rel_prefix}projects/casuallab/">实验与激励</a>、<a href="{rel_prefix}projects/macroeconomics/">实时宏观预测</a>、<a href="{rel_prefix}projects/realestate/">住房与家庭金融</a>、<a href="{rel_prefix}projects/tariff-incidence/">关税归宿</a>。',  # {rel_prefix} = rel_prefix
+    'layer2_li_micro': '<strong>微观结构与预测（05、07）：</strong><a href="{rel_prefix}projects/microstructure/">市场微观结构</a>（144 个 L2 延迟情景）、<a href="{rel_prefix}projects/polymarket-factors/">预测市场因子</a>（4,000 个市场）。',  # {rel_prefix} = rel_prefix
+    'layer2_li_live': '<strong>实时追踪的因子择时（06、08）：</strong><a href="{rel_prefix}projects/em-factor-timing/">新兴市场因子择时</a>（22 个新兴市场国家与 49 只 ETF）、<a href="{rel_prefix}projects/crypto-factors/">加密货币因子</a>（105 个永续合约）。',  # {rel_prefix} = rel_prefix
 
     'layer3_kicker': '第 03 层 · 实时验证',
     'layer3_heading': '自动同步与压力审计',
     'layer3_lead': '每次更新都会在 GitHub 与 Hugging Face 上运行 <code>verify_monorepo.py</code> 和 <code>sync_ecosystem.py</code>：',
     'layer3_li_audit': '<strong>4 部分实盘就绪审计：</strong>执行延迟（0m / 1m / 5m / 1h / 24h）、贴近现实的 24 个永续合约空头对冲（含 8h 资金费率）、容量压力测试（$10k–$5M），以及交易前异常报价（bad print）防护。',
-    'layer3_li_repro': '<strong>公开可复现：</strong>固定版本的 <a href="https://huggingface.co/datasets/ShawnChamberlain/open-economic-quant-research-data">HF Dataset</a>（{total_files:,} 个文件）与 <a href="https://huggingface.co/spaces/ShawnChamberlain/open-economic-quant-research-observatory">HF Space</a>。',  # {total_files} = EVIDENCE["portfolio"]["total_files"]
+    'layer3_li_repro': '<strong>公开可复现：</strong>固定版本的 <a href="https://huggingface.co/datasets/ShawnChamberlain/open-economic-quant-research-data">Hugging Face 数据集</a>（{total_files:,} 个文件）与 <a href="https://huggingface.co/spaces/ShawnChamberlain/open-economic-quant-research-observatory">Hugging Face 交互式 Space</a>。',  # {total_files} = EVIDENCE["portfolio"]["total_files"]
 
     # --- Daily monitor: heading --------------------------------------------
     'mon_kicker': '实时样本外监测 · 更新于 {generated_at_utc}',  # {generated_at_utc} = esc(mon["generated_at_utc"])
@@ -329,4 +329,185 @@ MONITOR_ZH = {
 
     'link_em_csv': '下载 EMFactorTiming 逐日 CSV ↗',
     'link_em_audit': '阅读新兴市场实盘就绪审计 ↗',
+}
+
+
+# ---------------------------------------------------------------------------
+# Chart text and chart data-table cells: English string -> Chinese.
+# build_research_portfolio.py writes a Chinese copy of each site figure
+# (assets/figures/<id>.zh.svg) from this table and fails if a label is missing.
+# Codes, tickers and units (AR(1), PM-LIQ, BTCUSDT, bp) stay as they are.
+# ---------------------------------------------------------------------------
+FIGURE_TEXT_ZH = {
+    # codes kept as they are
+    "AR(1)": "AR(1)", "PM-LIQ": "PM-LIQ", "PM-VOL": "PM-VOL", "PM-MOM": "PM-MOM", "PM-TTR": "PM-TTR",
+    "PM-DRIFT": "PM-DRIFT", "PM-EXTR": "PM-EXTR", "PM-SPREAD": "PM-SPREAD",
+    # 01 CasualLab
+    "Root mean squared error (effect units)": "均方根误差（效应单位）",
+    "Targeting model": "定向模型",
+    "Constant oracle": "常数基准（已知均值）",
+    "Mean incremental trips": "平均增量出行次数",
+    "Model-based": "基于模型",
+    "Random": "随机",
+    "Rule-based": "基于规则",
+    "Uniform": "均匀分配",
+    "RMSE": "均方根误差",
+    # 02 Macroeconomics
+    "Inputs selected after the forecast date": "预测日之后才可得的输入",
+    "As-of": "截至当时",
+    "Fixed mask": "固定掩码",
+    "Naive revised": "不受限制的最新值",
+    "Dark: future release · Red: future revision": "深色：未来发布 · 红色：未来修订",
+    "Blue: future release · Orange: future revision": "蓝色：未来发布 · 橙色：未来修订",
+    "Strict as-of": "严格截至当时",
+    "Revised, fixed mask": "修订值，固定掩码",
+    "Bridge": "桥接模型",
+    "Elastic Net": "弹性网络",
+    "Gradient boost": "梯度提升",
+    "Historical mean": "历史均值",
+    "No change": "无变化",
+    "Rank 1 = lowest forecast error": "排名 1 = 预测误差最低",
+    "FRED / ALFRED": "FRED / ALFRED",
+    "BLS / BEA": "BLS / BEA",
+    # 03 RealEstate
+    "Adjusted hazard ratio for a +1 percentage-point rate gap": "利率差每扩大 1 个百分点的调整后风险比",
+    "1.0 = no association": "1.0 = 无关联",
+    "Below 1: lower modeled exit hazard": "低于 1：模型估计的退出风险更低",
+    "Exit share in sampled loan-months": "样本贷款-月中的退出占比",
+    "Market rate − existing loan rate (percentage points)": "市场利率 − 现有贷款利率（百分点）",
+    "Unweighted sample exit share": "未加权样本退出占比",
+    "Complementary log-log": "互补双对数",
+    "SYNTHETIC": "合成数据",
+    "< −200 bp": "< −200 bp",
+    "−200 to −100": "−200 至 −100",
+    "−100 to 0": "−100 至 0",
+    "0 to +100": "0 至 +100",
+    "+100 to +200": "+100 至 +200",
+    "+200 to +300": "+200 至 +300",
+    "+300 to +400": "+300 至 +400",
+    "> +400 bp": "> +400 bp",
+    # 04 TariffIncidence
+    "Change in log unit value": "对数单位价值变化",
+    "Aug 2019": "2019 年 8 月",
+    "Dec 2019": "2019 年 12 月",
+    "Feb 2020": "2020 年 2 月",
+    "Sample ending month": "样本截止月份",
+    "Excluding duty": "不含关税",
+    "Including duty": "含关税",
+    "Tariff begins": "加征关税",
+    "Months relative to tariff implementation": "相对加征关税的月份",
+    "Pre-4A": "4A 清单前",
+    "End 2019": "截至 2019 年底",
+    "Full": "全样本",
+    "SYNTHETIC_PIPELINE_VALIDATION": "合成数据流程验证",
+    # 05 Microstructure
+    "Gross edge (basis points per unit turnover)": "毛优势（每单位换手的基点）",
+    "4 bp taker fee": "4 bp 吃单费用",
+    "Scenarios, sorted by gross edge": "情景（按毛优势排序）",
+    "● Gross edge per scenario": "● 各情景毛优势",
+    "Gross-positive scenarios": "毛优势为正的情景数",
+    "20 events": "20 个事件",
+    "100 events": "100 个事件",
+    "1 second": "1 秒",
+    "5 seconds": "5 秒",
+    "event_20": "20 个事件",
+    "event_100": "100 个事件",
+    "clock_1000ms": "1 秒",
+    "clock_5000ms": "5 秒",
+    "primary_test": "主检验",
+    "replication_test": "复验",
+    "BTCUSDT": "BTCUSDT",
+    "ETHUSDT": "ETHUSDT",
+    # 06 EMFactorTiming
+    "OOS R² vs own mean (%)": "样本外 R²（相对自身均值，%）",
+    "Shrinkage mean": "收缩均值",
+    "Elastic net (EM)": "弹性网络（新兴市场）",
+    "OLS (EM)": "OLS（新兴市场）",
+    "GBRT (pooled)": "GBRT（合并样本）",
+    "GBRT (EM)": "GBRT（新兴市场）",
+    "GBRT (DM → EM)": "GBRT（发达 → 新兴）",
+    "Neural net (EM)": "神经网络（新兴市场）",
+    "Own mean": "自身均值",
+    "Net Sharpe ratio (at 20 bp cost)": "净 Sharpe 比率（20 bp 成本）",
+    "Shrinkage-mean tilt": "收缩均值倾斜",
+    "Static equal-weight": "静态等权",
+    "Own-mean rule": "自身均值规则",
+    "Elastic Net (EM)": "弹性网络（新兴市场）",
+    "Neural Net (EM)": "神经网络（新兴市场）",
+    # 07 PolymarketFactors
+    "Price-neutral rank IC (OOS)": "价格中性秩 IC（样本外）",
+    "30-day momentum IC": "30 日动量 IC",
+    "1. Clip + % ret": "1. 截尾 + 百分比收益",
+    "2. Δp + filter": "2. Δp + 过滤",
+    "3. + Skip-day": "3. + 跳过一日",
+    "4. + Settlement": "4. + 剔除结算",
+    "5. + Executable": "5. + 可执行报价",
+    "genuine illiquidity discount (t = −8.2)": "真实的非流动性折价（t = −8.2）",
+    "genuine low-volatility premium (t = −6.7)": "真实的低波动溢价（t = −6.7）",
+    "genuine 30d reversal (t = −3.4)": "真实的 30 日反转（t = −3.4）",
+    "time to resolution (t = −3.5)": "距结算时间（t = −3.5）",
+    "artifact (collapses to zero)": "回测假象（归于零）",
+    "mostly price-level structure": "主要来自价格水平结构",
+    # 08 CryptoFactors
+    "730-day L/S Sharpe (as published)": "730 天多空 Sharpe（已发布）",
+    "Low-price range": "低价振幅",
+    "Funding rate": "资金费率",
+    "Retail L/S ratio": "散户多空比",
+    "Large taker buys": "大单主动买入",
+    "Ideal reversal": "理想反转",
+    "Cross-sect. mom.": "横截面动量",
+    "Top-trader ratio": "大户多空比",
+    "Post-publication return (%)": "发布后收益（%）",
+    "June 2026 (30d)": "2026 年 6 月（30 天）",
+    "July 2026 (31d)": "2026 年 7 月（31 天）",
+    "August 2026 (31d)": "2026 年 8 月（31 天）",
+    "Jun–Aug total (92d)": "6–8 月合计（92 天）",
+    "robust (bear-market defensive; OKX confirmed)": "稳健（熊市防御；OKX 验证）",
+    "strongest (91% rolling windows > 0; OKX confirmed)": "最强（91% 的滚动窗口 > 0；OKX 验证）",
+    "robust across halves (+11.8% post-pub)": "前后半段均稳健（发布后 +11.8%）",
+    "low confidence (parameter-fragile)": "置信度低（对参数敏感）",
+    "does not transfer (both halves negative)": "未能迁移（前后半段均为负）",
+    "contrarian (following top traders loses)": "逆向（跟随大户会亏损）",
+}
+
+# Daily-monitor row names (assets/data/daily_trading_monitor.json) -> Chinese.
+MONITOR_NAME_ZH = {
+    "BTC Spot/Perp Benchmark": "BTC 现货/永续基准",
+    "ETH Spot/Perp Benchmark": "ETH 现货/永续基准",
+    "Big-24 Equal-Weight Benchmark": "Big-24 等权基准",
+    "Wide-105 Equal-Weight Benchmark": "Wide-105 等权基准",
+    "Product B · Top-8 Big-Cap Long-Only": "产品 B · 前 8 大市值纯多头",
+    "Product B · Top-8 Beta-Hedged (Market-Neutral)": "产品 B · 前 8 Beta 对冲（市场中性）",
+    "v2.0 · 4-Factor Static Equal-Weight": "v2.0 · 4 因子静态等权",
+    "v2.0 · Inverse-Vol + Funding Squeeze Gate": "v2.0 · 逆波动率 + 资金费率挤压闸门",
+    "v2.0 · Gated + 15% Target Volatility": "v2.0 · 闸门 + 15% 目标波动率",
+    "Low-Price Range (AMP_lo, Wide-105)": "低价振幅（AMP_lo，Wide-105）",
+    "High-Volume Reversal (REV_hi, Wide-105)": "高成交量反转（REV_hi，Wide-105）",
+    "Taker Buy Ratio (OFI, Big-24)": "主动买入占比（OFI，Big-24）",
+    "Large-Trade Taker Imbalance (OFI_big, Big-24)": "大单主动买卖失衡（OFI_big，Big-24）",
+    "Open-Interest Change (dOI, Big-24)": "持仓量变化（dOI，Big-24）",
+    "Cross-Sectional Momentum (MOM, Wide-105)": "横截面动量（MOM，Wide-105）",
+    "Top-Trader Long/Short Ratio (TLS, Big-24)": "大户多空比（TLS，Big-24）",
+    "Retail Long/Short Contrarian (GLS, Big-24)": "散户多空逆向（GLS，Big-24）",
+    "Funding-Rate Contrarian Carry (FUND, Big-24)": "资金费率逆向套息（FUND，Big-24）",
+    "Investment / Conservative (IWD - IWF)": "投资 / 保守（IWD - IWF）",
+    "Low Risk / Min-Vol (USMV-SPY & EEMV-EEM)": "低风险 / 最小波动（USMV-SPY 与 EEMV-EEM）",
+    "Momentum (MTUM - SPY)": "动量（MTUM - SPY）",
+    "Value (VLUE-SPY & DEM-EEM)": "价值（VLUE-SPY 与 DEM-EEM）",
+    "EM Multi-Factor (EMGF - EEM)": "新兴市场多因子（EMGF - EEM）",
+    "Size / Small-Cap (IWM-SPY & DGS-EEM)": "规模 / 小盘（IWM-SPY 与 DGS-EEM）",
+    "Quality (QUAL - SPY)": "质量（QUAL - SPY）",
+    "Empirical Bayes Shrinkage Tilt (Defensive/Value)": "经验贝叶斯收缩倾斜（防御/价值）",
+    "Static Equal-Weight 7-Factor Basket": "静态等权 7 因子组合",
+    "S&P 500 Benchmark (SPY)": "标普 500 基准（SPY）",
+    "MSCI Emerging Markets Benchmark (EEM)": "MSCI 新兴市场基准（EEM）",
+    "EM 21-Country Equal-Weight Benchmark": "新兴市场 21 国等权基准",
+}
+
+# ISO 3166 alpha-3 codes used by the monitor's country rows, e.g. "KOR (EWY)" -> "韩国（EWY）".
+COUNTRY_ZH = {
+    "ARE": "阿联酋", "BRA": "巴西", "CHL": "智利", "CHN": "中国", "EGY": "埃及", "GRC": "希腊",
+    "IDN": "印度尼西亚", "IND": "印度", "KOR": "韩国", "KWT": "科威特", "MEX": "墨西哥", "MYS": "马来西亚",
+    "PER": "秘鲁", "PHL": "菲律宾", "POL": "波兰", "QAT": "卡塔尔", "SAU": "沙特阿拉伯", "THA": "泰国",
+    "TUR": "土耳其", "TWN": "台湾", "ZAF": "南非",
 }
