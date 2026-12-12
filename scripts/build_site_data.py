@@ -433,7 +433,7 @@ def external_links() -> str:
 
 def research_hub() -> str:
     en, zh, lead_en, lead_zh = SECTIONS["research"]
-    body = hero(bt("Yang Xiao · Applied economics & quantitative research", "Yang Xiao · 应用经济学与量化研究"),
+    body = hero(bt("Yang Xiao · Applied economics & quantitative research", "肖洋 · 应用经济学与量化研究"),
                 bt(en, zh), bt(lead_en, lead_zh, "p"), art=prism())
     body += section("I", "Studies", "研究",
                     bi("Each study starts from one question and states its conclusion in plain language; the figures, notes and limits follow on its page.",

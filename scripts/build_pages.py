@@ -49,21 +49,6 @@ def load_progress() -> dict:
 
 # ---------------------------------------------------------------- motifs (single ink line, one ochre element)
 
-def radiance() -> str:
-    rays = []
-    for k in range(48):
-        a = 2 * math.pi * k / 48
-        r1 = 140 if k % 2 == 0 else 106
-        x0, y0 = 150 + 34 * math.sin(a), 150 - 34 * math.cos(a)
-        x1, y1 = 150 + r1 * math.sin(a), 150 - r1 * math.cos(a)
-        rays.append(f"M{x0:.2f} {y0:.2f}L{x1:.2f} {y1:.2f}")
-    return (
-        '<svg class="motif" viewBox="0 0 300 300" aria-hidden="true" focusable="false">'
-        f'<path d="{"".join(rays)}" stroke="currentColor" stroke-width="0.9" stroke-linecap="round" fill="none"/>'
-        '<circle class="ochre" cx="150" cy="150" r="15"/></svg>'
-    )
-
-
 def prism() -> str:
     fan = []
     for i, y in enumerate((112, 134, 156, 178, 200, 222)):
@@ -334,7 +319,7 @@ def page_trove(progress: dict) -> str:
         '<section class="tq-hero"><div class="wrap">'
         '<h1 class="tq-h1"><img class="tq-lockup" src="../assets/brand/trove/trove-lockup.png" width="1089" height="264" '
         'alt="崇文量化科技 Trove Applied Quant&amp;Tech" /></h1>'
-        f'<p class="eyebrow">{bt("Founded 2021 · Founder: Yang Xiao", "2021 年创立 · 创始人：Yang Xiao")}</p>'
+        f'<p class="eyebrow">{bt("Founded 2021 · Founder: Yang Xiao", "2021 年创立 · 创始人：肖洋")}</p>'
         + (L(tq.get("summary"), "p", "lead") or bi(
             "A quantitative research group that turns published quantitative research into auditable, reproducible strategy code.",
             "一个把已发表的量化研究转化为可审计、可复现策略代码的量化研究团队。", "p", "lead"))
@@ -408,7 +393,7 @@ def page_enlightenment(progress: dict) -> str:
     body = (
         '<section class="hero"><div class="wrap hero-grid no-art"><div>'
         f'<h1 class="et-h1">{ET_LOCKUP}</h1><p class="et-lockup-zh" lang="zh-Hans">启蒙运动科技</p>'
-        f'<p class="eyebrow">{bt("Founder: Yang Xiao · Sapere aude", "创始人：Yang Xiao · 敢于运用你的理智")}</p>'
+        f'<p class="eyebrow">{bt("Founder: Yang Xiao · Sapere aude", "创始人：肖洋 · 敢于运用你的理智")}</p>'
         f'<div class="lead">{lead}</div></div></div></section>'
     )
     version = os_.get("version", "")
@@ -471,6 +456,33 @@ def page_404() -> str:
 
 # ---------------------------------------------------------------- homepage (from content/profile.json)
 
+def image_size(path: Path) -> tuple[int, int]:
+    """Pixel width and height of a PNG or JPEG file (standard library only)."""
+    data = path.read_bytes()
+    if data[:8] == b"\x89PNG\r\n\x1a\n":
+        return int.from_bytes(data[16:20], "big"), int.from_bytes(data[20:24], "big")
+    i = 2
+    while i < len(data):
+        if data[i] != 0xFF:
+            i += 1
+            continue
+        marker = data[i + 1]
+        if marker in (0xC0, 0xC1, 0xC2):
+            return int.from_bytes(data[i + 7:i + 9], "big"), int.from_bytes(data[i + 5:i + 7], "big")
+        i += 2 + int.from_bytes(data[i + 2:i + 4], "big")
+    raise SystemExit(f"Cannot read image size: {path}")
+
+
+def portrait(profile: dict) -> str:
+    """The homepage photo named in content/profile.json, once the file is in the repository."""
+    photo = profile.get("photo")
+    if not photo or not (ROOT / photo["src"]).exists():
+        return ""
+    width, height = image_size(ROOT / photo["src"])
+    return (f'<img class="portrait" src="{esc(photo["src"])}" alt="{esc(photo.get("alt", "Yang Xiao"))}" '
+            f'width="{width}" height="{height}" />')
+
+
 def page_home(profile: dict, progress: dict) -> str:
     p = ""
     def link(href: str) -> str:
@@ -479,7 +491,9 @@ def page_home(profile: dict, progress: dict) -> str:
     contact = "".join(
         f'<a class="{"btn" if i == 0 else "btn-line"}" href="{esc(link(c["href"]))}">{L(c["label"])}</a>' for i, c in enumerate(profile.get("contact", []))
     )
-    body = hero(L(profile["eyebrow"]), "Yang Xiao", L(profile["lead"], "p"), contact, radiance())
+    # English shows "Yang Xiao 肖洋"; Chinese shows 肖洋 alone.
+    name = '<span lang="en">Yang Xiao</span><span class="both name-zh" lang="zh-Hans">肖洋</span>'
+    body = hero(L(profile["eyebrow"]), name, L(profile["lead"], "p"), contact, portrait(profile))
     about = '<div class="prose">' + "".join(L(par, "p") for par in profile.get("about", [])) + "</div>"
     if profile.get("fields"):
         about += '<p class="note">' + L(profile["fields"]) + "</p>"
@@ -517,7 +531,7 @@ def page_home(profile: dict, progress: dict) -> str:
             for s in profile["skills"]
         )
         body += section(next(numerals), "Skills", "技能", f'<ul class="cv-list">{rows}</ul>')
-    return page(depth=0, active="home", title_en="Yang Xiao", title_zh="Yang Xiao — 经济学与量化研究",
+    return page(depth=0, active="home", title_en="Yang Xiao", title_zh="肖洋",
                 description="Yang Xiao: economics and quantitative research — Economics 2030, Professional Courses, Research Bank, Individual Research, Trove Quant and Enlightenment Technologies.",
                 body=body, path="")
 

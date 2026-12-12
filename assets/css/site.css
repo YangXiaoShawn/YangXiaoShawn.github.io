@@ -66,6 +66,8 @@ em { font-style: italic; }
 .mark:hover { color: var(--ink); }
 .mark-name { font-size: 15px; letter-spacing: .32em; text-transform: uppercase; }
 .mark-sub { font-size: 12px; color: var(--umber); letter-spacing: .04em; }
+.mark-zh { display: inline-block; white-space: nowrap; font-family: var(--serif-zh); letter-spacing: .18em; margin-left: .7em; }
+html[data-lang="zh"] .mark-zh { margin-left: 0; font-size: 17px; letter-spacing: .32em; }
 .mast-tools { display: flex; align-items: center; gap: 10px; }
 .lang-toggle, .menu-toggle { white-space: nowrap;
   font: inherit; font-size: 13px; color: var(--umber); background: transparent; border: 1px solid var(--rule);
@@ -95,6 +97,9 @@ html[data-lang="zh"] .nav-item { font-size: 14.5px; letter-spacing: .04em; }
 .lead-zh, .hero .lead [lang="zh-Hans"] { font-size: 18px; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
 .motif { width: 100%; height: auto; display: block; color: var(--ink); }
+.hero h1 .name-zh { font-family: var(--serif-zh); letter-spacing: .06em; }
+html:not([data-lang="zh"]) .hero h1 .name-zh { font-size: .5em; color: var(--umber); margin-left: .45em; vertical-align: .14em; }
+.portrait { display: block; width: 100%; max-width: 260px; height: auto; margin-left: auto; padding: 8px; background: var(--sheet); border: 1px solid var(--rule); }
 .motif .ochre { fill: var(--ochre); stroke: var(--ochre); }
 
 /* ---------- sections: rail + body ---------- */
@@ -309,6 +314,7 @@ th[data-sort-key]::after { content: ' ↕'; color: var(--umber-2); }
   :root { --gutter: 24px; }
   .hero-grid { grid-template-columns: minmax(0, 1fr); }
   .hero-art { max-width: 220px; order: -1; }
+  .portrait { max-width: 168px; margin-left: 0; }
   .sec-grid { grid-template-columns: minmax(0, 1fr); gap: 18px; }
   .sec-rail { flex-direction: row; flex-wrap: wrap; gap: 8px; align-items: baseline; border-bottom: 1px solid var(--rule-2); padding-bottom: 8px; }
   .notes .detail-layout { grid-template-columns: minmax(0, 1fr); }
@@ -335,6 +341,7 @@ th[data-sort-key]::after { content: ' ↕'; color: var(--umber-2); }
   .metric + .metric { padding-left: 0; border-left: 0; }
   .metric-value { font-size: 34px; }
   .mark-name { letter-spacing: .22em; }
+  .mark-zh { margin-left: .35em; letter-spacing: .08em; }
 }
 @media print {
   .mast-tools, .mast-nav, .foot-links { display: none; }

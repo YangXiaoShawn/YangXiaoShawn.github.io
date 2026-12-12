@@ -4,7 +4,8 @@
 Bilingual convention: every human-readable string is written twice, as sibling elements
 with lang="en" and lang="zh-Hans". A page shows one language at a time: site.css hides the
 inactive one, and the header button (site.js) switches language and remembers the choice.
-Only the button's own labels carry the class "both", which exempts them from that rule.
+Only the button's own labels and the Chinese name 肖洋 beside "Yang Xiao" carry the class
+"both", which exempts them from that rule.
 Chinese text never appears outside a lang="zh-Hans" element; scripts/verify_deployment.py
 enforces that rule.
 """
@@ -95,7 +96,7 @@ def header(prefix: str, active: str) -> str:
         '<header class="mast">'
         '<div class="wrap mast-top">'
         f'<a class="mark" href="{prefix}index.html">'
-        '<span class="mark-name">Yang Xiao</span>'
+        '<span class="mark-name"><span lang="en">Yang Xiao</span><span class="both mark-zh" lang="zh-Hans">肖洋</span></span>'
         f'<span class="mark-sub">{bt("Economics · Quantitative Research", "经济学 · 量化研究")}</span>'
         "</a>"
         '<div class="mast-tools">'
@@ -122,7 +123,7 @@ def footer(prefix: str) -> str:
         '<p class="foot-motto"><em>Sapere aude.</em> '
         f'{bt("Dare to use your own reason.", "敢于运用你的理智。")}</p>'
         f'<nav class="foot-links" aria-label="Elsewhere">{links}</nav>'
-        f'<p class="foot-copy">© {YEAR} Yang Xiao · {bt("All content is for research and teaching; nothing here is investment advice.", "本站内容仅用于研究与教学，不构成任何投资建议。")}</p>'
+        f'<p class="foot-copy">© {YEAR} {bt("Yang Xiao", "肖洋")} · {bt("All content is for research and teaching; nothing here is investment advice.", "本站内容仅用于研究与教学，不构成任何投资建议。")}</p>'
         "</div></footer>"
     )
 
@@ -149,8 +150,10 @@ def page(
     """
     if prefix is None:
         prefix = "../" * depth
-    full_title_en = f"{title_en} | Yang Xiao" if title_en != "Yang Xiao" else "Yang Xiao — Economics & Quantitative Research"
-    full_title_zh = f"{title_zh} | Yang Xiao"
+    if title_en == "Yang Xiao":
+        full_title_en, full_title_zh = "Yang Xiao — Economics & Quantitative Research", "肖洋 — 经济学与量化研究"
+    else:
+        full_title_en, full_title_zh = f"{title_en} | Yang Xiao", f"{title_zh} | 肖洋"
     fonts = FONTS_TROVE if theme == "trove" else FONTS_ET
     theme_css = f'<link rel="stylesheet" href="{prefix}assets/css/trove.css" />' if theme == "trove" else ""
     extra_js = "".join(f'<script src="{prefix}{src}" defer></script>' for src in scripts)
