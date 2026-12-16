@@ -22,6 +22,10 @@
       "label": {"en": "Backtested", "zh": "已回测"}
     },
     {
+      "count": ["strategy", "oos_validated"],
+      "label": {"en": "Out of sample", "zh": "样本外"}
+    },
+    {
       "count": ["strategy", "paper_trading"],
       "label": {"en": "Paper trading", "zh": "模拟盘"}
     },

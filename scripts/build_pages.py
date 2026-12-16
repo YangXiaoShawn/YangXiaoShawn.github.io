@@ -32,6 +32,37 @@ STREAM_STATUS = {
     "maintained": ("Maintained", "维护中"),
     "paused": ("Paused", "暂停"),
 }
+STAGE_LABELS = {
+    "build": ("Building", "构建中"),
+    "replicating": ("Replicating", "复现中"),
+    "validating": ("Validating", "核验中"),
+    "paper_trading": ("Paper trading", "模拟盘"),
+    "live": ("Live", "实盘"),
+    "maintained": ("Maintained", "维护中"),
+    "paused": ("Paused", "暂停"),
+    "active": ("Active", "进行中"),
+}
+CI_LABELS = {
+    "pass": ("CI passed", "CI 通过"),
+    "fail": ("CI failed", "CI 未通过"),
+    "pending": ("CI pending", "CI 进行中"),
+    "unknown": ("CI not reported", "未报告 CI"),
+}
+# Homepage totals read these exact English labels from section metrics.
+OVERVIEW_FIELDS = (
+    (("Verified against the source",), "Verified replications", "已验证复现"),
+    (("Backtested",), "Backtested", "已回测"),
+    (("Out of sample",), "Out of sample", "样本外"),
+    (("Paper trading", "Paper strategies"), "Paper", "模拟"),
+    (("Live", "Live strategies"), "Live", "实盘"),
+)
+PERFORMANCE_LABELS = ("Annualized return", "Sharpe ratio", "Maximum drawdown")
+COUNT_RE = re.compile(r"^(?:\d{1,3}(?:,\d{3})*|\d+)$")
+MONEY_TEXT = re.compile(r"(?:\$|¥|￥)\s*\d|\d[\d,]*(?:\.\d+)?\s*(?:元|万元|亿元|美元)")
+HIDDEN_METRIC_LABELS = {
+    "amount", "amounts", "capital", "nav", "aum", "notional", "pnl", "balance",
+    "cash", "holdings", "positions", "qty", "quantity", "shares", "order", "orders",
+}
 
 
 def L(obj, tag: str = "span", cls: str = "") -> str:
@@ -158,6 +189,156 @@ def progress_bars(items: list[dict]) -> str:
     return f'<ul class="progress-list">{"".join(rows)}</ul>'
 
 
+def metric_is_public(metric: dict) -> bool:
+    """Drop amount, holding and order fields if one ever reaches a page."""
+    label = ((metric.get("label") or {}).get("en") or "").strip().lower()
+    if label in HIDDEN_METRIC_LABELS:
+        return False
+    parts = [str(metric.get("value") or "")]
+    for key in ("label", "detail"):
+        block = metric.get(key) or {}
+        if isinstance(block, dict):
+            parts.extend(str(block.get(lang) or "") for lang in ("en", "zh"))
+    return MONEY_TEXT.search(" ".join(parts)) is None
+
+
+def parse_count(value: object) -> int | None:
+    if not isinstance(value, str) or not COUNT_RE.fullmatch(value.strip()):
+        return None
+    return int(value.replace(",", ""))
+
+
+def overview_total(progress: dict, labels: tuple[str, ...]) -> str | None:
+    """Sum one section-level metric across sections. Stream rows are not added again."""
+    total = None
+    for name, section in progress.items():
+        if name == "generated_at" or not isinstance(section, dict):
+            continue
+        for metric in section.get("metrics") or []:
+            if not isinstance(metric, dict) or not metric_is_public(metric):
+                continue
+            if (metric.get("label") or {}).get("en") not in labels:
+                continue
+            number = parse_count(metric.get("value"))
+            if number is None:
+                continue
+            total = number if total is None else total + number
+    if total is None:
+        return None
+    return f"{total:,}"
+
+
+def engine_version(progress: dict) -> str | None:
+    finance = progress.get("finance_os") or {}
+    version = finance.get("version") if isinstance(finance, dict) else None
+    if isinstance(version, str) and version.strip():
+        return version.strip()
+    return None
+
+
+def overview_line(progress: dict) -> str:
+    """One bilingual strip: verified replications, strategy stages, engine version."""
+    items = []
+    for labels, en, zh in OVERVIEW_FIELDS:
+        value = overview_total(progress, labels)
+        shown = esc(value) if value is not None else "—"
+        items.append(f"<li><strong class=\"num\">{shown}</strong>{bt(en, zh)}</li>")
+    version = engine_version(progress)
+    shown = esc(version) if version else "—"
+    items.append(f"<li><strong class=\"num\">{shown}</strong>{bt('Engine', '引擎版本')}</li>")
+    return (
+        '<section class="overview-strip"><div class="wrap">'
+        f'<ul class="overview-line">{"".join(items)}</ul></div></section>'
+    )
+
+
+def status_dot(state: str) -> str:
+    kind = state if state in CI_LABELS else "unknown"
+    en, zh = CI_LABELS[kind]
+    return (
+        f'<span class="status-dot {esc(kind)}"><span class="dot" aria-hidden="true"></span>'
+        f"{bt(en, zh)}</span>"
+    )
+
+
+def performance_notes(metrics: list) -> str:
+    """Percent return, Sharpe and drawdown only. Live and paper rows carry nothing else."""
+    groups: dict[str, list] = {}
+    order: list[str] = []
+    for metric in metrics or []:
+        if not isinstance(metric, dict) or not metric_is_public(metric):
+            continue
+        if (metric.get("label") or {}).get("en") not in PERFORMANCE_LABELS:
+            continue
+        detail = metric.get("detail") or {}
+        key = detail.get("en") or ""
+        if key not in groups:
+            groups[key] = []
+            order.append(key)
+        groups[key].append(metric)
+    lines = []
+    for key in order:
+        sample = groups[key][0]
+        head = f"{L(sample.get('detail'))} " if sample.get("detail") else ""
+        values = " · ".join(
+            f'{L(metric.get("label"))} <strong class="num">{esc(metric.get("value", ""))}</strong>'
+            for metric in groups[key]
+        )
+        lines.append(f'<p class="board-perf">{head}{values}</p>')
+    return "".join(lines)
+
+
+def project_board(items: list[dict] | None) -> str:
+    """Public-name, stage, done/total bar, date and CI dot. Empty when there are no rows."""
+    if not items:
+        return ""
+    head = (
+        '<div class="board-head" role="row">'
+        f'{bt("Public name", "公开名称")}'
+        f'{bt("Stage", "阶段")}'
+        f'{bt("Progress", "进度")}'
+        f'{bt("Updated", "更新日期")}'
+        f'{bt("CI", "CI")}'
+        "</div>"
+    )
+    rows = []
+    for item in items:
+        alias = str(item.get("alias") or item.get("id") or "")
+        label = item.get("label")
+        name = L(label) if label else esc(alias)
+        stage = str(item.get("stage") or item.get("status") or "")
+        stage_text = bt(*STAGE_LABELS[stage]) if stage in STAGE_LABELS else esc(stage)
+        bars = item.get("progress") or []
+        progress = progress_bars(bars) if bars else '<span class="num muted">—</span>'
+        updated = esc(item.get("updated") or "")
+        rows.append(
+            f'<article class="board-row" role="row" data-project="{esc(alias)}">'
+            f'<h3 class="board-name">{name}</h3>'
+            f'<p class="board-stage">{stage_text}</p>'
+            f'<div class="board-progress">{progress}</div>'
+            f'<p class="board-updated"><span class="num">{updated}</span></p>'
+            f'<p class="board-ci">{status_dot(str(item.get("ci") or "unknown"))}</p>'
+            f"{performance_notes(item.get('metrics') or [])}</article>"
+        )
+    return f'<div class="board" role="table">{head}{"".join(rows)}</div>'
+
+
+def section_progress_block(block: dict | None) -> str:
+    """Section totals plus the project board. Empty when the snapshot has neither."""
+    if not isinstance(block, dict):
+        return ""
+    chunks = []
+    metrics_html = [metric for metric in (block.get("metrics") or []) if metric_is_public(metric)]
+    if metrics_html:
+        chunks.append(metrics(metrics_html))
+    if block.get("progress"):
+        chunks.append(progress_bars(block["progress"]))
+    board = project_board(block.get("streams") or [])
+    if board:
+        chunks.append(board)
+    return "".join(chunks)
+
+
 def timeline(items: list[dict]) -> str:
     rows = []
     rank = {"done": 0, "active": 1, "planned": 2}
@@ -177,7 +358,8 @@ def streams(items: list[dict]) -> str:
         status = s.get("status", "maintained")
         en, zh = STREAM_STATUS.get(status, STREAM_STATUS["maintained"])
         mets = "".join(
-            f'<li><span>{L(m.get("label"))}</span><strong>{esc(m["value"])}</strong></li>' for m in s.get("metrics", [])
+            f'<li><span>{L(m.get("label"))}</span><strong>{esc(m["value"])}</strong></li>'
+            for m in s.get("metrics", []) if metric_is_public(m)
         )
         mets_html = f'<ul class="stream-metrics">{mets}</ul>' if mets else ""
         cards.append(
@@ -201,7 +383,7 @@ def snapshot_note(data: dict, generated: str) -> str:
 
 # ---------------------------------------------------------------- pages
 
-def page_economics_2030() -> str:
+def page_economics_2030(progress: dict | None = None) -> str:
     body = hero(
         bt("In development · Enlightenment Technologies", "编写中 · 因来明科技"),
         bi("Economics 2030<span class=\"sub\">Learning and Researching</span>", "经济学 2030<span class=\"sub\">学习与研究</span>"),
@@ -242,12 +424,15 @@ def page_economics_2030() -> str:
         + f'<a href="../courses/">{bt("Professional Courses →", "职业课程 →")}</a></div>'
     )
     body += section("I", "Aim", "宗旨", aim) + section("II", "Structure", "结构", tracks) + section("III", "Status", "进度", status)
+    extra = section_progress_block((progress or {}).get("economics_2030"))
+    if extra:
+        body += section("IV", "Progress", "进度", extra)
     return page(depth=1, active="economics-2030", title_en="Economics 2030: Learning and Researching", title_zh="经济学 2030：学习与研究",
                 description="Economics 2030: a forward-looking economics textbook for learning and research with data and code. In development.",
                 body=body, path="economics-2030/")
 
 
-def page_courses() -> str:
+def page_courses(progress: dict | None = None) -> str:
     body = hero(
         bt("In development", "筹备中"),
         bt("Professional Courses", "职业课程"),
@@ -272,6 +457,9 @@ def page_courses() -> str:
     body += section("II", "Status", "进度",
                     bi("The series is being designed. Course pages, schedules and materials will appear here when the first course opens.", "系列课程正在设计中。首门课程开课时，课程页面、安排和资料会发布在这里。", "p")
                     + f'<div class="links-row"><a href="../economics-2030/">{bt("Economics 2030 →", "经济学 2030 →")}</a></div>')
+    extra = section_progress_block((progress or {}).get("courses"))
+    if extra:
+        body += section("III", "Progress", "进度", extra)
     return page(depth=1, active="courses", title_en="Professional Courses", title_zh="职业课程",
                 description="A career-oriented course series in economics, finance and quantitative research. In development.",
                 body=body, path="courses/")
@@ -289,9 +477,10 @@ def page_research_bank(progress: dict) -> str:
     parts = ""
     if rb.get("metrics"):
         parts += section("I", "Overview", "概览", metrics(rb["metrics"]) + snapshot_note(rb, progress.get("generated_at", "")))
-    if rb.get("progress"):
+    if rb.get("progress") or rb.get("streams"):
         parts += section("II", "Progress", "进度",
-                         progress_bars(rb["progress"])
+                         (progress_bars(rb["progress"]) if rb.get("progress") else "")
+                         + project_board(rb.get("streams") or [])
                          + f'<p class="note">{bt("Status labels follow each paper’s own review record. A completed main-conclusion review is not counted as a full replication.", "状态以每篇论文自身的审阅记录为准；主要结论审阅完成不计为全文复现。")}</p>')
     if rb.get("streams"):
         parts += section("III", "Replication streams", "复现方向",
@@ -336,6 +525,7 @@ def page_trove(progress: dict) -> str:
         f'<section class="tq-sec"><div class="wrap">{tq_head("01", "Overview", "概览")}'
         f'<div class="tq-kpis">{kpis}</div>'
         f'<p class="tq-note" style="margin-top:14px">{bt("Snapshot generated on", "快照生成于")} {esc(generated)}{bt("; latest repository update", "；仓库最近更新")} {esc(tq.get("updated", ""))}.</p>'
+        f'{project_board(tq.get("streams") or [])}'
         "</div></section>"
     )
     families = tq.get("streams", [])
@@ -403,6 +593,7 @@ def page_enlightenment(progress: dict) -> str:
         + "</div>"
         + (metrics(os_["metrics"]) if os_.get("metrics") else "")
         + (progress_bars(os_["progress"]) if os_.get("progress") else "")
+        + project_board(os_.get("streams") or [])
         + snapshot_note(os_, progress.get("generated_at", ""))
     )
     parts = section("I", "Finance OS", "金融操作系统", sec1)
@@ -494,6 +685,7 @@ def page_home(profile: dict, progress: dict) -> str:
     # English shows "Yang Xiao 肖洋"; Chinese shows 肖洋 alone.
     name = '<span lang="en">Yang Xiao</span><span class="both name-zh" lang="zh-Hans">肖洋</span>'
     body = hero(L(profile["eyebrow"]), name, L(profile["lead"], "p"), contact, portrait(profile))
+    body += overview_line(progress)
     about = '<div class="prose">' + "".join(L(par, "p") for par in profile.get("about", [])) + "</div>"
     if profile.get("fields"):
         about += '<p class="note">' + L(profile["fields"]) + "</p>"
@@ -546,8 +738,8 @@ def page_home(profile: dict, progress: dict) -> str:
 def outputs() -> dict[Path, str]:
     progress = load_progress()
     out = {
-        ROOT / "economics-2030" / "index.html": page_economics_2030(),
-        ROOT / "courses" / "index.html": page_courses(),
+        ROOT / "economics-2030" / "index.html": page_economics_2030(progress),
+        ROOT / "courses" / "index.html": page_courses(progress),
         ROOT / "replications" / "index.html": page_research_bank(progress),
         ROOT / "trove-quant" / "index.html": page_trove(progress),
         ROOT / "enlightenment" / "index.html": page_enlightenment(progress),
