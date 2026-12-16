@@ -160,7 +160,8 @@ def stray_chinese(path: Path) -> list[str]:
             elif isinstance(node, list):
                 for item in node:
                     walk(item, key)
-            elif isinstance(node, str) and key != "zh" and CJK.search(node):
+            # "alias" is the import matching key (shown only through its bilingual label).
+            elif isinstance(node, str) and key not in ("zh", "alias") and CJK.search(node):
                 found.append(node[:40])
 
         walk(json.loads(text))

@@ -392,6 +392,33 @@ def performance_metrics(segment: dict, allowed: list[str]) -> list[dict]:
     return metrics
 
 
+CJK_RE = re.compile(r"[\u3400-\u9fff\uf900-\ufaff]")
+UNNAMED_LABEL_EN = "Unnamed project"
+
+
+def load_alias_labels(raw: Any) -> dict[str, dict]:
+    """Optional English (and Chinese) names for public aliases. A label map, not an allow-list."""
+    if not isinstance(raw, dict):
+        raise ProgressImportError("template alias labels are invalid")
+    labels: dict[str, dict] = {}
+    for alias, pair in raw.items():
+        if not isinstance(alias, str) or not alias.strip():
+            raise ProgressImportError("template alias labels are invalid")
+        label = bilingual_pair(pair, "alias_labels")
+        if CJK_RE.search(label["en"]):
+            raise ProgressImportError("template alias label en has Chinese text")
+        labels[alias] = label
+    return labels
+
+
+def alias_label(alias: str, labels: dict[str, dict]) -> dict:
+    if alias in labels:
+        return labels[alias]
+    if CJK_RE.search(alias):
+        return {"en": UNNAMED_LABEL_EN, "zh": alias}
+    return {"en": alias, "zh": alias}
+
+
 def load_template(template: dict) -> dict[str, dict]:
     if not isinstance(template, dict) or template.get("schema") != TEMPLATE_SCHEMA:
         raise ProgressImportError("template schema is not homepage.progress_template.v1")
@@ -405,6 +432,7 @@ def load_template(template: dict) -> dict[str, dict]:
     sections = template.get("sections")
     if not isinstance(sections, list):
         raise ProgressImportError("template sections are invalid")
+    alias_labels = load_alias_labels(template.get("alias_labels", {}))
     by_id: dict[str, dict] = {}
     for section in sections:
         if not isinstance(section, dict) or section.get("id") not in SECTION_ORDER:
@@ -451,6 +479,7 @@ def load_template(template: dict) -> dict[str, dict]:
                 "visibility": visibility,
             })
         record = {
+            "alias_labels": alias_labels,
             "entries": normalized_entries,
             "id": section_id,
             "metrics": section.get("metrics", shared_metrics),
@@ -545,7 +574,7 @@ def default_entries(template_section: dict, by_alias: dict[str, dict]) -> list[d
         entries.append({
             "alias": alias,
             "id": entry_id(alias),
-            "label": {"en": alias, "zh": alias},
+            "label": alias_label(alias, template_section.get("alias_labels", {})),
             "metrics": template_section["metrics"],
             "performance": template_section["performance"],
             "summary": {

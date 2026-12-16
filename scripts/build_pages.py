@@ -315,7 +315,7 @@ def project_board(items: list[dict] | None) -> str:
         progress = progress_bars(bars) if bars else '<span class="num muted">—</span>'
         updated = esc(item.get("updated") or "")
         rows.append(
-            f'<article class="board-row" role="row" data-project="{esc(alias)}">'
+            f'<article class="board-row" role="row" data-project="{esc(item.get("id") or alias)}">'
             f'<h3 class="board-name">{name}</h3>'
             f'<p class="board-stage">{stage_text}</p>'
             f'<div class="board-progress">{progress}</div>'
