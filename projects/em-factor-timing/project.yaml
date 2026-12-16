@@ -13,7 +13,7 @@ authors:
   - Repository owner and maintainer
 original_source: EMFactorTiming workspace project
 original_sample_period: JKP factor returns from 1926 (United States) and 1986 onward for international developed and emerging markets.
-updated_sample_period: JKP panel through 2025-12 (312 OOS months, 801,536 country-factor-months in 22 emerging markets) plus tradable 49-ETF out-of-sample daily tracking through 2026-10-28.
+updated_sample_period: JKP panel through 2025-12 (312 OOS months, 801,536 country-factor-months in 22 emerging markets) plus an archived tradable 49-ETF out-of-sample record through 2026-10-28.
 data_sources:
   - Jensen, Kelly, and Pedersen (2023) global factor returns (jkpfactors.com, 153 factors across 93 countries)
   - MSCI market classification and historical reclassification announcements
