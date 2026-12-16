@@ -239,8 +239,11 @@ def engine_version(progress: dict) -> str | None:
 def overview_line(progress: dict) -> str:
     """One bilingual strip: verified replications, strategy stages, engine version."""
     items = []
-    for labels, en, zh in OVERVIEW_FIELDS:
-        value = overview_total(progress, labels)
+    values = [overview_total(progress, labels) for labels, _en, _zh in OVERVIEW_FIELDS]
+    if all(value is None for value in values):
+        # No imported counts yet: leave the strip out instead of a row of dashes.
+        return ""
+    for (labels, en, zh), value in zip(OVERVIEW_FIELDS, values):
         shown = esc(value) if value is not None else "—"
         items.append(f"<li><strong class=\"num\">{shown}</strong>{bt(en, zh)}</li>")
     version = engine_version(progress)
