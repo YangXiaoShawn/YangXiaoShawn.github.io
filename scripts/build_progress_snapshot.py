@@ -582,9 +582,34 @@ def build_trove_quant(cfg: dict, ctx: Context, private_names: set) -> dict:
     return section
 
 
-def build_enlightenment_os(cfg: dict, ctx: Context) -> dict:
+def platform_config(config: dict, hashes: set[str]) -> dict:
+    """The finance section of a local snapshot config.
+
+    Prefer the public id. A local file may still use an older key: accept it
+    only when the whole key normalizes to a digest in the hash list. The key
+    is never printed.
+    """
+    block = config.get("finance_os")
+    if isinstance(block, dict):
+        return block
+    from forbidden_names import digest, normalize_name
+    found = None
+    for key, value in config.items():
+        if not isinstance(key, str) or not isinstance(value, dict):
+            continue
+        if digest(normalize_name(key)) not in hashes:
+            continue
+        if found is not None:
+            raise SnapshotError("finance_os config is ambiguous")
+        found = value
+    if found is None:
+        raise SnapshotError("finance_os config is missing")
+    return found
+
+
+def build_finance_os(cfg: dict, ctx: Context) -> dict:
     values = evaluate_all(cfg["values"], cfg["repo"], cfg, ctx)
-    section = base_section(cfg, values, ctx, "enlightenment_os")
+    section = base_section(cfg, values, ctx, "finance_os")
     fmt = formatted(values, ctx)
     updated = pushed_date(cfg["repo"])
     registry = py_registry(cfg["repo"], cfg["values"]["sections"]["path"],
@@ -595,7 +620,7 @@ def build_enlightenment_os(cfg: dict, ctx: Context) -> dict:
         if text is None:
             raise SnapshotError(f"no curated text for platform section {entry['id']!r}")
         section_fmt = formatted({"ready": entry["ready"], "planned": entry["planned"]}, ctx)
-        what = f"enlightenment_os.streams[{entry['id']}]"
+        what = f"finance_os.streams[{entry['id']}]"
         streams.append({
             "id": entry["id"],
             "label": bilingual(text["label"], section_fmt, f"{what}.label"),
@@ -608,11 +633,11 @@ def build_enlightenment_os(cfg: dict, ctx: Context) -> dict:
     section["updated"] = updated
     section["version"] = values["version"]
     section["capabilities"] = [
-        {"label": bilingual(c["label"], fmt, f"enlightenment_os.capabilities[{i}].label"),
-         "summary": bilingual(c["summary"], fmt, f"enlightenment_os.capabilities[{i}].summary")}
+        {"label": bilingual(c["label"], fmt, f"finance_os.capabilities[{i}].label"),
+         "summary": bilingual(c["summary"], fmt, f"finance_os.capabilities[{i}].summary")}
         for i, c in enumerate(cfg["capabilities"])
     ]
-    section["disclaimer"] = bilingual(cfg["disclaimer"], fmt, "enlightenment_os.disclaimer")
+    section["disclaimer"] = bilingual(cfg["disclaimer"], fmt, "finance_os.disclaimer")
     return section
 
 
@@ -719,6 +744,14 @@ def validate_schema(snapshot: dict) -> None:
 # --------------------------------------------------------------------------- main
 
 
+def _name_hashes() -> set[str]:
+    from forbidden_names import load_hashes
+    path = ROOT / "config" / "forbidden_name_hashes.txt"
+    if not path.is_file():
+        return set()
+    return load_hashes(path)
+
+
 def parse_args(argv: list[str]) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("--config", type=Path, default=DEFAULT_CONFIG,
@@ -743,7 +776,7 @@ def main(argv: list[str] | None = None) -> int:
         "generated_at": as_of.isoformat(),
         "research_bank": build_research_bank(config["research_bank"], ctx),
         "trove_quant": build_trove_quant(config["trove_quant"], ctx, private_names),
-        "finance_os": build_enlightenment_os(config["enlightenment_os"], ctx),
+        "finance_os": build_finance_os(platform_config(config, _name_hashes()), ctx),
     }
     text = json.dumps(snapshot, sort_keys=True, indent=2, ensure_ascii=False) + "\n"
     validate_schema(snapshot)

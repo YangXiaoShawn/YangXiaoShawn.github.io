@@ -43,8 +43,11 @@ script does not fill them with zero.
 The written file is checked with build_progress_snapshot.validate_schema,
 validate_section and assert_no_leaks, and with the hashed-name list.
 
-    python scripts/import_public_progress.py PATH
     python scripts/import_public_progress.py PATH --output SOMEWHERE
+
+The default output is assets/data/progress.json. Until a real public file
+exists and the template lists the aliases to show, pass --output. The
+snapshot published in this repository was not produced by this script.
 """
 
 from __future__ import annotations

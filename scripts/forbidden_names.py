@@ -25,6 +25,11 @@ def digest(text: str) -> str:
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
 
 
+def normalize_name(text: str) -> str:
+    """Lowercase and join every letter-or-digit token. Separators disappear."""
+    return "".join(TOKEN_RE.findall(text.lower()))
+
+
 def windows(text: str, max_window: int = MAX_WINDOW) -> list[str]:
     """Lowercase tokens and the joins of up to max_window adjacent tokens."""
     tokens = TOKEN_RE.findall(text.lower())
