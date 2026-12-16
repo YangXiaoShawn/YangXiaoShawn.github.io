@@ -1,0 +1,104 @@
+{
+  "schema": "homepage.progress_template.v1",
+  "count_metrics": [
+    {
+      "count": ["replication", "catalogued"],
+      "label": {"en": "Catalogued", "zh": "已登记"}
+    },
+    {
+      "count": ["replication", "reproduced"],
+      "label": {"en": "Reproduced", "zh": "已复现"}
+    },
+    {
+      "count": ["replication", "verified"],
+      "label": {"en": "Verified against the source", "zh": "已对照原文核验"}
+    },
+    {
+      "count": ["strategy", "total"],
+      "label": {"en": "Strategies", "zh": "策略"}
+    },
+    {
+      "count": ["strategy", "backtested"],
+      "label": {"en": "Backtested", "zh": "已回测"}
+    },
+    {
+      "count": ["strategy", "paper_trading"],
+      "label": {"en": "Paper trading", "zh": "模拟盘"}
+    },
+    {
+      "count": ["strategy", "live"],
+      "label": {"en": "Live", "zh": "实盘"}
+    }
+  ],
+  "progress": [
+    {
+      "done": ["replication", "reproduced"],
+      "total": ["replication", "catalogued"],
+      "label": {"en": "Replications reproduced", "zh": "复现完成"},
+      "unit": {"en": "items", "zh": "项"}
+    },
+    {
+      "done": ["strategy", "backtested"],
+      "total": ["strategy", "total"],
+      "label": {"en": "Strategies backtested", "zh": "策略已回测"},
+      "unit": {"en": "strategies", "zh": "个"}
+    }
+  ],
+  "performance_fields": ["annualized_return", "sharpe", "max_drawdown"],
+  "sections": [
+    {
+      "id": "research_bank",
+      "summary": {
+        "en": "Auditable replications of published research in economics and finance.",
+        "zh": "经济学与金融学已发表研究的可审计复现。"
+      },
+      "entries": []
+    },
+    {
+      "id": "trove_quant",
+      "summary": {
+        "en": "A quantitative research group that turns published research into auditable, reproducible strategy code.",
+        "zh": "把已发表的量化研究转化为可审计、可复现策略代码的量化研究团队。"
+      },
+      "entries": []
+    },
+    {
+      "id": "individual_research",
+      "summary": {
+        "en": "Empirical studies and working papers published on this site.",
+        "zh": "本站公开的实证研究与工作论文。"
+      },
+      "entries": []
+    },
+    {
+      "id": "finance_os",
+      "summary": {
+        "en": "A research engine for market data, factors, public filings and the user's own strategies.",
+        "zh": "面向行情、因子、公开披露与自有策略的研究引擎。"
+      },
+      "version": "v0.5",
+      "capabilities": [],
+      "disclaimer": {
+        "en": "For research reference only; not investment advice. Fills and net asset values shown here are simulated.",
+        "zh": "所有内容仅供研究参考，不构成投资建议。此处的成交与净值均为模拟。"
+      },
+      "entries": []
+    },
+    {
+      "id": "economics_2030",
+      "summary": {
+        "en": "A forward-looking economics textbook for learning and research.",
+        "zh": "面向未来的经济学教材，兼顾学习与研究。"
+      },
+      "entries": []
+    },
+    {
+      "id": "courses",
+      "summary": {
+        "en": "A career-oriented course series in economics, finance and quantitative research.",
+        "zh": "面向就业的经济、金融与量化系列课程。"
+      },
+      "entries": []
+    }
+  ]
+}

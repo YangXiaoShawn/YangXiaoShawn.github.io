@@ -582,9 +582,34 @@ def build_trove_quant(cfg: dict, ctx: Context, private_names: set) -> dict:
     return section
 
 
-def build_enlightenment_os(cfg: dict, ctx: Context) -> dict:
+def platform_config(config: dict, hashes: set[str]) -> dict:
+    """The finance section of a local snapshot config.
+
+    Prefer the public id. A local file may still use an older key: accept it
+    only when the whole key normalizes to a digest in the hash list. The key
+    is never printed.
+    """
+    block = config.get("finance_os")
+    if isinstance(block, dict):
+        return block
+    from forbidden_names import digest, normalize_name
+    found = None
+    for key, value in config.items():
+        if not isinstance(key, str) or not isinstance(value, dict):
+            continue
+        if digest(normalize_name(key)) not in hashes:
+            continue
+        if found is not None:
+            raise SnapshotError("finance_os config is ambiguous")
+        found = value
+    if found is None:
+        raise SnapshotError("finance_os config is missing")
+    return found
+
+
+def build_finance_os(cfg: dict, ctx: Context) -> dict:
     values = evaluate_all(cfg["values"], cfg["repo"], cfg, ctx)
-    section = base_section(cfg, values, ctx, "enlightenment_os")
+    section = base_section(cfg, values, ctx, "finance_os")
     fmt = formatted(values, ctx)
     updated = pushed_date(cfg["repo"])
     registry = py_registry(cfg["repo"], cfg["values"]["sections"]["path"],
@@ -595,7 +620,7 @@ def build_enlightenment_os(cfg: dict, ctx: Context) -> dict:
         if text is None:
             raise SnapshotError(f"no curated text for platform section {entry['id']!r}")
         section_fmt = formatted({"ready": entry["ready"], "planned": entry["planned"]}, ctx)
-        what = f"enlightenment_os.streams[{entry['id']}]"
+        what = f"finance_os.streams[{entry['id']}]"
         streams.append({
             "id": entry["id"],
             "label": bilingual(text["label"], section_fmt, f"{what}.label"),
@@ -608,11 +633,11 @@ def build_enlightenment_os(cfg: dict, ctx: Context) -> dict:
     section["updated"] = updated
     section["version"] = values["version"]
     section["capabilities"] = [
-        {"label": bilingual(c["label"], fmt, f"enlightenment_os.capabilities[{i}].label"),
-         "summary": bilingual(c["summary"], fmt, f"enlightenment_os.capabilities[{i}].summary")}
+        {"label": bilingual(c["label"], fmt, f"finance_os.capabilities[{i}].label"),
+         "summary": bilingual(c["summary"], fmt, f"finance_os.capabilities[{i}].summary")}
         for i, c in enumerate(cfg["capabilities"])
     ]
-    section["disclaimer"] = bilingual(cfg["disclaimer"], fmt, "enlightenment_os.disclaimer")
+    section["disclaimer"] = bilingual(cfg["disclaimer"], fmt, "finance_os.disclaimer")
     return section
 
 
@@ -676,38 +701,55 @@ def check_bilingual(obj: Any, what: str) -> None:
         raise SnapshotError(f"{what}: not a complete bilingual object")
 
 
+def section_keys(name: str) -> set[str]:
+    """Keys a homepage section must have, and no others."""
+    required = {"updated", "summary", "metrics", "progress", "milestones", "streams"}
+    if name == "finance_os":
+        required |= {"version", "capabilities", "disclaimer"}
+    return required
+
+
+def validate_section(name: str, section: dict) -> None:
+    """Validate one homepage progress section. Shared with the public importer."""
+    if set(section) != section_keys(name):
+        raise SnapshotError(f"{name}: keys {sorted(section)} do not match the schema")
+    if not DATE_RE.match(section["updated"]):
+        raise SnapshotError(f"{name}.updated is not a date")
+    check_bilingual(section["summary"], f"{name}.summary")
+    metric_lists = [section["metrics"]] + [s["metrics"] for s in section["streams"]]
+    for metrics in metric_lists:
+        for metric in metrics:
+            if not isinstance(metric["value"], str):
+                raise SnapshotError(f"{name}: metric values must be strings")
+            check_bilingual(metric["label"], f"{name}.metric.label")
+            if "detail" in metric:
+                check_bilingual(metric["detail"], f"{name}.metric.detail")
+    for stream in section["streams"]:
+        if stream["status"] not in STREAM_STATUSES or not DATE_RE.match(stream["updated"]):
+            raise SnapshotError(f"{name}.streams[{stream['id']}]: bad status or date")
+        check_bilingual(stream["label"], f"{name}.stream.label")
+        check_bilingual(stream["summary"], f"{name}.stream.summary")
+    ids = [s["id"] for s in section["streams"]]
+    if len(ids) != len(set(ids)):
+        raise SnapshotError(f"{name}: duplicate stream ids")
+
+
 def validate_schema(snapshot: dict) -> None:
     if not DATE_RE.match(snapshot["generated_at"]):
         raise SnapshotError("generated_at is not a date")
     for name in SECTIONS:
-        section = snapshot[name]
-        required = {"updated", "summary", "metrics", "progress", "milestones", "streams"}
-        if name == "finance_os":
-            required |= {"version", "capabilities", "disclaimer"}
-        if set(section) != required:
-            raise SnapshotError(f"{name}: keys {sorted(section)} do not match the schema")
-        if not DATE_RE.match(section["updated"]):
-            raise SnapshotError(f"{name}.updated is not a date")
-        check_bilingual(section["summary"], f"{name}.summary")
-        metric_lists = [section["metrics"]] + [s["metrics"] for s in section["streams"]]
-        for metrics in metric_lists:
-            for metric in metrics:
-                if not isinstance(metric["value"], str):
-                    raise SnapshotError(f"{name}: metric values must be strings")
-                check_bilingual(metric["label"], f"{name}.metric.label")
-                if "detail" in metric:
-                    check_bilingual(metric["detail"], f"{name}.metric.detail")
-        for stream in section["streams"]:
-            if stream["status"] not in STREAM_STATUSES or not DATE_RE.match(stream["updated"]):
-                raise SnapshotError(f"{name}.streams[{stream['id']}]: bad status or date")
-            check_bilingual(stream["label"], f"{name}.stream.label")
-            check_bilingual(stream["summary"], f"{name}.stream.summary")
-        ids = [s["id"] for s in section["streams"]]
-        if len(ids) != len(set(ids)):
-            raise SnapshotError(f"{name}: duplicate stream ids")
+        validate_section(name, snapshot[name])
 
 
 # --------------------------------------------------------------------------- main
+
+
+def _name_hashes() -> set[str]:
+    from forbidden_names import load_hashes
+    path = ROOT / "config" / "forbidden_name_hashes.txt"
+    if not path.is_file():
+        return set()
+    return load_hashes(path)
 
 
 def parse_args(argv: list[str]) -> argparse.Namespace:
@@ -734,7 +776,7 @@ def main(argv: list[str] | None = None) -> int:
         "generated_at": as_of.isoformat(),
         "research_bank": build_research_bank(config["research_bank"], ctx),
         "trove_quant": build_trove_quant(config["trove_quant"], ctx, private_names),
-        "finance_os": build_enlightenment_os(config["enlightenment_os"], ctx),
+        "finance_os": build_finance_os(platform_config(config, _name_hashes()), ctx),
     }
     text = json.dumps(snapshot, sort_keys=True, indent=2, ensure_ascii=False) + "\n"
     validate_schema(snapshot)
