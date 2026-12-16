@@ -210,3 +210,189 @@ def test_percent_and_count_formatting():
 def test_published_snapshot_still_validates():
     snapshot = json.loads(PUBLISHED.read_text(encoding="utf-8"))
     importer.validate_schema(snapshot)
+
+
+def _stream(stream_id: str) -> dict:
+    return {
+        "id": stream_id,
+        "label": {"en": stream_id, "zh": stream_id},
+        "summary": {"en": "Kept row.", "zh": "保留的行。"},
+        "status": "maintained",
+        "updated": "2026-12-01",
+        "metrics": [],
+    }
+
+
+def test_empty_entries_use_public_aliases(tmp_path, capsys):
+    published_before = PUBLISHED.read_bytes()
+    hashes = tmp_path / "hashes.txt"
+    write_hashes(hashes, ["sentinel-marker"])
+    output = tmp_path / "progress.json"
+    code = importer.main([
+        str(FIXTURE),
+        "--template", str(PRODUCTION_TEMPLATE),
+        "--hashes", str(hashes),
+        "--output", str(output),
+    ])
+    captured = capsys.readouterr()
+    assert code == 0, captured.err
+    assert "projects=4" in captured.out
+    assert PUBLISHED.read_bytes() == published_before
+    snapshot = json.loads(output.read_text(encoding="utf-8"))
+    research = snapshot["individual_research"]
+    assert [stream["id"] for stream in research["streams"]] == [
+        "north-ledger", "unlisted-harbor", "folded-brook", "east-atlas",
+    ]
+    for stream in research["streams"]:
+        assert stream["alias"] == stream["id"]
+        assert stream["label"] == {"en": stream["id"], "zh": stream["id"]}
+        assert stream["ci"] == "unknown"
+        assert stream["progress"]
+        assert any(item["total"] > 0 for item in stream["progress"])
+    north = research["streams"][0]
+    assert north["stage"] == "paper_trading"
+    assert [(bar["done"], bar["total"]) for bar in north["progress"]] == [(2, 4), (2, 3)]
+    assert values(research["metrics"], "Catalogued") == ["73"]
+    assert values(research["metrics"], "Verified against the source") == ["1"]
+    assert values(research["metrics"], "Out of sample") == ["1"]
+    text = output.read_text(encoding="utf-8")
+    for banned in ("sealed-room", "do-not-copy", "Scratch", "CASH", "33%", "11%", "万元"):
+        assert banned not in text
+    importer.validate_schema(snapshot)
+    for name in importer.SECTION_ORDER:
+        importer.validate_section(name, snapshot[name])
+
+
+def test_template_entry_is_an_allow_list_and_overrides_the_alias(tmp_path, capsys):
+    document = json.loads(PRODUCTION_TEMPLATE.read_text(encoding="utf-8"))
+    research = next(section for section in document["sections"] if section["id"] == "individual_research")
+    research["entries"] = [{
+        "id": "east-atlas",
+        "alias": "east-atlas",
+        "visibility": "public",
+        "label": {"en": "East atlas", "zh": "东图"},
+        "summary": {"en": "Override summary.", "zh": "覆盖摘要。"},
+    }]
+    template = tmp_path / "template.json"
+    template.write_text(json.dumps(document), encoding="utf-8")
+    hashes = tmp_path / "hashes.txt"
+    write_hashes(hashes, ["sentinel-marker"])
+    output = tmp_path / "progress.json"
+    code = importer.main([
+        str(FIXTURE),
+        "--template", str(template),
+        "--hashes", str(hashes),
+        "--output", str(output),
+    ])
+    captured = capsys.readouterr()
+    assert code == 0, captured.err
+    snapshot = json.loads(output.read_text(encoding="utf-8"))
+    streams = snapshot["individual_research"]["streams"]
+    assert [stream["id"] for stream in streams] == ["east-atlas"]
+    assert streams[0]["label"] == {"en": "East atlas", "zh": "东图"}
+    assert streams[0]["alias"] == "east-atlas"
+    text = output.read_text(encoding="utf-8")
+    for banned in ("unlisted-harbor", "folded-brook", "sealed-room", "north-ledger"):
+        assert banned not in text
+
+
+def test_curated_copy_survives_an_empty_template(tmp_path, capsys):
+    hashes = tmp_path / "hashes.txt"
+    write_hashes(hashes, ["sentinel-marker"])
+    output = tmp_path / "progress.json"
+    previous = {
+        "generated_at": "2026-12-12",
+        "research_bank": {
+            "summary": {"en": "Curated bank introduction.", "zh": "策展的研究库简介。"},
+            "milestones": [{
+                "date": "2026-10-15",
+                "status": "done",
+                "label": {"en": "Imported", "zh": "已导入"},
+            }],
+            "metrics": [{
+                "label": {"en": "Catalogued", "zh": "已登记"},
+                "value": "999",
+            }],
+            "progress": [],
+            "streams": [_stream("kept-family")],
+            "updated": "2026-12-01",
+        },
+        "individual_research": {
+            "summary": {"en": "Curated research introduction.", "zh": "策展的研究简介。"},
+            "milestones": [],
+            "metrics": [],
+            "progress": [],
+            "streams": [_stream("gone-family")],
+            "updated": "2026-12-01",
+        },
+        "finance_os": {
+            "summary": {"en": "Curated engine introduction.", "zh": "策展的引擎简介。"},
+            "disclaimer": {"en": "Curated disclaimer text.", "zh": "策展的声明。"},
+            "version": "v0.5",
+            "capabilities": [{
+                "label": {"en": "Institutional holdings", "zh": "机构持仓"},
+                "summary": {"en": "Public filing coverage.", "zh": "公开披露覆盖。"},
+            }],
+            "metrics": [{
+                "label": {"en": "Factors", "zh": "因子"},
+                "value": "17",
+            }],
+            "progress": [],
+            "milestones": [],
+            "streams": [_stream("kept-module")],
+            "updated": "2026-12-03",
+        },
+    }
+    output.write_text(json.dumps(previous), encoding="utf-8")
+    code = importer.main([
+        str(FIXTURE),
+        "--template", str(PRODUCTION_TEMPLATE),
+        "--hashes", str(hashes),
+        "--output", str(output),
+    ])
+    captured = capsys.readouterr()
+    assert code == 0, captured.err
+    snapshot = json.loads(output.read_text(encoding="utf-8"))
+    bank = snapshot["research_bank"]
+    assert bank["summary"]["en"] == "Curated bank introduction."
+    assert bank["milestones"][0]["label"]["en"] == "Imported"
+    assert values(bank["metrics"], "Catalogued") == ["7"]
+    assert [stream["id"] for stream in bank["streams"]] == ["kept-family"]
+    assert "999" not in output.read_text(encoding="utf-8")
+    research = snapshot["individual_research"]
+    assert research["summary"]["en"] == "Curated research introduction."
+    assert "gone-family" not in output.read_text(encoding="utf-8")
+    assert [stream["id"] for stream in research["streams"]][0] == "north-ledger"
+    finance = snapshot["finance_os"]
+    assert finance["summary"]["en"] == "Curated engine introduction."
+    assert finance["disclaimer"]["en"] == "Curated disclaimer text."
+    assert finance["capabilities"][0]["label"]["zh"] == "机构持仓"
+    assert finance["capabilities"][0]["label"]["en"] == "Institutional holdings"
+    assert values(finance["metrics"], "Factors") == ["17"]
+    assert [stream["id"] for stream in finance["streams"]] == ["kept-module"]
+    assert finance["updated"] == "2026-12-03"
+    assert "For research reference only" not in output.read_text(encoding="utf-8")
+
+
+def test_curated_private_name_is_refused(tmp_path, capsys):
+    hashes = tmp_path / "hashes.txt"
+    write_hashes(hashes, ["sentinel-marker"])
+    output = tmp_path / "progress.json"
+    previous = {
+        "research_bank": {
+            "summary": {"en": "See sentinel-marker.", "zh": "参见 sentinel-marker。"},
+        }
+    }
+    output.write_text(json.dumps(previous), encoding="utf-8")
+    before = output.read_bytes()
+    code = importer.main([
+        str(FIXTURE),
+        "--template", str(PRODUCTION_TEMPLATE),
+        "--hashes", str(hashes),
+        "--output", str(output),
+    ])
+    captured = capsys.readouterr()
+    assert code == 1
+    assert captured.err.strip() == "error: leak: private_name"
+    assert "sentinel" not in captured.err
+    assert output.read_bytes() == before

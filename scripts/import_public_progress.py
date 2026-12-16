@@ -1,10 +1,22 @@
 #!/usr/bin/env python3
 """Map a progress_public.v1 file onto the homepage progress document.
 
-The public file has already dropped hidden projects. Aggregate rows have counts
-and no name. This script keeps that split, then applies config/progress_public_template.json:
-display order and bilingual names come from the template, and an alias the
-template does not list is omitted entirely (it is not folded into the counts).
+Named projects live in public[]. Unnamed totals live in aggregate[]. A hidden
+project is dropped and is not counted. An aggregate row adds to the section
+totals and never becomes its own row.
+
+config/progress_public_template.json supplies the count rules, the progress
+rules and optional display names. When a section's entries list is empty, every
+non-hidden public alias becomes a project row and the alias is the display
+name. A non-empty entries list is an allow-list: only those aliases are
+published, an entry marked aggregate contributes counts only, and the entry
+label replaces the alias. An alias left off a non-empty allow-list is omitted
+and is not counted.
+
+Curated copy already stored in the output file is kept when this import would
+otherwise clear it. That covers section summaries, milestones, finance_os
+capability cards and the disclaimer, plus metrics, progress bars and project
+rows when the public file contributed none.
 
 Mapping
 -------
@@ -19,14 +31,18 @@ Section ids, in collector order:
 
 Each homepage section keeps the existing shape: updated, summary, metrics,
 progress, milestones, streams. finance_os also has version, capabilities and
-disclaimer, taken from the template rather than from the public file.
+disclaimer. Version comes from the template. Summary, capabilities and
+disclaimer stay as curated on the previous snapshot when that snapshot has them.
 
-public[] item                              one stream, template order
-    public_alias                           join key only; not written out
+public[] item                              one stream
+    public_alias                           default id and display name; also
+                                           stored as stream alias
     as_of                                  stream updated; the section updated
                                            is the latest included as_of
-    stage                                  stream status (see STAGE_STATUS)
-    counts                                 stream metrics chosen by the template
+    stage                                  stream stage, and status via STAGE_STATUS
+    ci                                     pass, fail, pending or unknown
+    counts                                 stream metrics chosen by the template,
+                                           and the stream progress bars
     metrics                                not copied (still leak-checked)
     performance.segments                   extra stream metrics
         live and paper                     annualized return, Sharpe, drawdown
@@ -34,20 +50,24 @@ public[] item                              one stream, template order
                                            never benchmark, costs or nav
 aggregate[]                                section counts only; no stream
 visibility hidden, on a public item        dropped, and not counted
-an alias missing from the template         dropped, and not counted
+visibility aggregate, on a public item     counted, and not a stream
+an alias missing from a non-empty allow-list
+                                           dropped, and not counted
 
 Counts from included public items and from aggregate rows are summed for the
 section metrics and progress bars. Missing count fields are an error; this
 script does not fill them with zero.
 
-The written file is checked with build_progress_snapshot.validate_schema,
-validate_section and assert_no_leaks, and with the hashed-name list.
+The public-derived document is checked with build_progress_snapshot.validate_schema,
+validate_section and assert_no_leaks, and with the hashed-name list. Curated
+fields copied from the previous snapshot are checked again for structure and
+for hashed names. They are not run through the holdings filter: the published
+snapshot already describes public filings in those words.
 
     python scripts/import_public_progress.py PATH --output SOMEWHERE
 
-The default output is assets/data/progress.json. Until a real public file
-exists and the template lists the aliases to show, pass --output. The
-snapshot published in this repository was not produced by this script.
+The default output is assets/data/progress.json. The refresh workflow does not
+call this script when the public file is missing.
 """
 
 from __future__ import annotations
@@ -130,6 +150,7 @@ KIND_LABELS = {
     "live": {"en": "Live trading", "zh": "实盘"},
 }
 ID_RE = re.compile(r"^[a-z][a-z0-9-]{0,63}$")
+CI_STATES = {"pass", "fail", "pending", "unknown"}
 
 # Keys that would publish money, holdings or orders. Known performance keys such as
 # "costs" are not in this set: they are stripped, and an amount-like key is refused.
@@ -435,6 +456,10 @@ def load_template(template: dict) -> dict[str, dict]:
             "progress": section.get("progress", shared_progress),
             "summary": summary,
         }
+        performance = section.get("performance_fields", shared_performance)
+        if not isinstance(performance, list) or any(name not in PERFORMANCE_LABELS for name in performance):
+            raise ProgressImportError("template performance fields are invalid")
+        record["performance"] = list(performance)
         if not isinstance(record["metrics"], list) or not isinstance(record["progress"], list):
             raise ProgressImportError("template metrics are invalid")
         if not isinstance(record["milestones"], list):
@@ -475,7 +500,7 @@ def public_items_by_alias(items: list) -> dict[str, dict]:
     for item in items:
         if not isinstance(item, dict):
             raise ProgressImportError("public item is invalid")
-        allowed = {"public_alias", "as_of", "stage", "counts", "metrics", "performance", "visibility"}
+        allowed = {"public_alias", "as_of", "stage", "counts", "metrics", "performance", "visibility", "ci"}
         if not set(item) <= allowed or "public_alias" not in item:
             raise ProgressImportError("public item is invalid")
         alias = item["public_alias"]
@@ -483,6 +508,41 @@ def public_items_by_alias(items: list) -> dict[str, dict]:
             raise ProgressImportError("public item is invalid")
         found[alias] = item
     return found
+
+
+def ci_value(item: dict) -> str:
+    if "ci" not in item:
+        return "unknown"
+    value = item.get("ci")
+    if value not in CI_STATES:
+        raise ProgressImportError("public item is invalid")
+    return value
+
+
+def default_entries(template_section: dict, by_alias: dict[str, dict]) -> list[dict]:
+    """One row per public alias, used when the template names no entries."""
+    entries = []
+    for alias, item in by_alias.items():
+        visibility = item.get("visibility") or "public"
+        if visibility == "hidden":
+            continue
+        if visibility not in ("public", "aggregate"):
+            raise ProgressImportError("public item is invalid")
+        if not isinstance(alias, str) or not ID_RE.match(alias):
+            raise ProgressImportError("public alias is not a valid id")
+        entries.append({
+            "alias": alias,
+            "id": alias,
+            "label": {"en": alias, "zh": alias},
+            "metrics": template_section["metrics"],
+            "performance": template_section["performance"],
+            "summary": {
+                "en": "Public counts and stage for this project.",
+                "zh": "该项目公开的计数与阶段。",
+            },
+            "visibility": "aggregate" if visibility == "aggregate" else "public",
+        })
+    return entries
 
 
 def stream_from_item(entry: dict, item: dict) -> dict:
@@ -543,24 +603,41 @@ def build_section(section_id: str, source: dict | None, template_section: dict, 
             raise ProgressImportError("aggregate item must contain only counts")
         counted.append(parse_counts(row["counts"]))
     included: list[tuple[dict, dict]] = []
-    for entry in template_section["entries"]:
+    # An empty template list publishes every non-hidden public alias. A non-empty
+    # list remains an allow-list, and its labels replace those aliases.
+    entries = template_section["entries"] or default_entries(template_section, by_alias)
+    for entry in entries:
         item = by_alias.get(entry["alias"])
         if item is None or item.get("visibility") == "hidden":
             continue
-        if item.get("visibility") not in (None, "public"):
+        if item.get("visibility") not in (None, "public", "aggregate"):
             raise ProgressImportError("public item is invalid")
         included.append((entry, item))
     streams = []
     included_dates: list[str] = []
     for entry, item in included:
-        # Listed aliases count even when the template folds them into the section.
-        # Hidden items and aliases that are not listed never reach this loop.
-        counted.append(parse_counts(item.get("counts")))
+        # Hidden items never reach this loop. With a non-empty allow-list, an
+        # alias the template does not name does not reach it either.
+        counts = parse_counts(item.get("counts"))
+        counted.append(counts)
         included_dates.append(as_date(item.get("as_of"), "as_of"))
         if item.get("stage") not in STAGE_STATUS:
             raise ProgressImportError("public item stage is invalid")
-        if entry["visibility"] == "public":
-            streams.append(stream_from_item(entry, item))
+        # The template can fold a named alias into the total. A public-file
+        # aggregate mark does the same, even when a template entry says public.
+        if item.get("visibility") == "aggregate" or entry["visibility"] != "public":
+            continue
+        stream = stream_from_item(entry, item)
+        stream["alias"] = entry["alias"]
+        stream["stage"] = item.get("stage")
+        stream["ci"] = ci_value(item)
+        bars = []
+        for spec in template_section["progress"]:
+            bar = progress_from_template(spec, counts)
+            if bar is not None:
+                bars.append(bar)
+        stream["progress"] = bars
+        streams.append(stream)
     section = {
         "metrics": [],
         "milestones": render_milestones(template_section["milestones"]),
@@ -635,6 +712,99 @@ def check_snapshot(snapshot: dict, text: str, hashes: set[str]) -> None:
     assert_text_clean(text, hashes)
 
 
+def _bilingual_ok(value: Any) -> bool:
+    return (
+        isinstance(value, dict)
+        and set(value) == {"en", "zh"}
+        and all(isinstance(value[lang], str) and value[lang].strip() for lang in ("en", "zh"))
+    )
+
+
+def _milestones_ok(items: Any) -> bool:
+    if not isinstance(items, list) or not items:
+        return False
+    for item in items:
+        if not isinstance(item, dict) or set(item) != {"date", "status", "label"}:
+            return False
+        if item["status"] not in {"done", "active", "planned"} or not DATE_RE.match(str(item.get("date", ""))):
+            return False
+        if not _bilingual_ok(item.get("label")):
+            return False
+    return True
+
+
+def _capabilities_ok(items: Any) -> bool:
+    if not isinstance(items, list) or not items:
+        return False
+    for item in items:
+        if not isinstance(item, dict) or set(item) != {"label", "summary"}:
+            return False
+        if not _bilingual_ok(item.get("label")) or not _bilingual_ok(item.get("summary")):
+            return False
+    return True
+
+
+def _has_figures(section: dict) -> bool:
+    return bool(section.get("metrics") or section.get("progress") or section.get("streams"))
+
+
+def preserve_curated(snapshot: dict, previous: Any) -> dict:
+    """Keep published prose, and keep figures the public file did not replace.
+
+    Section summaries and the finance disclaimer are curated. Capability cards,
+    milestones, metrics, progress bars and project rows are kept only when the
+    import would otherwise leave them empty.
+    """
+    if not isinstance(previous, dict):
+        return snapshot
+    for section_id in SECTION_ORDER:
+        old = previous.get(section_id)
+        new = snapshot.get(section_id)
+        if not isinstance(old, dict) or not isinstance(new, dict):
+            continue
+        figures_were_empty = not _has_figures(new)
+        if _bilingual_ok(old.get("summary")):
+            new["summary"] = {"en": old["summary"]["en"], "zh": old["summary"]["zh"]}
+        if not new.get("milestones") and _milestones_ok(old.get("milestones")):
+            new["milestones"] = old["milestones"]
+        if not new.get("metrics") and isinstance(old.get("metrics"), list) and old["metrics"]:
+            new["metrics"] = old["metrics"]
+        if not new.get("progress") and isinstance(old.get("progress"), list) and old["progress"]:
+            new["progress"] = old["progress"]
+        if not new.get("streams") and isinstance(old.get("streams"), list) and old["streams"]:
+            new["streams"] = old["streams"]
+        if figures_were_empty and isinstance(old.get("updated"), str) and DATE_RE.match(old["updated"]):
+            new["updated"] = old["updated"]
+        if section_id != "finance_os":
+            continue
+        if not new.get("capabilities") and _capabilities_ok(old.get("capabilities")):
+            new["capabilities"] = old["capabilities"]
+        if _bilingual_ok(old.get("disclaimer")):
+            new["disclaimer"] = {"en": old["disclaimer"]["en"], "zh": old["disclaimer"]["zh"]}
+        if not str(new.get("version") or "").strip() and isinstance(old.get("version"), str) and old["version"].strip():
+            new["version"] = old["version"].strip()
+    return snapshot
+
+
+def check_merged(snapshot: dict, text: str, hashes: set[str]) -> None:
+    """Structure and hashed-name check after curated fields are copied back.
+
+    The holdings filter is intentionally not repeated here. Curated cards on
+    the published snapshot use those words for public filings.
+    """
+    try:
+        validate_schema(snapshot)
+        for name in SECTION_ORDER:
+            validate_section(name, snapshot[name])
+        if set(snapshot) != {"generated_at", *SECTION_ORDER}:
+            raise ProgressImportError("homepage document has unexpected fields")
+    except SnapshotError as exc:
+        raise ProgressImportError(safe_snapshot_error(exc)) from exc
+    for line in text.splitlines():
+        if line_hits(line, hashes):
+            raise ProgressImportError("leak: private_name")
+
+
 def parse_args(argv: list[str]) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("public_file", type=Path, help="path to a progress_public.v1 JSON file")
@@ -659,6 +829,14 @@ def main(argv: list[str] | None = None) -> int:
         snapshot = import_document(public, template)
         text = dump_snapshot(snapshot)
         check_snapshot(snapshot, text, hashes)
+        if args.output.is_file():
+            try:
+                previous = json.loads(args.output.read_text(encoding="utf-8"))
+            except json.JSONDecodeError:
+                previous = None
+            snapshot = preserve_curated(snapshot, previous)
+            text = dump_snapshot(snapshot)
+            check_merged(snapshot, text, hashes)
     except FileNotFoundError:
         print("error: input file is missing", file=sys.stderr)
         return 1
@@ -675,7 +853,9 @@ def main(argv: list[str] | None = None) -> int:
         shown = args.output.resolve().relative_to(ROOT).as_posix()
     except ValueError:
         shown = args.output.name
+    projects = sum(len(snapshot[name]["streams"]) for name in SECTION_ORDER)
     print(f"wrote {shown}: {len(data)} bytes, as of {snapshot['generated_at']}, privacy checks passed")
+    print(f"projects={projects}")
     return 0
 
 

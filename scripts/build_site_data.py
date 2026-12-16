@@ -16,7 +16,7 @@ import re
 from datetime import date
 from pathlib import Path
 
-from build_pages import hero, prism
+from build_pages import hero, load_progress, prism, section_progress_block
 from build_research_portfolio import EVIDENCE, ORDER, SPACE, STORIES, fmt_pct, source_url
 from site_i18n_zh import COUNTRY_ZH, MONITOR_NAME_ZH, MONITOR_ZH, STORIES_ZH
 from site_layout import SITE_URL, bi, bt, crumbs, esc, page, section
@@ -433,6 +433,10 @@ def external_links() -> str:
 
 
 def research_hub() -> str:
+    return research_document(load_progress())
+
+
+def research_document(progress: dict) -> str:
     en, zh, lead_en, lead_zh = SECTIONS["research"]
     body = hero(bt("Yang Xiao · Applied economics & quantitative research", "肖洋 · 应用经济学与量化研究"),
                 bt(en, zh), bt(lead_en, lead_zh, "p"), art=prism())
@@ -453,6 +457,9 @@ def research_hub() -> str:
                     bi('All eight studies live in one open monorepo, <a href="' + MONOREPO + '">open-economic-quant</a>, with a shared statistics engine, versioned data on Hugging Face, an interactive Space, and an October 2026 out-of-sample record for CryptoFactors and EMFactorTiming (archived, through 2026-10-28).',
                        '八项研究全部收录在同一个开源 monorepo <a href="' + MONOREPO + '">open-economic-quant</a> 中，配有共享的统计引擎、Hugging Face 上的版本化数据、交互式 Space，以及 CryptoFactors 与 EMFactorTiming 的 2026 年 10 月样本外记录（已归档，截至 2026-10-28）。', "p", "sec-intro")
                     + oeq_rows("../") + external_links(), sid="oeq")
+    block = section_progress_block(progress.get("individual_research") if isinstance(progress, dict) else None)
+    if block:
+        body += section("IV", "Progress", "进度", block, sid="progress")
     return page(depth=1, active="research", title_en=en, title_zh=zh, description=lead_en, body=body, path="research/")
 
 
