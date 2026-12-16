@@ -396,3 +396,43 @@ def test_curated_private_name_is_refused(tmp_path, capsys):
     assert captured.err.strip() == "error: leak: private_name"
     assert "sentinel" not in captured.err
     assert output.read_bytes() == before
+
+
+def test_ratios_and_contract_codes_are_not_paths_and_order_flow_is_not_an_order():
+    assert importer.leak_category("Harry Browne 40/30/30 paper track") is None
+    assert importer.leak_category("IF/T trend and T/TF carry") is None
+    assert importer.leak_category("Order Flow to Price Impact website status") is None
+    assert importer.leak_category("订单流与价格冲击网站状态") is None
+    assert importer.leak_category("paper/main.tex") == "path"
+    assert importer.leak_category("FROZEN.md") == "path"
+    assert importer.leak_category("place the orders tomorrow") == "order"
+    assert importer.leak_category("委托单") == "order"
+    assert importer.leak_category("订单数量") == "order"
+
+
+def test_display_name_aliases_get_a_stable_page_id(tmp_path, capsys):
+    document = json.loads(FIXTURE.read_text(encoding="utf-8"))
+    names = ["宏观论文复现", "Open Economic Quant"]
+    research = next(section for section in document["sections"] if section["id"] == "individual_research")
+    kept = [item for item in research["public"] if item.get("visibility", "public") == "public"][:2]
+    for item, name in zip(kept, names):
+        item["public_alias"] = name
+    research["public"] = kept
+    public = tmp_path / "public.json"
+    public.write_text(json.dumps(document, ensure_ascii=False), encoding="utf-8")
+    hashes = tmp_path / "hashes.txt"
+    write_hashes(hashes, ["sentinel-marker"])
+    output = tmp_path / "progress.json"
+    code = importer.main([
+        str(public), "--template", str(PRODUCTION_TEMPLATE), "--hashes", str(hashes), "--output", str(output),
+    ])
+    captured = capsys.readouterr()
+    assert code == 0, captured.err
+    streams = json.loads(output.read_text(encoding="utf-8"))["individual_research"]["streams"]
+    assert [stream["alias"] for stream in streams] == names
+    assert [stream["label"] for stream in streams] == [{"en": name, "zh": name} for name in names]
+    ids = [stream["id"] for stream in streams]
+    assert all(importer.ID_RE.match(stream_id) for stream_id in ids)
+    assert ids == [importer.entry_id(name) for name in names]
+    assert importer.entry_id("north-ledger") == "north-ledger"
+    assert importer.entry_id("x" * 81) != importer.entry_id("x" * 82)

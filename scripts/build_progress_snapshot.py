@@ -42,6 +42,14 @@ PATH_LIKE_RE = re.compile(
     r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+"
     r"|\b[\w-]+\.(?:py|jsonl?|md|csv|parquet|html?|ipynb|toml|ya?ml|txt|tsv|lean)\b"
 )
+# Ratios such as 40/30/30 and contract codes such as IF/T or T/TF are not paths.
+NON_PATH_SLASH_RE = re.compile(r"\d+(?:/\d+)+|[A-Z]{1,3}(?:/[A-Z]{1,3})+")
+
+
+def looks_like_path(value: str) -> bool:
+    return any(NON_PATH_SLASH_RE.fullmatch(match.group(0)) is None for match in PATH_LIKE_RE.finditer(value))
+
+
 TOKEN_LIKE_RE = re.compile(r"gh[pousr]_[A-Za-z0-9]{20,}|github_pat_\w{20,}|hf_[A-Za-z0-9]{20,}")
 
 
@@ -689,7 +697,7 @@ def assert_no_leaks(text: str, snapshot: dict, private_names: set, forbidden: li
         if len(key) >= min_len and re.search(r"[a-z]", key) and any(key in v for v in normalized_values):
             raise SnapshotError("a private name would be published in a reformatted spelling")
     for value in values:
-        if PATH_LIKE_RE.search(value):
+        if looks_like_path(value):
             raise SnapshotError(f"a path-like string would be published: {value[:60]!r}")
         if TOKEN_LIKE_RE.search(value):
             raise SnapshotError("a token-like string would be published")
