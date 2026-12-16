@@ -1,0 +1,94 @@
+{
+  "schema": "homepage.progress_template.v1",
+  "count_metrics": [
+    {"count": ["replication", "catalogued"], "label": {"en": "Catalogued", "zh": "已登记"}},
+    {"count": ["replication", "reproduced"], "label": {"en": "Reproduced", "zh": "已复现"}},
+    {"count": ["strategy", "total"], "label": {"en": "Strategies", "zh": "策略"}},
+    {"count": ["strategy", "backtested"], "label": {"en": "Backtested", "zh": "已回测"}},
+    {"count": ["strategy", "paper_trading"], "label": {"en": "Paper strategies", "zh": "模拟策略"}},
+    {"count": ["strategy", "live"], "label": {"en": "Live strategies", "zh": "实盘策略"}}
+  ],
+  "progress": [
+    {
+      "done": ["replication", "reproduced"],
+      "total": ["replication", "catalogued"],
+      "label": {"en": "Reproduced share", "zh": "复现占比"},
+      "unit": {"en": "items", "zh": "项"}
+    },
+    {
+      "done": ["strategy", "backtested"],
+      "total": ["strategy", "total"],
+      "label": {"en": "Backtested share", "zh": "回测占比"},
+      "unit": {"en": "strategies", "zh": "个"}
+    }
+  ],
+  "performance_fields": ["annualized_return", "sharpe", "max_drawdown"],
+  "sections": [
+    {
+      "id": "research_bank",
+      "summary": {"en": "Bank summary.", "zh": "研究库摘要。"},
+      "entries": []
+    },
+    {
+      "id": "trove_quant",
+      "summary": {"en": "Trove summary.", "zh": "崇文摘要。"},
+      "entries": []
+    },
+    {
+      "id": "individual_research",
+      "summary": {"en": "Individual summary.", "zh": "独立研究摘要。"},
+      "entries": [
+        {
+          "id": "east-atlas",
+          "alias": "east-atlas",
+          "visibility": "public",
+          "label": {"en": "East atlas", "zh": "东图"},
+          "summary": {"en": "A maintained fictional series.", "zh": "一个虚构的维护中系列。"}
+        },
+        {
+          "id": "missing-ridge",
+          "alias": "missing-ridge",
+          "visibility": "public",
+          "label": {"en": "Missing ridge", "zh": "缺失岭"},
+          "summary": {"en": "Listed in the template only.", "zh": "只在模板里。"}
+        },
+        {
+          "id": "folded-brook",
+          "alias": "folded-brook",
+          "visibility": "aggregate",
+          "label": {"en": "Folded brook", "zh": "并入溪"},
+          "summary": {"en": "Counts only.", "zh": "只计入合计。"}
+        },
+        {
+          "id": "north-ledger",
+          "alias": "north-ledger",
+          "visibility": "public",
+          "label": {"en": "North ledger", "zh": "北账"},
+          "summary": {"en": "A fictional series with paper and live figures.", "zh": "一个带模拟与实盘数字的虚构系列。"},
+          "performance": ["annualized_return", "sharpe", "max_drawdown", "volatility"]
+        }
+      ]
+    },
+    {
+      "id": "finance_os",
+      "summary": {"en": "Finance summary.", "zh": "金融系统摘要。"},
+      "version": "v0.5",
+      "capabilities": [],
+      "disclaimer": {
+        "en": "For research reference only; not investment advice. Fills and net asset values shown here are simulated.",
+        "zh": "所有内容仅供研究参考，不构成投资建议。此处的成交与净值均为模拟。"
+      },
+      "entries": []
+    },
+    {
+      "id": "economics_2030",
+      "summary": {"en": "Textbook summary.", "zh": "教材摘要。"},
+      "entries": []
+    },
+    {
+      "id": "courses",
+      "summary": {"en": "Course summary.", "zh": "课程摘要。"},
+      "entries": []
+    }
+  ]
+}

@@ -1,0 +1,248 @@
+{
+  "schema": "enlightenment.progress_public.v1",
+  "generated_at": "2026-12-20T00:00:00Z",
+  "sections": [
+    {
+      "id": "research_bank",
+      "public": [],
+      "aggregate": [
+        {
+          "counts": {
+            "replication": {
+              "catalogued": 7,
+              "queued": 7,
+              "in_progress": 0,
+              "reproduced": 0,
+              "verified": 0,
+              "failed": 0,
+              "not_reproducible": 0
+            },
+            "strategy": {
+              "total": 0,
+              "backtested": 0,
+              "oos_validated": 0,
+              "paper_trading": 0,
+              "live": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "trove_quant",
+      "public": [],
+      "aggregate": []
+    },
+    {
+      "id": "individual_research",
+      "public": [
+        {
+          "public_alias": "north-ledger",
+          "as_of": "2026-12-14",
+          "stage": "paper_trading",
+          "counts": {
+            "replication": {
+              "catalogued": 4,
+              "queued": 1,
+              "in_progress": 1,
+              "reproduced": 2,
+              "verified": 1,
+              "failed": 0,
+              "not_reproducible": 0
+            },
+            "strategy": {
+              "total": 3,
+              "backtested": 2,
+              "oos_validated": 1,
+              "paper_trading": 1,
+              "live": 0
+            }
+          },
+          "metrics": [
+            {
+              "key": "scratch",
+              "label": {"en": "Scratch", "zh": "草稿"},
+              "value": "do-not-copy",
+              "unit": "text"
+            }
+          ],
+          "performance": {
+            "as_of": "2026-12-14",
+            "segments": [
+              {
+                "kind": "backtest",
+                "label": {"en": "drop this label", "zh": "丢弃这段标题"},
+                "interval": {"start": "2018-01-01", "end": "2023-12-31"},
+                "annualized_return": 0.25,
+                "volatility": 0.18,
+                "sharpe": 1.1,
+                "max_drawdown": -0.22,
+                "turnover": 3.5,
+                "benchmark": {
+                  "symbol": "CASH",
+                  "name": {"en": "Cash", "zh": "现金"}
+                },
+                "costs": {"model": "stated_bps", "commission_bps": 2.5}
+              },
+              {
+                "kind": "paper",
+                "label": {"en": "drop this label", "zh": "丢弃这段标题"},
+                "interval": {"start": "2026-01-01", "end": "2026-12-01"},
+                "annualized_return": 0.12,
+                "volatility": 0.33,
+                "sharpe": 0.8,
+                "max_drawdown": -0.15,
+                "turnover": 1.4,
+                "benchmark": {
+                  "symbol": "CASH",
+                  "name": {"en": "Cash", "zh": "现金"}
+                }
+              },
+              {
+                "kind": "live",
+                "label": {"en": "drop this label", "zh": "丢弃这段标题"},
+                "interval": {"start": "2026-06-01", "end": "2026-12-01"},
+                "annualized_return": 0.05,
+                "volatility": 0.11,
+                "sharpe": 0.4,
+                "max_drawdown": -0.08,
+                "turnover": 0.7,
+                "costs": {"model": "actual", "commission_bps": 9.5}
+              }
+            ]
+          }
+        },
+        {
+          "public_alias": "unlisted-harbor",
+          "as_of": "2026-12-19",
+          "stage": "build",
+          "counts": {
+            "replication": {
+              "catalogued": 50,
+              "queued": 0,
+              "in_progress": 0,
+              "reproduced": 0,
+              "verified": 0,
+              "failed": 0,
+              "not_reproducible": 0
+            },
+            "strategy": {
+              "total": 0,
+              "backtested": 0,
+              "oos_validated": 0,
+              "paper_trading": 0,
+              "live": 0
+            }
+          }
+        },
+        {
+          "public_alias": "sealed-room",
+          "visibility": "hidden",
+          "as_of": "2026-12-19",
+          "stage": "live",
+          "counts": {
+            "replication": {
+              "catalogued": 100,
+              "queued": 0,
+              "in_progress": 0,
+              "reproduced": 0,
+              "verified": 0,
+              "failed": 0,
+              "not_reproducible": 0
+            },
+            "strategy": {
+              "total": 1,
+              "backtested": 1,
+              "oos_validated": 1,
+              "paper_trading": 1,
+              "live": 1
+            }
+          }
+        },
+        {
+          "public_alias": "folded-brook",
+          "as_of": "2026-12-18",
+          "stage": "replicating",
+          "counts": {
+            "replication": {
+              "catalogued": 8,
+              "queued": 0,
+              "in_progress": 0,
+              "reproduced": 0,
+              "verified": 0,
+              "failed": 0,
+              "not_reproducible": 0
+            },
+            "strategy": {
+              "total": 0,
+              "backtested": 0,
+              "oos_validated": 0,
+              "paper_trading": 0,
+              "live": 0
+            }
+          }
+        },
+        {
+          "public_alias": "east-atlas",
+          "as_of": "2026-12-10",
+          "stage": "maintained",
+          "counts": {
+            "replication": {
+              "catalogued": 6,
+              "queued": 0,
+              "in_progress": 0,
+              "reproduced": 0,
+              "verified": 0,
+              "failed": 0,
+              "not_reproducible": 0
+            },
+            "strategy": {
+              "total": 0,
+              "backtested": 0,
+              "oos_validated": 0,
+              "paper_trading": 0,
+              "live": 0
+            }
+          }
+        }
+      ],
+      "aggregate": [
+        {
+          "counts": {
+            "replication": {
+              "catalogued": 5,
+              "queued": 2,
+              "in_progress": 0,
+              "reproduced": 1,
+              "verified": 0,
+              "failed": 1,
+              "not_reproducible": 1
+            },
+            "strategy": {
+              "total": 2,
+              "backtested": 1,
+              "oos_validated": 0,
+              "paper_trading": 0,
+              "live": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "finance_os",
+      "public": [],
+      "aggregate": []
+    },
+    {
+      "id": "economics_2030",
+      "public": [],
+      "aggregate": []
+    },
+    {
+      "id": "courses",
+      "public": [],
+      "aggregate": []
+    }
+  ]
+}

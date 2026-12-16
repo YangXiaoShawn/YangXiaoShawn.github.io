@@ -4,8 +4,8 @@
 Pages: Economics 2030, Professional Courses, Research Bank (/replications/), Trove Quant,
 Enlightenment Technologies, Public Finance, the 404 page and the homepage.
 
-Progress figures for private repositories come from assets/data/progress.json, written by
-scripts/build_progress_snapshot.py. The homepage (index.html) is built from
+Progress figures come from assets/data/progress.json, written by
+scripts/build_progress_snapshot.py or scripts/import_public_progress.py. The homepage (index.html) is built from
 content/profile.json, which holds only what the page shows publicly.
 """
 from __future__ import annotations

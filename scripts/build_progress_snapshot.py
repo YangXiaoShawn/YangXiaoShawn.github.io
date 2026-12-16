@@ -676,35 +676,44 @@ def check_bilingual(obj: Any, what: str) -> None:
         raise SnapshotError(f"{what}: not a complete bilingual object")
 
 
+def section_keys(name: str) -> set[str]:
+    """Keys a homepage section must have, and no others."""
+    required = {"updated", "summary", "metrics", "progress", "milestones", "streams"}
+    if name == "finance_os":
+        required |= {"version", "capabilities", "disclaimer"}
+    return required
+
+
+def validate_section(name: str, section: dict) -> None:
+    """Validate one homepage progress section. Shared with the public importer."""
+    if set(section) != section_keys(name):
+        raise SnapshotError(f"{name}: keys {sorted(section)} do not match the schema")
+    if not DATE_RE.match(section["updated"]):
+        raise SnapshotError(f"{name}.updated is not a date")
+    check_bilingual(section["summary"], f"{name}.summary")
+    metric_lists = [section["metrics"]] + [s["metrics"] for s in section["streams"]]
+    for metrics in metric_lists:
+        for metric in metrics:
+            if not isinstance(metric["value"], str):
+                raise SnapshotError(f"{name}: metric values must be strings")
+            check_bilingual(metric["label"], f"{name}.metric.label")
+            if "detail" in metric:
+                check_bilingual(metric["detail"], f"{name}.metric.detail")
+    for stream in section["streams"]:
+        if stream["status"] not in STREAM_STATUSES or not DATE_RE.match(stream["updated"]):
+            raise SnapshotError(f"{name}.streams[{stream['id']}]: bad status or date")
+        check_bilingual(stream["label"], f"{name}.stream.label")
+        check_bilingual(stream["summary"], f"{name}.stream.summary")
+    ids = [s["id"] for s in section["streams"]]
+    if len(ids) != len(set(ids)):
+        raise SnapshotError(f"{name}: duplicate stream ids")
+
+
 def validate_schema(snapshot: dict) -> None:
     if not DATE_RE.match(snapshot["generated_at"]):
         raise SnapshotError("generated_at is not a date")
     for name in SECTIONS:
-        section = snapshot[name]
-        required = {"updated", "summary", "metrics", "progress", "milestones", "streams"}
-        if name == "finance_os":
-            required |= {"version", "capabilities", "disclaimer"}
-        if set(section) != required:
-            raise SnapshotError(f"{name}: keys {sorted(section)} do not match the schema")
-        if not DATE_RE.match(section["updated"]):
-            raise SnapshotError(f"{name}.updated is not a date")
-        check_bilingual(section["summary"], f"{name}.summary")
-        metric_lists = [section["metrics"]] + [s["metrics"] for s in section["streams"]]
-        for metrics in metric_lists:
-            for metric in metrics:
-                if not isinstance(metric["value"], str):
-                    raise SnapshotError(f"{name}: metric values must be strings")
-                check_bilingual(metric["label"], f"{name}.metric.label")
-                if "detail" in metric:
-                    check_bilingual(metric["detail"], f"{name}.metric.detail")
-        for stream in section["streams"]:
-            if stream["status"] not in STREAM_STATUSES or not DATE_RE.match(stream["updated"]):
-                raise SnapshotError(f"{name}.streams[{stream['id']}]: bad status or date")
-            check_bilingual(stream["label"], f"{name}.stream.label")
-            check_bilingual(stream["summary"], f"{name}.stream.summary")
-        ids = [s["id"] for s in section["streams"]]
-        if len(ids) != len(set(ids)):
-            raise SnapshotError(f"{name}: duplicate stream ids")
+        validate_section(name, snapshot[name])
 
 
 # --------------------------------------------------------------------------- main

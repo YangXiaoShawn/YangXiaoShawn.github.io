@@ -1,0 +1,212 @@
+import json
+from pathlib import Path
+
+import forbidden_names
+import import_public_progress as importer
+
+ROOT = Path(__file__).resolve().parents[1]
+FIXTURE = ROOT / "tests" / "fixtures" / "progress_public_v1.json"
+TEMPLATE = ROOT / "tests" / "fixtures" / "progress_template.json"
+PUBLISHED = ROOT / "assets" / "data" / "progress.json"
+PRODUCTION_TEMPLATE = ROOT / "config" / "progress_public_template.json"
+
+
+def write_hashes(path: Path, names: list[str]) -> None:
+    lines = []
+    for name in names:
+        normalized = "".join(ch for ch in name.lower() if ch.isalnum())
+        lines.append(forbidden_names.digest(normalized))
+    path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
+def run_import(tmp_path: Path, public: Path, capsys):
+    hashes = tmp_path / "hashes.txt"
+    write_hashes(hashes, ["sentinel-marker"])
+    output = tmp_path / "progress.json"
+    code = importer.main([
+        str(public),
+        "--template", str(TEMPLATE),
+        "--hashes", str(hashes),
+        "--output", str(output),
+    ])
+    captured = capsys.readouterr()
+    return code, output, captured.out, captured.err
+
+
+def values(metrics, label):
+    return [metric["value"] for metric in metrics if metric["label"]["en"] == label]
+
+
+def test_template_lists_every_public_section_and_no_aliases():
+    document = json.loads(PRODUCTION_TEMPLATE.read_text(encoding="utf-8"))
+    assert document["schema"] == "homepage.progress_template.v1"
+    assert [section["id"] for section in document["sections"]] == list(importer.SECTION_ORDER)
+    assert document["performance_fields"] == ["annualized_return", "sharpe", "max_drawdown"]
+    for section in document["sections"]:
+        assert section["entries"] == []
+    finance = next(section for section in document["sections"] if section["id"] == "finance_os")
+    assert finance["version"] == "v0.5"
+    assert finance["capabilities"] == []
+    assert set(finance["disclaimer"]) == {"en", "zh"}
+
+
+def test_import_maps_counts_names_and_performance(tmp_path, capsys):
+    published_before = PUBLISHED.read_bytes()
+    code, output, stdout, stderr = run_import(tmp_path, FIXTURE, capsys)
+    assert code == 0, stderr
+    assert "privacy checks passed" in stdout
+    assert PUBLISHED.read_bytes() == published_before
+    text = output.read_text(encoding="utf-8")
+    snapshot = json.loads(text)
+
+    assert snapshot["generated_at"] == "2026-12-20"
+    assert set(snapshot) == {"generated_at", *importer.SECTION_ORDER}
+    bank = snapshot["research_bank"]
+    assert bank["streams"] == []
+    assert bank["updated"] == "2026-12-20"
+    assert values(bank["metrics"], "Catalogued") == ["7"]
+    assert bank["progress"] == [{
+        "done": 0,
+        "label": {"en": "Reproduced share", "zh": "复现占比"},
+        "total": 7,
+        "unit": {"en": "items", "zh": "项"},
+    }]
+
+    research = snapshot["individual_research"]
+    assert [stream["id"] for stream in research["streams"]] == ["east-atlas", "north-ledger"]
+    assert research["updated"] == "2026-12-18"
+    assert values(research["metrics"], "Catalogued") == ["23"]
+    assert values(research["metrics"], "Reproduced") == ["3"]
+    assert values(research["metrics"], "Strategies") == ["5"]
+    assert values(research["metrics"], "Backtested") == ["3"]
+    assert values(research["metrics"], "Paper strategies") == ["1"]
+    assert values(research["metrics"], "Live strategies") == ["0"]
+    assert [(bar["done"], bar["total"]) for bar in research["progress"]] == [(3, 23), (3, 5)]
+
+    east, north = research["streams"]
+    assert east["status"] == "maintained"
+    assert east["updated"] == "2026-12-10"
+    assert east["label"] == {"en": "East atlas", "zh": "东图"}
+    assert values(east["metrics"], "Catalogued") == ["6"]
+    assert north["status"] == "active"
+    assert north["updated"] == "2026-12-14"
+    assert north["label"] == {"en": "North ledger", "zh": "北账"}
+    assert values(north["metrics"], "Reproduced") == ["2"]
+    assert values(north["metrics"], "Catalogued") == ["4"]
+    assert values(north["metrics"], "Annualized return") == ["25%", "12%", "5%"]
+    assert values(north["metrics"], "Sharpe ratio") == ["1.1", "0.8", "0.4"]
+    assert values(north["metrics"], "Maximum drawdown") == ["-22%", "-15%", "-8%"]
+    assert values(north["metrics"], "Annualized volatility") == ["18%"]
+    returns = [metric for metric in north["metrics"] if metric["label"]["en"] == "Annualized return"]
+    assert [metric["detail"]["en"] for metric in returns] == [
+        "Backtest, 2018-01-01 to 2023-12-31",
+        "Paper trading, 2026-01-01 to 2026-12-01",
+        "Live trading, 2026-06-01 to 2026-12-01",
+    ]
+
+    for banned in (
+        "unlisted-harbor",
+        "sealed-room",
+        "folded-brook",
+        "missing-ridge",
+        "Folded brook",
+        "Missing ridge",
+        "drop this label",
+        "丢弃这段标题",
+        "do-not-copy",
+        "Scratch",
+        "CASH",
+        "Cash",
+        "现金",
+        "33%",
+        "11%",
+        "1.4",
+        "0.7",
+        "3.5",
+        "2.5",
+        "9.5",
+        "turnover",
+        "benchmark",
+        "commission",
+        "\"performance\"",
+        "\"100\"",
+        "\"50\"",
+    ):
+        assert banned not in text
+
+    assert snapshot["courses"]["metrics"] == []
+    assert snapshot["courses"]["streams"] == []
+    assert snapshot["finance_os"]["version"] == "v0.5"
+    assert snapshot["finance_os"]["capabilities"] == []
+    importer.validate_schema(snapshot)
+    for name in importer.SECTION_ORDER:
+        importer.validate_section(name, snapshot[name])
+
+
+def test_aggregate_row_rejects_anything_but_counts(tmp_path, capsys):
+    public = json.loads(FIXTURE.read_text(encoding="utf-8"))
+    public["sections"][0]["aggregate"][0]["label"] = "named aggregate"
+    path = tmp_path / "public.json"
+    path.write_text(json.dumps(public), encoding="utf-8")
+    code, output, _stdout, stderr = run_import(tmp_path, path, capsys)
+    assert code == 1
+    assert "aggregate item must contain only counts" in stderr
+    assert "named aggregate" not in stderr
+    assert not output.exists()
+
+
+def test_amount_field_and_money_text_are_refused(tmp_path, capsys):
+    public = json.loads(FIXTURE.read_text(encoding="utf-8"))
+    public["sections"][2]["public"][0]["amount"] = 1000000
+    path = tmp_path / "amount.json"
+    path.write_text(json.dumps(public), encoding="utf-8")
+    code, output, _stdout, stderr = run_import(tmp_path, path, capsys)
+    assert code == 1
+    assert stderr.strip() == "error: leak: money_or_holdings"
+    assert "1000000" not in stderr
+    assert "amount" not in stderr
+    assert not output.exists()
+
+    public = json.loads(FIXTURE.read_text(encoding="utf-8"))
+    public["sections"][2]["public"][0]["metrics"][0]["value"] = "预算 100万元"
+    path = tmp_path / "money.json"
+    path.write_text(json.dumps(public), encoding="utf-8")
+    code, output, _stdout, stderr = run_import(tmp_path, path, capsys)
+    assert code == 1
+    assert stderr.strip() == "error: leak: money_or_holdings"
+    assert "100万元" not in stderr
+    assert not output.exists()
+
+
+def test_hashed_name_in_the_public_file_is_refused(tmp_path, capsys):
+    public = json.loads(FIXTURE.read_text(encoding="utf-8"))
+    public["sections"][2]["public"][1]["public_alias"] = "violet-crate-ult"
+    path = tmp_path / "named.json"
+    path.write_text(json.dumps(public), encoding="utf-8")
+    hashes = tmp_path / "hashes.txt"
+    write_hashes(hashes, ["violet-crate-ult"])
+    output = tmp_path / "progress.json"
+    code = importer.main([
+        str(path),
+        "--template", str(TEMPLATE),
+        "--hashes", str(hashes),
+        "--output", str(output),
+    ])
+    captured = capsys.readouterr()
+    assert code == 1
+    assert captured.err.strip() == "error: leak: private_name"
+    assert "violet" not in captured.err
+    assert "crate" not in captured.err
+    assert not output.exists()
+
+
+def test_percent_and_count_formatting():
+    assert importer.format_count(1234) == "1,234"
+    assert importer.format_percent(0.12) == "12%"
+    assert importer.format_percent(-0.08) == "-8%"
+    assert importer.format_decimal(1.1) == "1.1"
+
+
+def test_published_snapshot_still_validates():
+    snapshot = json.loads(PUBLISHED.read_text(encoding="utf-8"))
+    importer.validate_schema(snapshot)
