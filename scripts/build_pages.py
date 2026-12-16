@@ -536,7 +536,8 @@ def page_trove(progress: dict) -> str:
     for fam in families:
         value = next((m["value"] for m in fam.get("metrics", []) if str(m["value"]).replace(",", "").isdigit()), "0")
         counts.append(int(str(value).replace(",", "")))
-    top = max(counts) if counts else 1
+    # All-zero counts (for example right after the first import) would divide by zero.
+    top = max(counts, default=0) or 1
     bars = "".join(
         f'<li class="{"hi" if c == top and i == counts.index(top) else ""}"><span>{L(f.get("label"))}</span>'
         f'<span class="track"><span class="fill" style="width:{c / top * 100:.1f}%"></span></span><span class="val">{c}</span></li>'

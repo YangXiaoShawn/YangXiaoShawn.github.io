@@ -72,6 +72,7 @@ call this script when the public file is missing.
 
 from __future__ import annotations
 
+import hashlib
 import argparse
 import json
 import re
@@ -82,7 +83,7 @@ from typing import Any
 
 from build_progress_snapshot import (
     DATE_RE,
-    PATH_LIKE_RE,
+    looks_like_path,
     STREAM_STATUSES,
     TOKEN_LIKE_RE,
     SnapshotError,
@@ -171,7 +172,8 @@ HOLDINGS_RE = re.compile(
     r"持仓|仓位|限价|capital_base|target_qty|\bholdings\b|\bpositions\b",
     re.IGNORECASE,
 )
-ORDER_RE = re.compile(r"订单|委托|(?<![A-Za-z])orders?(?![A-Za-z])", re.IGNORECASE)
+# "Order flow" / 订单流 is a market-microstructure research topic, not a trade order.
+ORDER_RE = re.compile(r"订单(?!流)|委托|(?<![A-Za-z])orders?(?![A-Za-z])(?!\s*-?\s*flow)", re.IGNORECASE)
 EMAIL_RE = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
 WINDOWS_PATH_RE = re.compile(r"[A-Za-z]:\\|/(?:Users|home|tmp|private)/")
 NORMALIZED_MIN_LENGTH = 4
@@ -262,7 +264,7 @@ def leak_category(text: str) -> str | None:
         return "order"
     if EMAIL_RE.search(text):
         return "email"
-    if WINDOWS_PATH_RE.search(text) or PATH_LIKE_RE.search(text):
+    if WINDOWS_PATH_RE.search(text) or looks_like_path(text):
         return "path"
     if TOKEN_LIKE_RE.search(text):
         return "token"
@@ -519,6 +521,16 @@ def ci_value(item: dict) -> str:
     return value
 
 
+ALIAS_MAX = 80
+
+
+def entry_id(alias: str) -> str:
+    """Page anchor for an alias. Slug aliases are used as they are; display names get a stable short hash."""
+    if ID_RE.match(alias):
+        return alias
+    return "p-" + hashlib.sha256(alias.encode("utf-8")).hexdigest()[:10]
+
+
 def default_entries(template_section: dict, by_alias: dict[str, dict]) -> list[dict]:
     """One row per public alias, used when the template names no entries."""
     entries = []
@@ -528,11 +540,11 @@ def default_entries(template_section: dict, by_alias: dict[str, dict]) -> list[d
             continue
         if visibility not in ("public", "aggregate"):
             raise ProgressImportError("public item is invalid")
-        if not isinstance(alias, str) or not ID_RE.match(alias):
-            raise ProgressImportError("public alias is not a valid id")
+        if not isinstance(alias, str) or not alias.strip() or len(alias) > ALIAS_MAX:
+            raise ProgressImportError("public alias is not a valid name")
         entries.append({
             "alias": alias,
-            "id": alias,
+            "id": entry_id(alias),
             "label": {"en": alias, "zh": alias},
             "metrics": template_section["metrics"],
             "performance": template_section["performance"],
