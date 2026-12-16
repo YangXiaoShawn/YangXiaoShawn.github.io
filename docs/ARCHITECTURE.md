@@ -2,7 +2,7 @@
 
 ## Public surfaces
 
-1. GitHub Pages hosts the static research portal and permanent project pages.
+1. GitHub Pages hosts the static research portal and permanent project pages. The only publisher is `.github/workflows/deploy-pages.yml` on push to `main`. The branch itself is not the Pages source.
 2. GitHub hosts five standalone, reviewable project source repositories; this site keeps no copies of them.
 3. The Hugging Face Dataset stores the full versioned research payload without local environments or caches.
 4. The Hugging Face Space provides an interactive explorer and reads the Dataset at a configurable revision.

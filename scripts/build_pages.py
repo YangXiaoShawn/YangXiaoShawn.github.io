@@ -502,7 +502,7 @@ def page_home(profile: dict, progress: dict) -> str:
         ("economics-2030/", "Economics 2030", "经济学 2030", "A forward-looking economics textbook for learning and research.", "面向未来的经济学教材，兼顾学习与研究。", ("In development", "编写中")),
         ("courses/", "Professional Courses", "职业课程", "A career-oriented course series in economics, finance and quant.", "面向就业的经济、金融与量化系列课程。", ("In development", "筹备中")),
         ("replications/", "Research Bank", "研究库", "Auditable replications at Enlightenment Technologies and my replication repositories.", "因来明科技的可审计复现项目与我的论文复现仓库。", ("Snapshot " + progress.get("generated_at", ""), "快照 " + progress.get("generated_at", ""))),
-        ("research/", "Individual Research", "独立研究", "Eight empirical studies, a public-finance working paper and a daily out-of-sample monitor.", "八项实证研究、一篇公共财政工作论文和逐日样本外监测。", ("8 studies · 1 working paper", "8 项研究 · 1 篇工作论文")),
+        ("research/", "Individual Research", "独立研究", "Eight empirical studies, a public-finance working paper, and an October 2026 out-of-sample record (archived, through 2026-10-28).", "八项实证研究、一篇公共财政工作论文，以及 2026 年 10 月样本外记录（已归档，截至 2026-10-28）。", ("8 studies · 1 working paper", "8 项研究 · 1 篇工作论文")),
         ("trove-quant/", "Trove Quant", "崇文量化", "Trove Applied Quant&Tech, the quantitative research group I founded in 2021.", "崇文量化科技，我于 2021 年创立的量化研究团队。", ("Founder", "创始人")),
         ("enlightenment/", "Enlightenment Technologies", "因来明科技", "Research infrastructure for economics and finance, including a finance operating system.", "经济与金融研究基础设施，包括一套金融操作系统。", ("Founder", "创始人")),
     ]

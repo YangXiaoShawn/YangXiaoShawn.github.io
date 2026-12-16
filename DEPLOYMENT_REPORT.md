@@ -4,6 +4,10 @@
 
 Open Quant & Econ is public across GitHub Pages, five project repositories, a versioned Hugging Face Dataset, and an interactive Space.
 
+## Pages source (current)
+
+GitHub Pages is published only by `.github/workflows/deploy-pages.yml` on every push to `main`. There is no branch deployment. The workflow copies the public site into `_site` by exclusion (`scripts/stage_site.py`) and does not publish repository Markdown, `scripts/`, `manifests/`, `apps/`, `build/`, `docs/`, `content/`, or `.github/`. The notes below record earlier releases; they are not a second publish path.
+
 ## Personal research portfolio redesign — 2026-09-04
 
 - The website now leads with Yang Xiao and five accessible research questions.

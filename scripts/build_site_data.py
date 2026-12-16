@@ -35,18 +35,18 @@ HF_SPACE = "https://huggingface.co/spaces/ShawnChamberlain/open-economic-quant-r
 SECTIONS = {
     "research": (
         "Individual Research", "独立研究",
-        "Eight empirical studies in applied economics and quantitative finance, a public-finance working paper, and the open data, methods and daily monitor behind them.",
-        "八项应用经济学与量化金融实证研究、一篇公共财政工作论文，以及支撑它们的公开数据、方法和逐日监测。",
+        "Eight empirical studies in applied economics and quantitative finance, a public-finance working paper, and an October 2026 out-of-sample trading record (archived, through 2026-10-28).",
+        "八项应用经济学与量化金融实证研究、一篇公共财政工作论文，以及 2026 年 10 月样本外交易记录（已归档，截至 2026-10-28）。",
     ),
     "updated-results": (
         "Updated Results", "更新结果",
-        "Versioned out-of-sample extensions, implementation-shortfall stress tests and daily trading comparisons.",
-        "带版本记录的样本外延伸、执行缺口压力测试与逐日交易对比。",
+        "Versioned out-of-sample extensions, implementation-shortfall stress tests, and the October 2026 out-of-sample record (archived, through 2026-10-28).",
+        "带版本记录的样本外延伸、执行缺口压力测试，以及 2026 年 10 月样本外记录（已归档，截至 2026-10-28）。",
     ),
     "daily-reports": (
-        "Daily Trading & Release Archive", "逐日交易与发布档案",
-        "Day-by-day out-of-sample trading results, pre-registered signal books and live-readiness stress audits across CryptoFactors and EMFactorTiming.",
-        "CryptoFactors 与 EMFactorTiming 的逐日样本外交易结果、预注册信号簿和实盘就绪压力审计。",
+        "October 2026 Out-of-Sample Record", "2026 年 10 月样本外记录",
+        "CryptoFactors and EMFactorTiming October 2026 out-of-sample record (archived, through 2026-10-28), with pre-registered signal books and the readiness audits from that record.",
+        "CryptoFactors 与 EMFactorTiming 的 2026 年 10 月样本外记录（已归档，截至 2026-10-28），含预注册信号簿及该记录中的就绪审计。",
     ),
     "datasets": (
         "Dataset Catalog", "数据集目录",
@@ -186,15 +186,15 @@ MONITOR_EN = {
     "layer2_lead": "Standardized <code>pyproject.toml</code> + <code>src/</code> packages with 48 canonical data &amp; report artifacts:",
     "layer2_li_causal": '<strong>Causal &amp; Policy (01–04):</strong> <a href="{rel_prefix}projects/casuallab/">CasualLab</a>, <a href="{rel_prefix}projects/macroeconomics/">Macroeconomics</a>, <a href="{rel_prefix}projects/realestate/">RealEstate</a>, <a href="{rel_prefix}projects/tariff-incidence/">TariffIncidence</a>.',
     "layer2_li_micro": '<strong>Microstructure &amp; Prediction (05, 07):</strong> <a href="{rel_prefix}projects/microstructure/">Microstructure</a> (144 L2 latency scenarios), <a href="{rel_prefix}projects/polymarket-factors/">PolymarketFactors</a> (4,000 markets).',
-    "layer2_li_live": '<strong>Live-Tracked Factor Timing (06, 08):</strong> <a href="{rel_prefix}projects/em-factor-timing/">EMFactorTiming</a> (22 EM countries &amp; 49 ETFs), <a href="{rel_prefix}projects/crypto-factors/">CryptoFactors</a> (105 perpetuals).',
-    "layer3_kicker": "Layer 03 · Live Verification",
-    "layer3_heading": "Automated Sync &amp; Stress Audits",
-    "layer3_lead": "Every update runs <code>verify_monorepo.py</code> and <code>sync_ecosystem.py</code> across GitHub and Hugging Face:",
-    "layer3_li_audit": "<strong>4-Part Live-Readiness Audit:</strong> Execution delay (0m / 1m / 5m / 1h / 24h), realistic 24-perp short hedge with 8h funding, capacity stress ($10k–$5M), and pre-trade bad-print guards.",
+    "layer2_li_live": '<strong>Archived factor-timing record (06, 08, through 2026-10-28):</strong> <a href="{rel_prefix}projects/em-factor-timing/">EMFactorTiming</a> (22 EM countries &amp; 49 ETFs), <a href="{rel_prefix}projects/crypto-factors/">CryptoFactors</a> (105 perpetuals).',
+    "layer3_kicker": "Layer 03 · Archived October 2026 audit",
+    "layer3_heading": "Pinned checks, not a live feed",
+    "layer3_lead": "The October 2026 record keeps the checks that <code>verify_monorepo.py</code> and <code>sync_ecosystem.py</code> recorded for GitHub and Hugging Face. It is not refreshed daily.",
+    "layer3_li_audit": "<strong>4-part readiness audit (archived, through 2026-10-28):</strong> Execution delay (0m / 1m / 5m / 1h / 24h), realistic 24-perp short hedge with 8h funding, capacity stress ($10k–$5M), and pre-trade bad-print guards.",
     "layer3_li_repro": '<strong>Public Reproducibility:</strong> Pinned <a href="https://huggingface.co/datasets/ShawnChamberlain/open-economic-quant-research-data">HF Dataset</a> ({total_files:,} files) &amp; <a href="https://huggingface.co/spaces/ShawnChamberlain/open-economic-quant-research-observatory">HF Space</a>.',
-    "mon_kicker": "Live out-of-sample monitor · Updated {generated_at_utc}",
-    "mon_heading": "Day-by-day trading results.",
-    "mon_lead": "Realized out-of-sample returns tracked day by day across 105 crypto perpetuals (Binance Vision + OKX UTC) and 49 US-listed emerging/developed market ETFs.",
+    "mon_kicker": "October 2026 out-of-sample record (archived, through 2026-10-28)",
+    "mon_heading": "Archived day-by-day results.",
+    "mon_lead": "Realized out-of-sample returns for 105 crypto perpetuals (Binance Vision + OKX UTC) and 49 US-listed emerging- and developed-market ETFs. This is an October 2026 out-of-sample record (archived, through 2026-10-28), not a live or daily monitor.",
     "kpi_prodb_label": "Crypto Deliverable · Product B",
     "kpi_prodb_value": "+28.41%",
     "kpi_prodb_note": "537-day net return (+0.81 Sharpe) under realistic 24-perp short hedge, 8h funding &amp; 1-min delay ($500k–$1M capacity)",
@@ -207,8 +207,8 @@ MONITOR_EN = {
     "kpi_inv_label": "EM Conservative Investment",
     "kpi_inv_value": "{inv_mtd:+.2f}%",
     "kpi_inv_note": "October 2026 MTD spread return (IWD − IWF), providing +3.09% crisis alpha during the Oct 22 equity sell-off",
-    "cf_block_heading": "01 · CryptoFactors Day-by-Day Realized Net Returns (105 Coins, UTC Days)",
-    "cf_block_status": "Binance settled: {binance_settled_date} · OKX UTC: {okx_utc_date}",
+    "cf_block_heading": "01 · CryptoFactors day-by-day net returns (archived, through 2026-10-28; 105 coins, UTC days)",
+    "cf_block_status": "Archived through 2026-10-28 · Binance settled {binance_settled_date} · OKX UTC {okx_utc_date}",
     "cf_note": "Each column reports the net return realized on that UTC day from signals formed at the prior 00:00 UTC close (net of 10 bp round-trip cost for single factors and 15 bp weekly rebalance cost for Product B, including 8h perpetual funding accrual). During the Oct 22–25 deleveraging sell-off (Big-24 EW −7.70%), <strong>Low-Price Range</strong> gained +7.73% over four consecutive positive days and <strong>Product B Beta-Hedged</strong> gained +1.52% on the Oct 22 crash day; during the Oct 26–27 short squeeze, <strong>Taker Buy / Large-Trade OFI</strong> and <strong>High-Volume Reversal</strong> led.",
     "th_strategy": "Strategy / Factor / Benchmark",
     "th_type": "Type",
@@ -230,11 +230,11 @@ MONITOR_EN = {
     "th_low_price_range_ls": "Low-Price Range L/S",
     "th_reversal_ls": "Reversal L/S",
     "link_cf_csv": "Download CryptoFactors day-by-day CSV ↗",
-    "link_cf_audit": "Read Live-Readiness Stress Audit ↗",
-    "em_block_heading": "02 · EMFactorTiming Day-by-Day Realized Returns (49 US-Listed EM/DM ETFs)",
-    "em_block_status": "Latest US trading session: {us_trading_date}{session_state}",
-    "em_state_live": " (Intraday Live)",
-    "em_state_settled": " (Settled Close)",
+    "link_cf_audit": "Read the October 2026 readiness audit ↗",
+    "em_block_heading": "02 · EMFactorTiming day-by-day returns (archived, through 2026-10-28; 49 US-listed EM/DM ETFs)",
+    "em_block_status": "Archived through 2026-10-28 · last US session {us_trading_date}{session_state}",
+    "em_state_live": " (archived, not intraday)",
+    "em_state_settled": " (archived)",
     "em_note": "Daily factor spreads and country ETF returns across 7 tradable global/EM style factors, 2 composite timing portfolios, and 21 MSCI EM country ETFs. On Thursday Oct 22 (when EEM fell −2.91% and SPY fell −1.18%), all six fundamental/defensive style factors rallied (<strong>Investment</strong> +3.09%, <strong>Low Risk</strong> +1.65%, <strong>Value</strong> +1.03%, <strong>Shrinkage Tilt</strong> +1.27%); across Oct 23–28, <strong>Momentum</strong> rebounded for four consecutive sessions ({mom_last4_str}).",
     "th_factor_spread": "Factor Spread / Timing Portfolio / Benchmark",
     "th_category": "Category",
@@ -244,7 +244,7 @@ MONITOR_EN = {
     "th_universe": "Universe",
     "badge_msci_em_country": "MSCI EM Country",
     "link_em_csv": "Download EMFactorTiming day-by-day CSV ↗",
-    "link_em_audit": "Read EM Live-Readiness Audit ↗",
+    "link_em_audit": "Read the EM October 2026 readiness audit ↗",
 }
 CATEGORY_ZH = {
     "Benchmark": "基准", "Composite": "复合策略", "Deliverable": "交付策略", "Single Factor": "单因子",
@@ -380,8 +380,9 @@ def monitor_sections(rel_prefix: str, first: int) -> str:
                 f'<a href="{esc(source_url("CryptoFactors/reports/LIVE_READINESS_AUDIT_2026-10.md"))}">{T("link_cf_audit")}</a></p>')
     em_links = (f'<p class="links-row"><a href="{esc(source_url("EMFactorTiming/reports/live_readiness_2026_10/em_day_by_day_comparison_2026_10_28.csv"))}">{T("link_em_csv")}</a>'
                 f'<a href="{esc(source_url("EMFactorTiming/reports/LIVE_READINESS_AUDIT_2026-10.md"))}">{T("link_em_audit")}</a></p>')
+    archived_badge = bt("Archived", "已归档", "span", "tag")
     monitor = (
-        f'<div class="sec-intro"><span class="kicker">{T("mon_kicker")}</span><h2>{T("mon_heading")}</h2><p>{T("mon_lead")}</p></div>'
+        f'<div class="sec-intro">{archived_badge}<span class="kicker">{T("mon_kicker")}</span><h2>{T("mon_heading")}</h2><p>{T("mon_lead")}</p></div>'
         f'<div class="monitor-kpis">{kpis}</div>'
         f'<div class="monitor-block"><div class="monitor-block-head"><h3>{T("cf_block_heading")}</h3><span>{T("cf_block_status")}</span></div>'
         f'<p class="monitor-note">{T("cf_note")}</p>{table(cf_head, cf_rows)}'
@@ -389,11 +390,11 @@ def monitor_sections(rel_prefix: str, first: int) -> str:
         f'<div class="monitor-block"><div class="monitor-block-head"><h3>{T("em_block_heading")}</h3><span>{T("em_block_status")}</span></div>'
         f'<p class="monitor-note">{T("em_note")}</p>{table(em_head, em_rows)}'
         f'<details class="values"><summary>{T("cty_summary")}</summary>{table(cty_head, cty_rows)}</details>{em_links}</div>'
-        f'<p class="note">{bt("Out-of-sample tracking of public research factors, for research reference only. Not investment advice.", "公开研究因子的样本外追踪，仅供研究参考，不构成投资建议。")}</p>'
+        f'<p class="note">{bt("October 2026 out-of-sample record (archived, through 2026-10-28), for research reference only. Not a live monitor and not investment advice.", "2026 年 10 月样本外记录（已归档，截至 2026-10-28），仅供研究参考。不是实时监测，也不构成投资建议。")}</p>'
     )
     numerals = ("I", "II", "III", "IV", "V", "VI")
     return (section(numerals[first], "Architecture", "架构", arch, sid="architecture")
-            + section(numerals[first + 1], "Daily monitor", "逐日监测", monitor, sid="daily-monitor"))
+            + section(numerals[first + 1], "Archived record", "已归档记录", monitor, sid="daily-monitor"))
 
 
 # ---------------------------------------------------------------- Individual Research pages
@@ -449,8 +450,8 @@ def research_hub() -> str:
     )
     body += section("II", "Working paper", "工作论文", paper, sid="working-paper")
     body += section("III", "Open Economic & Quant", "开放经济与量化",
-                    bi('All eight studies live in one open monorepo, <a href="' + MONOREPO + '">open-economic-quant</a>, with a shared statistics engine, versioned data on Hugging Face, an interactive Space and a daily out-of-sample monitor.',
-                       '八项研究全部收录在同一个开源 monorepo <a href="' + MONOREPO + '">open-economic-quant</a> 中，配有共享的统计引擎、Hugging Face 上的版本化数据、交互式 Space 以及逐日样本外监测。', "p", "sec-intro")
+                    bi('All eight studies live in one open monorepo, <a href="' + MONOREPO + '">open-economic-quant</a>, with a shared statistics engine, versioned data on Hugging Face, an interactive Space, and an October 2026 out-of-sample record for CryptoFactors and EMFactorTiming (archived, through 2026-10-28).',
+                       '八项研究全部收录在同一个开源 monorepo <a href="' + MONOREPO + '">open-economic-quant</a> 中，配有共享的统计引擎、Hugging Face 上的版本化数据、交互式 Space，以及 CryptoFactors 与 EMFactorTiming 的 2026 年 10 月样本外记录（已归档，截至 2026-10-28）。', "p", "sec-intro")
                     + oeq_rows("../") + external_links(), sid="oeq")
     return page(depth=1, active="research", title_en=en, title_zh=zh, description=lead_en, body=body, path="research/")
 
@@ -464,7 +465,7 @@ def oeq_page(slug: str, projects: list[dict]) -> str:
     if slug in ("updated-results", "daily-reports"):
         second = (f'<a class="btn-line" href="../feed.xml">{bt("Subscribe to the update feed", "订阅更新")}</a>' if slug == "daily-reports"
                   else f'<a class="btn-line" href="../research/">{bt("Browse the studies", "浏览各项研究")}</a>')
-        actions = f'<a class="btn" href="#daily-monitor">{bt("Jump to daily tables ↓", "跳到逐日表格 ↓")}</a>' + second
+        actions = f'<a class="btn" href="#daily-monitor">{bt("Jump to the archived tables ↓", "跳到已归档表格 ↓")}</a>' + second
         parts = monitor_sections("../", 0) + section("III", "Studies", "研究", study_rows("../"))
     elif slug == "datasets":
         actions = f'<a class="btn" href="{HF_DATASET}">{bt("Open the full dataset ↗", "打开完整数据集 ↗")}</a>'
@@ -504,8 +505,8 @@ def oeq_page(slug: str, projects: list[dict]) -> str:
             '<div class="prose">'
             + bi("My work connects applied economics with quantitative research: who responds to an incentive, how data revisions affect a forecast, why mortgage loans stay in place, who bears a tariff, how much edge order flow carries, and whether factor premia hold across emerging markets, prediction markets and crypto perpetuals.",
                  "我的研究把应用经济学与量化研究连接起来：谁会对激励作出反应，数据修订如何影响预测，为什么房贷会被长期保留，关税由谁承担，订单流蕴含多少优势，以及因子溢价能否在新兴市场、预测市场和加密永续合约中成立。", "p")
-            + bi(f'All eight studies are consolidated into the <a href="{MONOREPO}">open-economic-quant</a> monorepo, backed by <code>oeq-core v0.2.0</code> (shared Empirical Bayes shrinkage, Ledoit-Wolf covariance, Newey-West HAC, Politis-Romano bootstrap and Deflated Sharpe Ratio primitives) and a live out-of-sample daily monitor tracking 105 crypto perpetuals and 49 US-listed emerging- and developed-market ETFs.',
-                 f'八项研究全部整合在 <a href="{MONOREPO}">open-economic-quant</a> monorepo 中，底层是 <code>oeq-core v0.2.0</code>（共享的经验贝叶斯收缩、Ledoit-Wolf 协方差、Newey-West HAC、Politis-Romano 自助法与紧缩 Sharpe 比率等基础组件），并配有逐日样本外监测，追踪 105 个加密永续合约和 49 只美国上市的新兴及发达市场 ETF。', "p")
+            + bi(f'All eight studies are consolidated into the <a href="{MONOREPO}">open-economic-quant</a> monorepo, backed by <code>oeq-core v0.2.0</code> (shared Empirical Bayes shrinkage, Ledoit-Wolf covariance, Newey-West HAC, Politis-Romano bootstrap and Deflated Sharpe Ratio primitives). CryptoFactors and EMFactorTiming keep an October 2026 out-of-sample record (archived, through 2026-10-28) for 105 crypto perpetuals and 49 US-listed emerging- and developed-market ETFs.',
+                 f'八项研究全部整合在 <a href="{MONOREPO}">open-economic-quant</a> monorepo 中，底层是 <code>oeq-core v0.2.0</code>（共享的经验贝叶斯收缩、Ledoit-Wolf 协方差、Newey-West HAC、Politis-Romano 自助法与紧缩 Sharpe 比率等基础组件）。CryptoFactors 与 EMFactorTiming 保留 2026 年 10 月样本外记录（已归档，截至 2026-10-28），覆盖 105 个加密永续合约和 49 只美国上市的新兴及发达市场 ETF。', "p")
             + bi("Each study starts with its central question and a plain-language conclusion. The figures show the supporting results; the notes explain the research design, assumptions and remaining uncertainty. Exact values and published sources sit beside the charts.",
                  "每项研究都以核心问题和平实的结论开篇。图表展示支撑结果，研究笔记说明研究设计、假设和尚存的不确定性；精确数值与已发表的来源就放在图表旁边。", "p")
             + bi("This website is a guided introduction to the research. The interactive Space lets you compare metrics, inspect simulation scenarios and browse the public evidence. The source repositories contain the methods and reproduction routes.",

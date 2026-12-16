@@ -13,7 +13,7 @@ authors:
   - Repository owner and maintainer
 original_source: CryptoFactors workspace project
 original_sample_period: 2024-06 through 2026-05 (105 coins x 730 days on Binance spot and USDT-margined perpetuals).
-updated_sample_period: Post-publication out-of-sample tracking through 2026-10-28 (880 days total; 92-day June-August 2026 composite window plus live-readiness daily tracking through October 2026).
+updated_sample_period: Post-publication out-of-sample record through 2026-10-28 (880 days total; 92-day June-August 2026 composite window plus the archived October 2026 readiness record through 2026-10-28).
 data_sources:
   - Binance public archives (data.binance.vision) for 1-minute spot/perpetual klines, funding rates, open interest, and long/short ratios
   - OKX public market data via ccxt for cross-exchange replication

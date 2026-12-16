@@ -24,4 +24,4 @@ jobs:
       - run: python scripts/build_site_data.py --check
       - run: python scripts/validate_projects.py
       - run: python scripts/verify_deployment.py
-      - run: echo 'Data refresh remains disabled until each project has an audited update command; see docs/AUTOMATION_GAPS.md.'
+      - run: echo 'This workflow only validates the current release. The October 2026 out-of-sample trading record is archived through 2026-10-28 and is not refreshed here. See docs/AUTOMATION_GAPS.md.'

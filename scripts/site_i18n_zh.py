@@ -228,7 +228,7 @@ CHARTS_ZH = {
 #   {okx_utc_date}         -> esc(cf["latest_okx_utc_date"])
 #   {us_trading_date}      -> esc(em["latest_us_trading_date"])
 #   {session_state}        -> MONITOR_ZH['em_state_live'] if em["latest_is_live"] else MONITOR_ZH['em_state_settled']
-#                             (English: " (Intraday Live)" / " (Settled Close)")
+#                             (English: " (archived, not intraday)" / " (archived)")
 #   {n_prereg}             -> len(prereg_rows_html)
 #   {em_first_day}         -> esc(em["day_headers"][0])
 #   {em_last_day}          -> esc(em["day_headers"][-1])
@@ -255,18 +255,18 @@ MONITOR_ZH = {
     'layer2_lead': '标准化的 <code>pyproject.toml</code> + <code>src/</code> 包结构，含 48 个规范的数据与报告产物：',
     'layer2_li_causal': '<strong>因果与政策（01–04）：</strong><a href="{rel_prefix}projects/casuallab/">实验与激励</a>、<a href="{rel_prefix}projects/macroeconomics/">实时宏观预测</a>、<a href="{rel_prefix}projects/realestate/">住房与家庭金融</a>、<a href="{rel_prefix}projects/tariff-incidence/">关税归宿</a>。',  # {rel_prefix} = rel_prefix
     'layer2_li_micro': '<strong>微观结构与预测（05、07）：</strong><a href="{rel_prefix}projects/microstructure/">市场微观结构</a>（144 个 L2 延迟情景）、<a href="{rel_prefix}projects/polymarket-factors/">预测市场因子</a>（4,000 个市场）。',  # {rel_prefix} = rel_prefix
-    'layer2_li_live': '<strong>实时追踪的因子择时（06、08）：</strong><a href="{rel_prefix}projects/em-factor-timing/">新兴市场因子择时</a>（22 个新兴市场国家与 49 只 ETF）、<a href="{rel_prefix}projects/crypto-factors/">加密货币因子</a>（105 个永续合约）。',  # {rel_prefix} = rel_prefix
+    'layer2_li_live': '<strong>已归档的因子择时记录（06、08，截至 2026-10-28）：</strong><a href="{rel_prefix}projects/em-factor-timing/">新兴市场因子择时</a>（22 个新兴市场国家与 49 只 ETF）、<a href="{rel_prefix}projects/crypto-factors/">加密货币因子</a>（105 个永续合约）。',  # {rel_prefix} = rel_prefix
 
-    'layer3_kicker': '第 03 层 · 实时验证',
-    'layer3_heading': '自动同步与压力审计',
-    'layer3_lead': '每次更新都会在 GitHub 与 Hugging Face 上运行 <code>verify_monorepo.py</code> 和 <code>sync_ecosystem.py</code>：',
-    'layer3_li_audit': '<strong>4 部分实盘就绪审计：</strong>执行延迟（0m / 1m / 5m / 1h / 24h）、贴近现实的 24 个永续合约空头对冲（含 8h 资金费率）、容量压力测试（$10k–$5M），以及交易前异常报价（bad print）防护。',
+    'layer3_kicker': '第 03 层 · 2026 年 10 月审计（已归档）',
+    'layer3_heading': '固定检查，不是实时更新',
+    'layer3_lead': '2026 年 10 月的记录保留了 <code>verify_monorepo.py</code> 与 <code>sync_ecosystem.py</code> 当时对 GitHub 和 Hugging Face 的检查结果，之后不再逐日刷新。',
+    'layer3_li_audit': '<strong>4 部分就绪审计（已归档，截至 2026-10-28）：</strong>执行延迟（0m / 1m / 5m / 1h / 24h）、贴近现实的 24 个永续合约空头对冲（含 8h 资金费率）、容量压力测试（$10k–$5M），以及交易前异常报价（bad print）防护。',
     'layer3_li_repro': '<strong>公开可复现：</strong>固定版本的 <a href="https://huggingface.co/datasets/ShawnChamberlain/open-economic-quant-research-data">Hugging Face 数据集</a>（{total_files:,} 个文件）与 <a href="https://huggingface.co/spaces/ShawnChamberlain/open-economic-quant-research-observatory">Hugging Face 交互式 Space</a>。',  # {total_files} = EVIDENCE["portfolio"]["total_files"]
 
     # --- Daily monitor: heading --------------------------------------------
-    'mon_kicker': '实时样本外监测 · 更新于 {generated_at_utc}',  # {generated_at_utc} = esc(mon["generated_at_utc"])
-    'mon_heading': '逐日交易结果。',
-    'mon_lead': '逐日追踪的已实现样本外收益，覆盖 105 个加密永续合约（Binance Vision + OKX UTC）和 49 只美国上市的新兴/发达市场 ETF。',
+    'mon_kicker': '2026 年 10 月样本外记录（已归档，截至 2026-10-28）',
+    'mon_heading': '已归档的逐日结果。',
+    'mon_lead': '105 个加密永续合约（Binance Vision + OKX UTC）和 49 只美国上市新兴及发达市场 ETF 的已实现样本外收益。这是 2026 年 10 月样本外记录（已归档，截至 2026-10-28），不是实时或每日更新的监测。',
 
     # --- Daily monitor: KPI cards ------------------------------------------
     'kpi_prodb_label': '加密交付策略 · 产品 B',
@@ -283,8 +283,8 @@ MONITOR_ZH = {
     'kpi_inv_note': '2026 年 10 月月初至今价差收益（IWD − IWF），在 10 月 22 日股市抛售期间提供 +3.09% 的危机 alpha',
 
     # --- Daily monitor: block 01 CryptoFactors -----------------------------
-    'cf_block_heading': '01 · CryptoFactors 逐日已实现净收益（105 个币种，UTC 日）',
-    'cf_block_status': 'Binance 已结算：{binance_settled_date} · OKX UTC：{okx_utc_date}',  # {binance_settled_date} = esc(cf["latest_binance_settled_date"]); {okx_utc_date} = esc(cf["latest_okx_utc_date"])
+    'cf_block_heading': '01 · CryptoFactors 逐日净收益（已归档，截至 2026-10-28；105 个币种，UTC 日）',
+    'cf_block_status': '已归档，截至 2026-10-28 · Binance 已结算 {binance_settled_date} · OKX UTC {okx_utc_date}',  # {binance_settled_date} = esc(cf["latest_binance_settled_date"]); {okx_utc_date} = esc(cf["latest_okx_utc_date"])
     'cf_note': '每一列报告该 UTC 日实现的净收益，信号形成于前一个 00:00 UTC 收盘（单因子已扣除 10 bp 往返成本，产品 B 已扣除 15 bp 每周再平衡成本，并计入 8h 永续合约资金费率）。在 10 月 22–25 日的去杠杆抛售中（Big-24 等权 −7.70%），<strong>低价振幅</strong>在连续四个正收益日中上涨 +7.73%，<strong>产品 B Beta 对冲</strong>在 10 月 22 日暴跌日上涨 +1.52%；在 10 月 26–27 日的空头挤压中，<strong>主动买入 / 大单 OFI</strong> 和 <strong>高成交量反转</strong>领先。',
     'th_strategy': '策略 / 因子 / 基准',
     'th_type': '类型',
@@ -309,13 +309,13 @@ MONITOR_ZH = {
     'th_reversal_ls': '反转多空',
 
     'link_cf_csv': '下载 CryptoFactors 逐日 CSV ↗',
-    'link_cf_audit': '阅读实盘就绪压力审计 ↗',
+    'link_cf_audit': '阅读 2026 年 10 月就绪审计 ↗',
 
     # --- Daily monitor: block 02 EMFactorTiming ----------------------------
-    'em_block_heading': '02 · EMFactorTiming 逐日已实现收益（49 只美国上市新兴/发达市场 ETF）',
-    'em_block_status': '最新美国交易时段：{us_trading_date}{session_state}',  # {us_trading_date} = esc(em["latest_us_trading_date"]); {session_state} = em_state_live / em_state_settled
-    'em_state_live': '（盘中实时）',  # English ' (Intraday Live)'
-    'em_state_settled': '（已结算收盘）',  # English ' (Settled Close)'
+    'em_block_heading': '02 · EMFactorTiming 逐日收益（已归档，截至 2026-10-28；49 只美国上市新兴/发达市场 ETF）',
+    'em_block_status': '已归档，截至 2026-10-28 · 最后美国交易日 {us_trading_date}{session_state}',  # {us_trading_date} = esc(em["latest_us_trading_date"]); {session_state} = em_state_live / em_state_settled
+    'em_state_live': '（已归档，非盘中）',  # English ' (archived, not intraday)'
+    'em_state_settled': '（已归档）',  # English ' (archived)'
     'em_note': '涵盖 7 个可交易的全球/新兴市场风格因子、2 个复合择时组合和 21 只 MSCI 新兴市场国家 ETF 的每日因子价差与国家 ETF 收益。10 月 22 日（星期四），EEM 下跌 −2.91%、SPY 下跌 −1.18%，全部六个基本面/防御型风格因子均上涨（<strong>投资</strong> +3.09%，<strong>低风险</strong> +1.65%，<strong>价值</strong> +1.03%，<strong>收缩倾斜</strong> +1.27%）；10 月 23–28 日，<strong>动量</strong>连续四个交易日反弹（{mom_last4_str}）。',  # {mom_last4_str} = mom_last4_str
     'th_factor_spread': '因子价差 / 择时组合 / 基准',
     'th_category': '类别',
@@ -328,7 +328,7 @@ MONITOR_ZH = {
     'badge_msci_em_country': 'MSCI 新兴市场国家',  # literal badge 'MSCI EM Country'
 
     'link_em_csv': '下载 EMFactorTiming 逐日 CSV ↗',
-    'link_em_audit': '阅读新兴市场实盘就绪审计 ↗',
+    'link_em_audit': '阅读新兴市场 2026 年 10 月就绪审计 ↗',
 }
 
 

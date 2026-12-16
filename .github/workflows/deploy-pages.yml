@@ -28,16 +28,16 @@ jobs:
       - run: pip install -r requirements-dev.txt
       - run: python scripts/build_site_data.py --check
       - run: python scripts/verify_deployment.py
-      # Publish only the website. Repository docs and checklists (AUTH_HANDOFF.md,
-      # DEPLOYMENT_REPORT.md, ...), build scripts, manifests and the Hugging Face
-      # Space/dataset sources stay out of the Pages artifact.
+      # Publish only the website. scripts/stage_site.py copies every root entry
+      # the site serves and excludes repository documents and checklists
+      # (AUTH_HANDOFF.md, DEPLOYMENT_REPORT.md, final_publish_checklist.md, other
+      # root Markdown), scripts/, manifests/, apps/, build/, docs/, tests/,
+      # .github/, and the Hugging Face Space/dataset sources. A new section
+      # directory is included unless that script excludes its name.
       - name: Stage site
-        run: |
-          mkdir _site
-          cp -R index.html 404.html robots.txt sitemap.xml feed.xml assets projects \
-            research replications updated-results datasets methods dashboards comparisons \
-            daily-reports about public-finance courses economics-2030 enlightenment \
-            trove-quant _site/
+        run: python scripts/stage_site.py _site
+      - name: Verify staged homepage and sections
+        run: python scripts/verify_deployment.py --staging _site
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
