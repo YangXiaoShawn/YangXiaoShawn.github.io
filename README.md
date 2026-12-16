@@ -41,7 +41,8 @@ GitHub hosts the unified `open-economic-quant` monorepo and standalone project m
 
 ## Repository architecture
 
-- `index.html` and section directories contain the GitHub Pages site.
+- GitHub Pages is deployed only by `.github/workflows/deploy-pages.yml` on every push to `main`. The workflow publishes the staged site, not the branch.
+- `index.html` and the section directories are the website. `scripts/`, `manifests/`, `apps/`, `build/`, `docs/`, `content/`, and repository Markdown stay in git and are left out of the Pages artifact.
 - `projects/` contains permanent project pages and each project's site `project.yaml`.
 - Project code lives in the unified `open-economic-quant` monorepo and standalone repositories; `scripts/project_sources.py` reads local monorepo checkouts or fetches build inputs at pinned commits.
 - `apps/space/` contains the Hugging Face Space source.

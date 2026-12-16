@@ -14,6 +14,7 @@ from urllib.request import Request, urlopen
 from build_pages import build as build_pages
 from build_research_portfolio import build as build_portfolio
 from build_site_data import main as build_site_data_main
+from site_layout import NAV, SITE_URL
 
 ROOT = Path(__file__).resolve().parents[1]
 DATASET_ID = "ShawnChamberlain/open-economic-quant-research-data"
@@ -32,6 +33,29 @@ ROUTES = (
     "comparisons",
     "daily-reports",
     "about",
+)
+# Primary nav except Home. The same six paths are the homepage directory
+# in build_pages.page_home. Public Finance is a seventh published top-level
+# page (build_pages.page_public_finance); it is linked from Individual Research
+# and is not in that directory.
+HOME_SECTIONS = tuple(path.strip("/") for _key, path, _en, _zh in NAV if path)
+STAGED_SECTIONS = HOME_SECTIONS + ("public-finance",)
+# Open Economic & Quant pages under Individual Research. They are not homepage
+# sections, and the staged site still has to keep each index.html.
+OEQ_SECTIONS = tuple(route for route in ROUTES if route not in HOME_SECTIONS)
+# Repository paths that the exclusion staging step must not publish.
+STAGING_EXCLUDED = (
+    ".github",
+    "AUTH_HANDOFF.md",
+    "DEPLOYMENT_REPORT.md",
+    "README.md",
+    "apps",
+    "build",
+    "content",
+    "docs",
+    "final_publish_checklist.md",
+    "manifests",
+    "scripts",
 )
 PUBLIC_FINANCE_FILES = (
     "index.html",
@@ -144,6 +168,30 @@ def stray_chinese(path: Path) -> list[str]:
     return [line[:40] for line in text.splitlines() if CJK.search(line)]
 
 
+def check_staging(staging: Path) -> list[str]:
+    """Homepage and published section index.html files exist; repo docs do not."""
+    if not staging.is_absolute():
+        staging = (Path.cwd() / staging).resolve()
+    failures: list[str] = []
+    if not (staging / "index.html").is_file():
+        failures.append(f"staged homepage missing: {staging / 'index.html'}")
+    for route in (*STAGED_SECTIONS, *OEQ_SECTIONS):
+        path = staging / route / "index.html"
+        if not path.is_file():
+            failures.append(f"staged section missing: {route}/index.html")
+    for name in STAGING_EXCLUDED:
+        if (staging / name).exists():
+            failures.append(f"staged site includes excluded path: {name}")
+    return failures
+
+
+def section_urls() -> tuple[str, ...]:
+    """Homepage and the published section pages, read-only."""
+    pages = (f"{SITE_URL}/",)
+    pages += tuple(f"{SITE_URL}/{route}/" for route in (*STAGED_SECTIONS, *OEQ_SECTIONS))
+    return pages
+
+
 def online_status(url: str) -> int:
     request = Request(url, headers={"User-Agent": "observatory-deployment-verifier"})
     try:
@@ -165,6 +213,7 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--online", action="store_true")
     parser.add_argument("--hf-only", action="store_true", help="Verify the pinned Hugging Face release without checking Pages or GitHub URLs.")
+    parser.add_argument("--staging", type=Path, help="Staged site directory. Require the homepage and each published section index.html, and reject excluded repository paths.")
     args = parser.parse_args()
     build_portfolio(check=True)
     build_pages(check=True)
@@ -299,11 +348,18 @@ def main() -> None:
                     f"{path.relative_to(ROOT)} has Chinese text outside a lang=\"zh-Hans\" element: {stray[0]!r}"
                 )
 
+    section_online = section_urls() if args.online else ()
     if args.online:
         for url in PUBLIC_URLS:
             status = online_status(url)
             if status < 200 or status >= 400:
                 failures.append(f"public URL returned {status}: {url}")
+        for url in section_online:
+            status = online_status(url)
+            if status < 200 or status >= 400:
+                failures.append(f"section URL returned {status}: {url}")
+    if args.staging:
+        failures.extend(check_staging(args.staging))
     if args.online or args.hf_only:
         try:
             from huggingface_hub import HfApi
@@ -364,6 +420,8 @@ def main() -> None:
     print(
         f"verify-ok local={len(required)} "
         f"online={len(PUBLIC_URLS) if args.online else 0} "
+        f"sections_online={len(section_online)} "
+        f"staging_sections={len(STAGED_SECTIONS) + len(OEQ_SECTIONS) if args.staging else 0} "
         f"hf_integrity={int(args.online or args.hf_only)}"
     )
 

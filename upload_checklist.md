@@ -4,8 +4,10 @@ Updated: 2026-08-10
 
 ## GitHub Pages repository
 
+Pages is deployed only by `.github/workflows/deploy-pages.yml`. The items below record the 2026-08-10 git upload. They are not an instruction to publish manifests, scripts, or workflows as website files.
+
 - [x] Upload the complete `GithubIO` repository to `YangXiaoShawn/YangXiaoShawn.github.io`.
-- [x] Include the static website, project pages, compact project copies, manifests, governance documents, scripts, and workflows.
+- [x] Keep the static website, project pages, manifests, governance documents, scripts, and workflows in git. The Pages artifact publishes the website only; repository Markdown, `scripts/`, `manifests/`, `apps/`, `build/`, `docs/`, and `.github/` are excluded.
 - [x] Exclude credentials, `.env*`, `.venv`, caches, `.DS_Store`, and private keys.
 - [x] Push the prepared optimization release with safe internal dashboard links.
 - [x] Confirm the homepage, both project pages, section routes, `robots.txt`, `sitemap.xml`, `feed.xml`, assets, and 404 page return successfully.
