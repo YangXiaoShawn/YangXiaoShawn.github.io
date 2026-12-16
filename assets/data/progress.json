@@ -1,4 +1,159 @@
 {
+  "courses": {
+    "metrics": [],
+    "milestones": [],
+    "progress": [],
+    "streams": [],
+    "summary": {
+      "en": "A career-oriented course series in economics, finance and quantitative research.",
+      "zh": "面向就业的经济、金融与量化系列课程。"
+    },
+    "updated": "2026-12-16"
+  },
+  "economics_2030": {
+    "metrics": [
+      {
+        "label": {
+          "en": "Catalogued",
+          "zh": "已登记"
+        },
+        "value": "0"
+      },
+      {
+        "label": {
+          "en": "Reproduced",
+          "zh": "已复现"
+        },
+        "value": "0"
+      },
+      {
+        "label": {
+          "en": "Verified against the source",
+          "zh": "已对照原文核验"
+        },
+        "value": "0"
+      },
+      {
+        "label": {
+          "en": "Strategies",
+          "zh": "策略"
+        },
+        "value": "0"
+      },
+      {
+        "label": {
+          "en": "Backtested",
+          "zh": "已回测"
+        },
+        "value": "0"
+      },
+      {
+        "label": {
+          "en": "Out of sample",
+          "zh": "样本外"
+        },
+        "value": "0"
+      },
+      {
+        "label": {
+          "en": "Paper trading",
+          "zh": "模拟盘"
+        },
+        "value": "0"
+      },
+      {
+        "label": {
+          "en": "Live",
+          "zh": "实盘"
+        },
+        "value": "0"
+      }
+    ],
+    "milestones": [],
+    "progress": [],
+    "streams": [
+      {
+        "alias": "中国宏观与市场预测",
+        "ci": "unknown",
+        "id": "p-11107c10dc",
+        "label": {
+          "en": "中国宏观与市场预测",
+          "zh": "中国宏观与市场预测"
+        },
+        "metrics": [
+          {
+            "label": {
+              "en": "Catalogued",
+              "zh": "已登记"
+            },
+            "value": "0"
+          },
+          {
+            "label": {
+              "en": "Reproduced",
+              "zh": "已复现"
+            },
+            "value": "0"
+          },
+          {
+            "label": {
+              "en": "Verified against the source",
+              "zh": "已对照原文核验"
+            },
+            "value": "0"
+          },
+          {
+            "label": {
+              "en": "Strategies",
+              "zh": "策略"
+            },
+            "value": "0"
+          },
+          {
+            "label": {
+              "en": "Backtested",
+              "zh": "已回测"
+            },
+            "value": "0"
+          },
+          {
+            "label": {
+              "en": "Out of sample",
+              "zh": "样本外"
+            },
+            "value": "0"
+          },
+          {
+            "label": {
+              "en": "Paper trading",
+              "zh": "模拟盘"
+            },
+            "value": "0"
+          },
+          {
+            "label": {
+              "en": "Live",
+              "zh": "实盘"
+            },
+            "value": "0"
+          }
+        ],
+        "progress": [],
+        "stage": "validating",
+        "status": "active",
+        "summary": {
+          "en": "Public counts and stage for this project.",
+          "zh": "该项目公开的计数与阶段。"
+        },
+        "updated": "2026-12-09"
+      }
+    ],
+    "summary": {
+      "en": "A forward-looking economics textbook for learning and research.",
+      "zh": "面向未来的经济学教材，兼顾学习与研究。"
+    },
+    "updated": "2026-12-09"
+  },
   "finance_os": {
     "capabilities": [
       {
@@ -438,96 +593,516 @@
     "updated": "2026-12-03",
     "version": "v0.5"
   },
-  "generated_at": "2026-12-12",
+  "generated_at": "2026-12-16",
+  "individual_research": {
+    "metrics": [
+      {
+        "label": {
+          "en": "Catalogued",
+          "zh": "已登记"
+        },
+        "value": "0"
+      },
+      {
+        "label": {
+          "en": "Reproduced",
+          "zh": "已复现"
+        },
+        "value": "0"
+      },
+      {
+        "label": {
+          "en": "Verified against the source",
+          "zh": "已对照原文核验"
+        },
+        "value": "0"
+      },
+      {
+        "label": {
+          "en": "Strategies",
+          "zh": "策略"
+        },
+        "value": "3"
+      },
+      {
+        "label": {
+          "en": "Backtested",
+          "zh": "已回测"
+        },
+        "value": "3"
+      },
+      {
+        "label": {
+          "en": "Out of sample",
+          "zh": "样本外"
+        },
+        "value": "1"
+      },
+      {
+        "label": {
+          "en": "Paper trading",
+          "zh": "模拟盘"
+        },
+        "value": "0"
+      },
+      {
+        "label": {
+          "en": "Live",
+          "zh": "实盘"
+        },
+        "value": "0"
+      }
+    ],
+    "milestones": [],
+    "progress": [
+      {
+        "done": 3,
+        "label": {
+          "en": "Strategies backtested",
+          "zh": "策略已回测"
+        },
+        "total": 3,
+        "unit": {
+          "en": "strategies",
+          "zh": "个"
+        }
+      }
+    ],
+    "streams": [
+      {
+        "alias": "数理经济论文",
+        "ci": "unknown",
+        "id": "p-e605bcaf98",
+        "label": {
+          "en": "数理经济论文",
+          "zh": "数理经济论文"
+        },
+        "metrics": [
+          {
+            "label": {
+              "en": "Catalogued",
+              "zh": "已登记"
+            },
+            "value": "0"
+          },
+          {
+            "label": {
+              "en": "Reproduced",
+              "zh": "已复现"
+            },
+            "value": "0"
+          },
+          {
+            "label": {
+              "en": "Verified against the source",
+              "zh": "已对照原文核验"
+            },
+            "value": "0"
+          },
+          {
+            "label": {
+              "en": "Strategies",
+              "zh": "策略"
+            },
+            "value": "0"
+          },
+          {
+            "label": {
+              "en": "Backtested",
+              "zh": "已回测"
+            },
+            "value": "0"
+          },
+          {
+            "label": {
+              "en": "Out of sample",
+              "zh": "样本外"
+            },
+            "value": "0"
+          },
+          {
+            "label": {
+              "en": "Paper trading",
+              "zh": "模拟盘"
+            },
+            "value": "0"
+          },
+          {
+            "label": {
+              "en": "Live",
+              "zh": "实盘"
+            },
+            "value": "0"
+          }
+        ],
+        "progress": [],
+        "stage": "validating",
+        "status": "active",
+        "summary": {
+          "en": "Public counts and stage for this project.",
+          "zh": "该项目公开的计数与阶段。"
+        },
+        "updated": "2026-12-16"
+      },
+      {
+        "alias": "哲学形式化",
+        "ci": "unknown",
+        "id": "p-1d77394fcd",
+        "label": {
+          "en": "哲学形式化",
+          "zh": "哲学形式化"
+        },
+        "metrics": [
+          {
+            "label": {
+              "en": "Catalogued",
+              "zh": "已登记"
+            },
+            "value": "0"
+          },
+          {
+            "label": {
+              "en": "Reproduced",
+              "zh": "已复现"
+            },
+            "value": "0"
+          },
+          {
+            "label": {
+              "en": "Verified against the source",
+              "zh": "已对照原文核验"
+            },
+            "value": "0"
+          },
+          {
+            "label": {
+              "en": "Strategies",
+              "zh": "策略"
+            },
+            "value": "0"
+          },
+          {
+            "label": {
+              "en": "Backtested",
+              "zh": "已回测"
+            },
+            "value": "0"
+          },
+          {
+            "label": {
+              "en": "Out of sample",
+              "zh": "样本外"
+            },
+            "value": "0"
+          },
+          {
+            "label": {
+              "en": "Paper trading",
+              "zh": "模拟盘"
+            },
+            "value": "0"
+          },
+          {
+            "label": {
+              "en": "Live",
+              "zh": "实盘"
+            },
+            "value": "0"
+          }
+        ],
+        "progress": [],
+        "stage": "validating",
+        "status": "active",
+        "summary": {
+          "en": "Public counts and stage for this project.",
+          "zh": "该项目公开的计数与阶段。"
+        },
+        "updated": "2026-12-01"
+      },
+      {
+        "alias": "Open Economic Quant",
+        "ci": "unknown",
+        "id": "p-18b6c71d8d",
+        "label": {
+          "en": "Open Economic Quant",
+          "zh": "Open Economic Quant"
+        },
+        "metrics": [
+          {
+            "label": {
+              "en": "Catalogued",
+              "zh": "已登记"
+            },
+            "value": "0"
+          },
+          {
+            "label": {
+              "en": "Reproduced",
+              "zh": "已复现"
+            },
+            "value": "0"
+          },
+          {
+            "label": {
+              "en": "Verified against the source",
+              "zh": "已对照原文核验"
+            },
+            "value": "0"
+          },
+          {
+            "label": {
+              "en": "Strategies",
+              "zh": "策略"
+            },
+            "value": "3"
+          },
+          {
+            "label": {
+              "en": "Backtested",
+              "zh": "已回测"
+            },
+            "value": "3"
+          },
+          {
+            "label": {
+              "en": "Out of sample",
+              "zh": "样本外"
+            },
+            "value": "1"
+          },
+          {
+            "label": {
+              "en": "Paper trading",
+              "zh": "模拟盘"
+            },
+            "value": "0"
+          },
+          {
+            "label": {
+              "en": "Live",
+              "zh": "实盘"
+            },
+            "value": "0"
+          },
+          {
+            "detail": {
+              "en": "Backtest, 2003-01-01 to 2025-12-31",
+              "zh": "回测，2003-01-01 至 2025-12-31"
+            },
+            "label": {
+              "en": "Annualized return",
+              "zh": "年化收益"
+            },
+            "value": "3.31%"
+          },
+          {
+            "detail": {
+              "en": "Backtest, 2003-01-01 to 2025-12-31",
+              "zh": "回测，2003-01-01 至 2025-12-31"
+            },
+            "label": {
+              "en": "Sharpe ratio",
+              "zh": "夏普比率"
+            },
+            "value": "2.0415"
+          },
+          {
+            "detail": {
+              "en": "Backtest, 2003-01-01 to 2025-12-31",
+              "zh": "回测，2003-01-01 至 2025-12-31"
+            },
+            "label": {
+              "en": "Maximum drawdown",
+              "zh": "最大回撤"
+            },
+            "value": "-3.6%"
+          },
+          {
+            "detail": {
+              "en": "Backtest, 2000-01-01 to 2025-12-31",
+              "zh": "回测，2000-01-01 至 2025-12-31"
+            },
+            "label": {
+              "en": "Annualized return",
+              "zh": "年化收益"
+            },
+            "value": "3.19%"
+          },
+          {
+            "detail": {
+              "en": "Backtest, 2000-01-01 to 2025-12-31",
+              "zh": "回测，2000-01-01 至 2025-12-31"
+            },
+            "label": {
+              "en": "Sharpe ratio",
+              "zh": "夏普比率"
+            },
+            "value": "1.9054"
+          },
+          {
+            "detail": {
+              "en": "Backtest, 2000-01-01 to 2025-12-31",
+              "zh": "回测，2000-01-01 至 2025-12-31"
+            },
+            "label": {
+              "en": "Maximum drawdown",
+              "zh": "最大回撤"
+            },
+            "value": "-3.43%"
+          },
+          {
+            "detail": {
+              "en": "Backtest, 2026-01-01 to 2026-10-21",
+              "zh": "回测，2026-01-01 至 2026-10-21"
+            },
+            "label": {
+              "en": "Annualized return",
+              "zh": "年化收益"
+            },
+            "value": "7.97%"
+          },
+          {
+            "detail": {
+              "en": "Backtest, 2026-01-01 to 2026-10-21",
+              "zh": "回测，2026-01-01 至 2026-10-21"
+            },
+            "label": {
+              "en": "Sharpe ratio",
+              "zh": "夏普比率"
+            },
+            "value": "3.7138"
+          },
+          {
+            "detail": {
+              "en": "Backtest, 2026-01-01 to 2026-10-21",
+              "zh": "回测，2026-01-01 至 2026-10-21"
+            },
+            "label": {
+              "en": "Maximum drawdown",
+              "zh": "最大回撤"
+            },
+            "value": "-0.1%"
+          },
+          {
+            "detail": {
+              "en": "Backtest, 2024-06-02 to 2026-05-30",
+              "zh": "回测，2024-06-02 至 2026-05-30"
+            },
+            "label": {
+              "en": "Annualized return",
+              "zh": "年化收益"
+            },
+            "value": "47.07%"
+          },
+          {
+            "detail": {
+              "en": "Backtest, 2024-06-02 to 2026-05-30",
+              "zh": "回测，2024-06-02 至 2026-05-30"
+            },
+            "label": {
+              "en": "Sharpe ratio",
+              "zh": "夏普比率"
+            },
+            "value": "1.158"
+          },
+          {
+            "detail": {
+              "en": "Backtest, 2024-06-02 to 2026-05-30",
+              "zh": "回测，2024-06-02 至 2026-05-30"
+            },
+            "label": {
+              "en": "Maximum drawdown",
+              "zh": "最大回撤"
+            },
+            "value": "-29.12%"
+          }
+        ],
+        "progress": [
+          {
+            "done": 3,
+            "label": {
+              "en": "Strategies backtested",
+              "zh": "策略已回测"
+            },
+            "total": 3,
+            "unit": {
+              "en": "strategies",
+              "zh": "个"
+            }
+          }
+        ],
+        "stage": "validating",
+        "status": "active",
+        "summary": {
+          "en": "Public counts and stage for this project.",
+          "zh": "该项目公开的计数与阶段。"
+        },
+        "updated": "2026-10-28"
+      }
+    ],
+    "summary": {
+      "en": "Empirical studies and working papers published on this site.",
+      "zh": "本站公开的实证研究与工作论文。"
+    },
+    "updated": "2026-12-16"
+  },
   "research_bank": {
     "metrics": [
       {
-        "detail": {
-          "en": "50 original papers, 69 top-five-journal modules and 18 candidates",
-          "zh": "原有 50 篇、五大期刊复现模块 69 篇、候选 18 篇"
-        },
         "label": {
-          "en": "Papers in the core catalogue",
-          "zh": "核心目录论文"
+          "en": "Catalogued",
+          "zh": "已登记"
         },
-        "value": "137"
+        "value": "553"
       },
       {
-        "detail": {
-          "en": "50 earlier papers brought up to the current standard plus 250 sampled from six finance journals (2016–2025)",
-          "zh": "50 篇既有论文按现行标准补齐，另从六大金融期刊（2016–2025）分层抽样 250 篇"
-        },
         "label": {
-          "en": "Round-one papers",
-          "zh": "首轮论文"
+          "en": "Reproduced",
+          "zh": "已复现"
         },
-        "value": "300"
+        "value": "252"
       },
       {
-        "detail": {
-          "en": "Every research layer and quality check done; the final review is held until the round ends",
-          "zh": "各研究层与质量检查均已完成；终审在首轮结束后统一进行"
-        },
         "label": {
-          "en": "Round-one dossiers complete",
-          "zh": "首轮完整档案"
+          "en": "Verified against the source",
+          "zh": "已对照原文核验"
         },
-        "value": "77"
+        "value": "164"
       },
       {
-        "detail": {
-          "en": "From the merged project's central ledger; not yet re-certified under the bank's current quality gates",
-          "zh": "取自并入项目的中央账本，尚未按本库现行质量门重新核定"
-        },
         "label": {
-          "en": "Top-five-journal modules with executed results",
-          "zh": "已有实际执行结果的五大期刊模块"
+          "en": "Strategies",
+          "zh": "策略"
         },
-        "value": "65"
+        "value": "0"
       },
       {
-        "detail": {
-          "en": "Counted as complete in the same ledger",
-          "zh": "同一账本中计为完成"
-        },
         "label": {
-          "en": "Main conclusions reproduced (scoped)",
-          "zh": "主要结论复现（限定范围）"
+          "en": "Backtested",
+          "zh": "已回测"
         },
-        "value": "50"
+        "value": "0"
       },
       {
-        "detail": {
-          "en": "Same ledger",
-          "zh": "同一账本口径"
-        },
         "label": {
-          "en": "Full-paper replications",
-          "zh": "全文复现"
+          "en": "Out of sample",
+          "zh": "样本外"
         },
-        "value": "6"
+        "value": "0"
       },
       {
-        "detail": {
-          "en": "Long-run scope beyond round one",
-          "zh": "首轮之后的长期范围"
-        },
         "label": {
-          "en": "Finance six-journal catalogue, 2016–2025",
-          "zh": "金融六刊目录（2016–2025）"
+          "en": "Paper trading",
+          "zh": "模拟盘"
         },
-        "value": "5,824"
+        "value": "0"
       },
       {
-        "detail": {
-          "en": "Shared replication bank, main branch",
-          "zh": "复现库主分支"
-        },
         "label": {
-          "en": "Commits in the last 30 days",
-          "zh": "近 30 天提交"
+          "en": "Live",
+          "zh": "实盘"
         },
-        "value": "1,401"
+        "value": "0"
       }
     ],
     "milestones": [
@@ -598,380 +1173,259 @@
     ],
     "progress": [
       {
-        "done": 77,
+        "done": 252,
         "label": {
-          "en": "Round one: complete research dossiers",
-          "zh": "首轮：完整研究档案"
+          "en": "Replications reproduced",
+          "zh": "复现完成"
         },
-        "total": 300,
+        "total": 553,
         "unit": {
-          "en": "papers",
-          "zh": "篇"
-        }
-      },
-      {
-        "done": 126,
-        "label": {
-          "en": "Round one: original-paper replication layer",
-          "zh": "首轮：原文复现层"
-        },
-        "total": 300,
-        "unit": {
-          "en": "papers",
-          "zh": "篇"
-        }
-      },
-      {
-        "done": 65,
-        "label": {
-          "en": "Top-five-journal modules with executed results",
-          "zh": "五大期刊模块：已有执行结果"
-        },
-        "total": 69,
-        "unit": {
-          "en": "modules",
-          "zh": "篇"
-        }
-      },
-      {
-        "done": 50,
-        "label": {
-          "en": "Top-five-journal modules with main conclusions reproduced",
-          "zh": "五大期刊模块：主要结论已复现"
-        },
-        "total": 69,
-        "unit": {
-          "en": "modules",
-          "zh": "篇"
+          "en": "items",
+          "zh": "项"
         }
       }
     ],
     "streams": [
       {
-        "id": "a-share-research-reports",
+        "alias": "宏观论文复现",
+        "ci": "unknown",
+        "id": "p-4bbe66fa11",
         "label": {
-          "en": "A-share financial engineering replication",
-          "zh": "A股金融工程研报复现"
+          "en": "宏观论文复现",
+          "zh": "宏观论文复现"
         },
         "metrics": [
           {
-            "detail": {
-              "en": "Each module records page-level figures from the original report",
-              "zh": "逐篇模块注明原文页码与印刷数字"
-            },
             "label": {
-              "en": "Reports with real-data backtests",
-              "zh": "已有真实行情回测的研报"
+              "en": "Catalogued",
+              "zh": "已登记"
             },
-            "value": "836"
+            "value": "124"
           },
           {
-            "detail": {
-              "en": "Non-model papers re-run on the restored data cache; 67 model papers retrained separately",
-              "zh": "非模型类论文在恢复的数据缓存上重跑；另有 67 篇模型类论文单独重训"
-            },
             "label": {
-              "en": "Re-runs matching stored results",
-              "zh": "重跑与已存结果一致"
+              "en": "Reproduced",
+              "zh": "已复现"
             },
-            "value": "612 / 769"
+            "value": "123"
           },
           {
-            "detail": {
-              "en": "Main branch",
-              "zh": "主分支"
-            },
             "label": {
-              "en": "Commits in the last 30 days",
-              "zh": "近 30 天提交"
+              "en": "Verified against the source",
+              "zh": "已对照原文核验"
             },
-            "value": "281"
+            "value": "117"
+          },
+          {
+            "label": {
+              "en": "Strategies",
+              "zh": "策略"
+            },
+            "value": "0"
+          },
+          {
+            "label": {
+              "en": "Backtested",
+              "zh": "已回测"
+            },
+            "value": "0"
+          },
+          {
+            "label": {
+              "en": "Out of sample",
+              "zh": "样本外"
+            },
+            "value": "0"
+          },
+          {
+            "label": {
+              "en": "Paper trading",
+              "zh": "模拟盘"
+            },
+            "value": "0"
+          },
+          {
+            "label": {
+              "en": "Live",
+              "zh": "实盘"
+            },
+            "value": "0"
           }
         ],
+        "progress": [
+          {
+            "done": 123,
+            "label": {
+              "en": "Replications reproduced",
+              "zh": "复现完成"
+            },
+            "total": 124,
+            "unit": {
+              "en": "items",
+              "zh": "项"
+            }
+          }
+        ],
+        "stage": "replicating",
         "status": "active",
         "summary": {
-          "en": "Replicating Chinese brokerage financial-engineering research reports (2011–2026) against their printed results; the current focus is re-verifying reports that already have real-data backtests.",
-          "zh": "逐篇对照原文复现国内券商金融工程研报（2011–2026）；当前主线是核验已有真实行情回测的篇目。"
+          "en": "Public counts and stage for this project.",
+          "zh": "该项目公开的计数与阶段。"
         },
-        "updated": "2026-12-07"
+        "updated": "2026-12-16"
       },
       {
-        "id": "international-trade",
+        "alias": "美股实证复现",
+        "ci": "unknown",
+        "id": "p-f1c6e36637",
         "label": {
-          "en": "International trade literature and replication",
-          "zh": "国际贸易文献与复现"
+          "en": "美股实证复现",
+          "zh": "美股实证复现"
         },
         "metrics": [
           {
-            "detail": {
-              "en": "Harvested from open scholarly sources and de-duplicated",
-              "zh": "多源公开学术数据采集并去重"
-            },
             "label": {
-              "en": "Literature records",
-              "zh": "文献记录"
+              "en": "Catalogued",
+              "zh": "已登记"
             },
-            "value": "724,237"
+            "value": "429"
           },
           {
-            "detail": {
-              "en": "Audited against page-cited figures; includes partial modules and earlier-standard modules awaiting rework",
-              "zh": "对照原文页码与数字审查；含部分完成及待按新标准返工的模块"
-            },
             "label": {
-              "en": "Paper-level reproduction modules",
-              "zh": "逐篇复现模块"
+              "en": "Reproduced",
+              "zh": "已复现"
             },
-            "value": "59"
+            "value": "129"
           },
           {
-            "detail": {
-              "en": "Ordered by open full text, topic match and citations",
-              "zh": "按开放全文、主题匹配与被引次数排序"
-            },
             "label": {
-              "en": "Papers in the reproduction queue",
-              "zh": "复现工作队列"
+              "en": "Verified against the source",
+              "zh": "已对照原文核验"
             },
-            "value": "86,034"
+            "value": "47"
           },
           {
-            "detail": {
-              "en": "Main branch",
-              "zh": "主分支"
-            },
             "label": {
-              "en": "Commits in the last 30 days",
-              "zh": "近 30 天提交"
+              "en": "Strategies",
+              "zh": "策略"
             },
-            "value": "24"
+            "value": "0"
+          },
+          {
+            "label": {
+              "en": "Backtested",
+              "zh": "已回测"
+            },
+            "value": "0"
+          },
+          {
+            "label": {
+              "en": "Out of sample",
+              "zh": "样本外"
+            },
+            "value": "0"
+          },
+          {
+            "label": {
+              "en": "Paper trading",
+              "zh": "模拟盘"
+            },
+            "value": "0"
+          },
+          {
+            "label": {
+              "en": "Live",
+              "zh": "实盘"
+            },
+            "value": "0"
           }
         ],
-        "status": "active",
-        "summary": {
-          "en": "A large international-trade literature corpus with full-text resolution, and paper-by-paper reproductions audited against the original text.",
-          "zh": "国际贸易文献全量库与原文解析，并逐篇对照原文开展可审计的复现。"
-        },
-        "updated": "2026-12-09"
-      },
-      {
-        "id": "market-microstructure",
-        "label": {
-          "en": "Market microstructure and high-frequency trading",
-          "zh": "市场微观结构与高频交易"
-        },
-        "metrics": [
+        "progress": [
           {
-            "detail": {
-              "en": "35 at result level and 13 at method level; the rest documented as not reproducible",
-              "zh": "结果级 35 篇、方法级 13 篇；其余逐篇记录无法复现的原因"
-            },
+            "done": 129,
             "label": {
-              "en": "Most-cited papers reproduced against the original",
-              "zh": "高被引论文对照原文复现"
+              "en": "Replications reproduced",
+              "zh": "复现完成"
             },
-            "value": "48 / 100"
-          },
-          {
-            "detail": {
-              "en": "Not yet de-duplicated",
-              "zh": "尚未去重清理"
-            },
-            "label": {
-              "en": "Bibliography entries",
-              "zh": "书目条目"
-            },
-            "value": "34,631"
-          },
-          {
-            "detail": {
-              "en": "Main branch",
-              "zh": "主分支"
-            },
-            "label": {
-              "en": "Commits in the last 30 days",
-              "zh": "近 30 天提交"
-            },
-            "value": "88"
+            "total": 429,
+            "unit": {
+              "en": "items",
+              "zh": "项"
+            }
           }
         ],
+        "stage": "replicating",
         "status": "active",
         "summary": {
-          "en": "A bibliography of market-microstructure research, with the most-cited papers reproduced one by one against the original text.",
-          "zh": "市场微观结构文献书目，并对高被引论文逐篇对照原文复现。"
+          "en": "Public counts and stage for this project.",
+          "zh": "该项目公开的计数与阶段。"
         },
-        "updated": "2026-12-09"
-      },
-      {
-        "id": "macroeconomics",
-        "label": {
-          "en": "Macroeconomics literature and replication",
-          "zh": "宏观经济学文献与复现"
-        },
-        "metrics": [
-          {
-            "detail": {
-              "en": "Out of 482 downloadable replication packages located",
-              "zh": "已定位可下载复现包 482 个"
-            },
-            "label": {
-              "en": "Papers recomputed from public replication packages",
-              "zh": "利用公开复现包重算的论文"
-            },
-            "value": "48"
-          },
-          {
-            "detail": {
-              "en": "De-duplicated across open scholarly sources",
-              "zh": "多源公开学术数据去重后"
-            },
-            "label": {
-              "en": "Literature records",
-              "zh": "文献记录"
-            },
-            "value": "184,682"
-          },
-          {
-            "detail": {
-              "en": "Main branch",
-              "zh": "主分支"
-            },
-            "label": {
-              "en": "Commits in the last 30 days",
-              "zh": "近 30 天提交"
-            },
-            "value": "44"
-          }
-        ],
-        "status": "active",
-        "summary": {
-          "en": "A global macroeconomics and monetary-economics literature corpus, with results recomputed from public replication packages.",
-          "zh": "全球宏观与货币经济学文献库，并利用公开复现包逐篇重算可核对的结果。"
-        },
-        "updated": "2026-12-09"
-      },
-      {
-        "id": "mathematical-economics",
-        "label": {
-          "en": "Mathematical economics working papers",
-          "zh": "数理经济学工作论文"
-        },
-        "metrics": [
-          {
-            "detail": {
-              "en": "Each with code, tests and verification records",
-              "zh": "每篇含代码、测试与核验记录"
-            },
-            "label": {
-              "en": "Working papers",
-              "zh": "工作论文"
-            },
-            "value": "6"
-          },
-          {
-            "detail": {
-              "en": "Main branch",
-              "zh": "主分支"
-            },
-            "label": {
-              "en": "Commits in the last 30 days",
-              "zh": "近 30 天提交"
-            },
-            "value": "119"
-          }
-        ],
-        "status": "active",
-        "summary": {
-          "en": "Working papers in mathematical economics, each with installable code, unit tests, replication scripts and verification records, plus formal proof checks in Lean.",
-          "zh": "数理经济学工作论文，每篇配有可安装代码、单元测试、复现脚本与核验记录，并附 Lean 形式化证明检查。"
-        },
-        "updated": "2026-12-09"
+        "updated": "2026-12-16"
       }
     ],
     "summary": {
       "en": "A shared economics and finance replication bank: a 137-paper core catalogue, with a first round of 300 finance-journal papers being worked up into full research dossiers.",
       "zh": "经济学与金融学论文复现库：核心目录 137 篇，首轮 300 篇金融期刊论文正逐篇建立完整研究档案。"
     },
-    "updated": "2026-12-09"
+    "updated": "2026-12-16"
   },
   "trove_quant": {
     "metrics": [
       {
-        "detail": {
-          "en": "31 archived after consolidation",
-          "zh": "整合后已归档 31 个"
-        },
         "label": {
-          "en": "Repositories",
-          "zh": "仓库"
+          "en": "Catalogued",
+          "zh": "已登记"
         },
-        "value": "43"
+        "value": "0"
       },
       {
-        "detail": {
-          "en": "Grouped from repository names and descriptions",
-          "zh": "依据仓库名称与描述归类"
-        },
         "label": {
-          "en": "Strategy families",
-          "zh": "策略类别"
+          "en": "Reproduced",
+          "zh": "已复现"
         },
-        "value": "12"
+        "value": "0"
       },
       {
-        "detail": {
-          "en": "Not archived and pushed within the window",
-          "zh": "未归档且窗口内有推送"
-        },
         "label": {
-          "en": "Active in the last 30 days",
-          "zh": "近 30 天活跃"
+          "en": "Verified against the source",
+          "zh": "已对照原文核验"
         },
-        "value": "4"
+        "value": "0"
       },
       {
-        "detail": {
-          "en": "Most recent push across the organisation",
-          "zh": "组织内最近一次推送"
-        },
         "label": {
-          "en": "Latest update",
-          "zh": "最近更新"
+          "en": "Strategies",
+          "zh": "策略"
         },
-        "value": "2026-12-05"
+        "value": "106"
       },
       {
-        "detail": {
-          "en": "Across 4 asset-class collections",
-          "zh": "分布于 4 个资产类别合集"
-        },
         "label": {
-          "en": "Strategy projects in collections",
-          "zh": "合集中的策略项目"
+          "en": "Backtested",
+          "zh": "已回测"
         },
-        "value": "27"
+        "value": "54"
       },
       {
-        "detail": {
-          "en": "Run from inputs to results; an engineering capability, not a claim of exact replication",
-          "zh": "可从输入运行到结果；指工程能力，不代表严格复现原文"
-        },
         "label": {
-          "en": "End-to-end backtest pipelines",
-          "zh": "端到端回测管线"
+          "en": "Out of sample",
+          "zh": "样本外"
         },
-        "value": "21"
+        "value": "0"
       },
       {
-        "detail": {
-          "en": "Remote run, report, artifact and write-back confirmed",
-          "zh": "远程运行、报告、产物与回写均已核实"
-        },
         "label": {
-          "en": "Verified end to end in CI",
-          "zh": "CI 端到端核验通过"
+          "en": "Paper trading",
+          "zh": "模拟盘"
         },
-        "value": "22"
+        "value": "0"
+      },
+      {
+        "label": {
+          "en": "Live",
+          "zh": "实盘"
+        },
+        "value": "0"
       }
     ],
     "milestones": [
@@ -1010,480 +1464,1322 @@
     ],
     "progress": [
       {
-        "done": 22,
+        "done": 54,
         "label": {
-          "en": "Strategy projects verified end to end in CI",
-          "zh": "策略项目：CI 端到端核验"
+          "en": "Strategies backtested",
+          "zh": "策略已回测"
         },
-        "total": 27,
+        "total": 106,
         "unit": {
-          "en": "projects",
-          "zh": "个"
-        }
-      },
-      {
-        "done": 21,
-        "label": {
-          "en": "Strategy projects with an end-to-end backtest pipeline",
-          "zh": "策略项目：端到端回测管线"
-        },
-        "total": 27,
-        "unit": {
-          "en": "projects",
+          "en": "strategies",
           "zh": "个"
         }
       }
     ],
     "streams": [
       {
-        "id": "equity-selection",
+        "alias": "预测市场多策略",
+        "ci": "unknown",
+        "id": "p-1050d0b356",
         "label": {
-          "en": "Equity selection and factors",
-          "zh": "股票选股与因子"
+          "en": "预测市场多策略",
+          "zh": "预测市场多策略"
         },
         "metrics": [
           {
-            "detail": {
-              "en": "7 archived",
-              "zh": "其中 7 个已归档"
-            },
             "label": {
-              "en": "Repositories",
-              "zh": "仓库"
+              "en": "Catalogued",
+              "zh": "已登记"
             },
-            "value": "9"
+            "value": "0"
           },
           {
-            "detail": {
-              "en": "Not archived and pushed within the window",
-              "zh": "未归档且窗口内有推送"
-            },
             "label": {
-              "en": "Active in the last 30 days",
-              "zh": "近 30 天活跃"
+              "en": "Reproduced",
+              "zh": "已复现"
+            },
+            "value": "0"
+          },
+          {
+            "label": {
+              "en": "Verified against the source",
+              "zh": "已对照原文核验"
+            },
+            "value": "0"
+          },
+          {
+            "label": {
+              "en": "Strategies",
+              "zh": "策略"
+            },
+            "value": "23"
+          },
+          {
+            "label": {
+              "en": "Backtested",
+              "zh": "已回测"
+            },
+            "value": "0"
+          },
+          {
+            "label": {
+              "en": "Out of sample",
+              "zh": "样本外"
+            },
+            "value": "0"
+          },
+          {
+            "label": {
+              "en": "Paper trading",
+              "zh": "模拟盘"
+            },
+            "value": "0"
+          },
+          {
+            "label": {
+              "en": "Live",
+              "zh": "实盘"
             },
             "value": "0"
           }
         ],
-        "status": "maintained",
+        "progress": [
+          {
+            "done": 0,
+            "label": {
+              "en": "Strategies backtested",
+              "zh": "策略已回测"
+            },
+            "total": 23,
+            "unit": {
+              "en": "strategies",
+              "zh": "个"
+            }
+          }
+        ],
+        "stage": "build",
+        "status": "active",
         "summary": {
-          "en": "Stock-selection and factor strategies, mainly on A-shares.",
-          "zh": "以 A 股为主的选股与因子策略。"
+          "en": "Public counts and stage for this project.",
+          "zh": "该项目公开的计数与阶段。"
         },
-        "updated": "2026-11-09"
+        "updated": "2026-10-20"
       },
       {
-        "id": "index-timing",
+        "alias": "可转债三因子",
+        "ci": "unknown",
+        "id": "p-69d399b143",
         "label": {
-          "en": "Index timing and rotation",
-          "zh": "指数择时与轮动"
+          "en": "可转债三因子",
+          "zh": "可转债三因子"
         },
         "metrics": [
           {
-            "detail": {
-              "en": "5 archived",
-              "zh": "其中 5 个已归档"
-            },
             "label": {
-              "en": "Repositories",
-              "zh": "仓库"
+              "en": "Catalogued",
+              "zh": "已登记"
             },
-            "value": "5"
+            "value": "0"
+          },
+          {
+            "label": {
+              "en": "Reproduced",
+              "zh": "已复现"
+            },
+            "value": "0"
+          },
+          {
+            "label": {
+              "en": "Verified against the source",
+              "zh": "已对照原文核验"
+            },
+            "value": "0"
+          },
+          {
+            "label": {
+              "en": "Strategies",
+              "zh": "策略"
+            },
+            "value": "1"
+          },
+          {
+            "label": {
+              "en": "Backtested",
+              "zh": "已回测"
+            },
+            "value": "1"
+          },
+          {
+            "label": {
+              "en": "Out of sample",
+              "zh": "样本外"
+            },
+            "value": "0"
+          },
+          {
+            "label": {
+              "en": "Paper trading",
+              "zh": "模拟盘"
+            },
+            "value": "0"
+          },
+          {
+            "label": {
+              "en": "Live",
+              "zh": "实盘"
+            },
+            "value": "0"
           },
           {
             "detail": {
-              "en": "Not archived and pushed within the window",
-              "zh": "未归档且窗口内有推送"
+              "en": "Backtest, 2025-01-02 to 2026-12-11",
+              "zh": "回测，2025-01-02 至 2026-12-11"
             },
             "label": {
-              "en": "Active in the last 30 days",
-              "zh": "近 30 天活跃"
+              "en": "Annualized return",
+              "zh": "年化收益"
             },
-            "value": "0"
-          }
-        ],
-        "status": "maintained",
-        "summary": {
-          "en": "Market-timing strategies and sector and style rotation.",
-          "zh": "指数择时与板块、风格轮动策略。"
-        },
-        "updated": "2026-11-09"
-      },
-      {
-        "id": "futures-commodities",
-        "label": {
-          "en": "Futures and commodities",
-          "zh": "期货与商品"
-        },
-        "metrics": [
-          {
-            "detail": {
-              "en": "2 archived",
-              "zh": "其中 2 个已归档"
-            },
-            "label": {
-              "en": "Repositories",
-              "zh": "仓库"
-            },
-            "value": "3"
+            "value": "8.59%"
           },
           {
             "detail": {
-              "en": "Not archived and pushed within the window",
-              "zh": "未归档且窗口内有推送"
+              "en": "Backtest, 2025-01-02 to 2026-12-11",
+              "zh": "回测，2025-01-02 至 2026-12-11"
             },
             "label": {
-              "en": "Active in the last 30 days",
-              "zh": "近 30 天活跃"
+              "en": "Sharpe ratio",
+              "zh": "夏普比率"
             },
-            "value": "0"
-          }
-        ],
-        "status": "maintained",
-        "summary": {
-          "en": "Futures and commodity strategies, including an audited multi-contract futures collection.",
-          "zh": "期货与商品策略，含经审计的多品种期货合集。"
-        },
-        "updated": "2026-11-09"
-      },
-      {
-        "id": "fixed-income",
-        "label": {
-          "en": "Fixed income and treasury",
-          "zh": "固定收益与国债"
-        },
-        "metrics": [
-          {
-            "detail": {
-              "en": "2 archived",
-              "zh": "其中 2 个已归档"
-            },
-            "label": {
-              "en": "Repositories",
-              "zh": "仓库"
-            },
-            "value": "3"
+            "value": "0.5542"
           },
           {
             "detail": {
-              "en": "Not archived and pushed within the window",
-              "zh": "未归档且窗口内有推送"
+              "en": "Backtest, 2025-01-02 to 2026-12-11",
+              "zh": "回测，2025-01-02 至 2026-12-11"
             },
             "label": {
-              "en": "Active in the last 30 days",
-              "zh": "近 30 天活跃"
+              "en": "Maximum drawdown",
+              "zh": "最大回撤"
             },
-            "value": "0"
+            "value": "-23.4%"
           }
         ],
-        "status": "maintained",
+        "progress": [
+          {
+            "done": 1,
+            "label": {
+              "en": "Strategies backtested",
+              "zh": "策略已回测"
+            },
+            "total": 1,
+            "unit": {
+              "en": "strategies",
+              "zh": "个"
+            }
+          }
+        ],
+        "stage": "validating",
+        "status": "active",
         "summary": {
-          "en": "Government-bond curve and treasury strategies.",
-          "zh": "国债与政策性金融债收益率曲线等固定收益策略。"
+          "en": "Public counts and stage for this project.",
+          "zh": "该项目公开的计数与阶段。"
         },
-        "updated": "2026-11-05"
+        "updated": "2026-12-11"
       },
       {
-        "id": "convertible-bonds",
+        "alias": "中金所与上期所期货策略",
+        "ci": "unknown",
+        "id": "p-be6511c4f6",
         "label": {
-          "en": "Convertible bonds",
-          "zh": "可转债"
+          "en": "中金所与上期所期货策略",
+          "zh": "中金所与上期所期货策略"
         },
         "metrics": [
           {
+            "label": {
+              "en": "Catalogued",
+              "zh": "已登记"
+            },
+            "value": "0"
+          },
+          {
+            "label": {
+              "en": "Reproduced",
+              "zh": "已复现"
+            },
+            "value": "0"
+          },
+          {
+            "label": {
+              "en": "Verified against the source",
+              "zh": "已对照原文核验"
+            },
+            "value": "0"
+          },
+          {
+            "label": {
+              "en": "Strategies",
+              "zh": "策略"
+            },
+            "value": "26"
+          },
+          {
+            "label": {
+              "en": "Backtested",
+              "zh": "已回测"
+            },
+            "value": "26"
+          },
+          {
+            "label": {
+              "en": "Out of sample",
+              "zh": "样本外"
+            },
+            "value": "0"
+          },
+          {
+            "label": {
+              "en": "Paper trading",
+              "zh": "模拟盘"
+            },
+            "value": "0"
+          },
+          {
+            "label": {
+              "en": "Live",
+              "zh": "实盘"
+            },
+            "value": "0"
+          },
+          {
             "detail": {
-              "en": "3 archived",
-              "zh": "其中 3 个已归档"
+              "en": "Backtest, 2016-03-23 to 2026-11-06",
+              "zh": "回测，2016-03-23 至 2026-11-06"
             },
             "label": {
-              "en": "Repositories",
-              "zh": "仓库"
+              "en": "Annualized return",
+              "zh": "年化收益"
+            },
+            "value": "16.24%"
+          },
+          {
+            "detail": {
+              "en": "Backtest, 2016-03-23 to 2026-11-06",
+              "zh": "回测，2016-03-23 至 2026-11-06"
+            },
+            "label": {
+              "en": "Sharpe ratio",
+              "zh": "夏普比率"
+            },
+            "value": "1.2329"
+          },
+          {
+            "detail": {
+              "en": "Backtest, 2016-03-23 to 2026-11-06",
+              "zh": "回测，2016-03-23 至 2026-11-06"
+            },
+            "label": {
+              "en": "Maximum drawdown",
+              "zh": "最大回撤"
+            },
+            "value": "-18.68%"
+          }
+        ],
+        "progress": [
+          {
+            "done": 26,
+            "label": {
+              "en": "Strategies backtested",
+              "zh": "策略已回测"
+            },
+            "total": 26,
+            "unit": {
+              "en": "strategies",
+              "zh": "个"
+            }
+          }
+        ],
+        "stage": "validating",
+        "status": "active",
+        "summary": {
+          "en": "Public counts and stage for this project.",
+          "zh": "该项目公开的计数与阶段。"
+        },
+        "updated": "2026-11-06"
+      },
+      {
+        "alias": "跨资产配置",
+        "ci": "unknown",
+        "id": "p-95101a0394",
+        "label": {
+          "en": "跨资产配置",
+          "zh": "跨资产配置"
+        },
+        "metrics": [
+          {
+            "label": {
+              "en": "Catalogued",
+              "zh": "已登记"
+            },
+            "value": "0"
+          },
+          {
+            "label": {
+              "en": "Reproduced",
+              "zh": "已复现"
+            },
+            "value": "0"
+          },
+          {
+            "label": {
+              "en": "Verified against the source",
+              "zh": "已对照原文核验"
+            },
+            "value": "0"
+          },
+          {
+            "label": {
+              "en": "Strategies",
+              "zh": "策略"
             },
             "value": "4"
           },
           {
+            "label": {
+              "en": "Backtested",
+              "zh": "已回测"
+            },
+            "value": "4"
+          },
+          {
+            "label": {
+              "en": "Out of sample",
+              "zh": "样本外"
+            },
+            "value": "0"
+          },
+          {
+            "label": {
+              "en": "Paper trading",
+              "zh": "模拟盘"
+            },
+            "value": "0"
+          },
+          {
+            "label": {
+              "en": "Live",
+              "zh": "实盘"
+            },
+            "value": "0"
+          },
+          {
             "detail": {
-              "en": "Not archived and pushed within the window",
-              "zh": "未归档且窗口内有推送"
+              "en": "Backtest, 2018-10-02 to 2026-07-31",
+              "zh": "回测，2018-10-02 至 2026-07-31"
             },
             "label": {
-              "en": "Active in the last 30 days",
-              "zh": "近 30 天活跃"
+              "en": "Annualized return",
+              "zh": "年化收益"
             },
-            "value": "1"
+            "value": "5.96%"
+          },
+          {
+            "detail": {
+              "en": "Backtest, 2018-10-02 to 2026-07-31",
+              "zh": "回测，2018-10-02 至 2026-07-31"
+            },
+            "label": {
+              "en": "Sharpe ratio",
+              "zh": "夏普比率"
+            },
+            "value": "0.9041"
+          },
+          {
+            "detail": {
+              "en": "Backtest, 2018-10-02 to 2026-07-31",
+              "zh": "回测，2018-10-02 至 2026-07-31"
+            },
+            "label": {
+              "en": "Maximum drawdown",
+              "zh": "最大回撤"
+            },
+            "value": "-9.18%"
+          },
+          {
+            "detail": {
+              "en": "Backtest, 2018-01-31 to 2026-08-31",
+              "zh": "回测，2018-01-31 至 2026-08-31"
+            },
+            "label": {
+              "en": "Annualized return",
+              "zh": "年化收益"
+            },
+            "value": "3.84%"
+          },
+          {
+            "detail": {
+              "en": "Backtest, 2018-01-31 to 2026-08-31",
+              "zh": "回测，2018-01-31 至 2026-08-31"
+            },
+            "label": {
+              "en": "Sharpe ratio",
+              "zh": "夏普比率"
+            },
+            "value": "1.2125"
+          },
+          {
+            "detail": {
+              "en": "Backtest, 2018-01-31 to 2026-08-31",
+              "zh": "回测，2018-01-31 至 2026-08-31"
+            },
+            "label": {
+              "en": "Maximum drawdown",
+              "zh": "最大回撤"
+            },
+            "value": "-5.94%"
+          },
+          {
+            "detail": {
+              "en": "Backtest, 2018-08-01 to 2026-07-31",
+              "zh": "回测，2018-08-01 至 2026-07-31"
+            },
+            "label": {
+              "en": "Annualized return",
+              "zh": "年化收益"
+            },
+            "value": "14.02%"
+          },
+          {
+            "detail": {
+              "en": "Backtest, 2018-08-01 to 2026-07-31",
+              "zh": "回测，2018-08-01 至 2026-07-31"
+            },
+            "label": {
+              "en": "Sharpe ratio",
+              "zh": "夏普比率"
+            },
+            "value": "1.0792"
+          },
+          {
+            "detail": {
+              "en": "Backtest, 2018-08-01 to 2026-07-31",
+              "zh": "回测，2018-08-01 至 2026-07-31"
+            },
+            "label": {
+              "en": "Maximum drawdown",
+              "zh": "最大回撤"
+            },
+            "value": "-21.21%"
           }
         ],
+        "progress": [
+          {
+            "done": 4,
+            "label": {
+              "en": "Strategies backtested",
+              "zh": "策略已回测"
+            },
+            "total": 4,
+            "unit": {
+              "en": "strategies",
+              "zh": "个"
+            }
+          }
+        ],
+        "stage": "validating",
         "status": "active",
         "summary": {
-          "en": "Convertible-bond factor and allocation strategies.",
-          "zh": "可转债因子与配置策略。"
+          "en": "Public counts and stage for this project.",
+          "zh": "该项目公开的计数与阶段。"
         },
-        "updated": "2026-12-05"
+        "updated": "2026-11-02"
       },
       {
-        "id": "multi-asset",
+        "alias": "股票策略",
+        "ci": "unknown",
+        "id": "p-c2f0c198b6",
         "label": {
-          "en": "Multi-asset and permanent portfolios",
-          "zh": "多资产与永久组合"
+          "en": "股票策略",
+          "zh": "股票策略"
         },
         "metrics": [
           {
+            "label": {
+              "en": "Catalogued",
+              "zh": "已登记"
+            },
+            "value": "0"
+          },
+          {
+            "label": {
+              "en": "Reproduced",
+              "zh": "已复现"
+            },
+            "value": "0"
+          },
+          {
+            "label": {
+              "en": "Verified against the source",
+              "zh": "已对照原文核验"
+            },
+            "value": "0"
+          },
+          {
+            "label": {
+              "en": "Strategies",
+              "zh": "策略"
+            },
+            "value": "32"
+          },
+          {
+            "label": {
+              "en": "Backtested",
+              "zh": "已回测"
+            },
+            "value": "11"
+          },
+          {
+            "label": {
+              "en": "Out of sample",
+              "zh": "样本外"
+            },
+            "value": "0"
+          },
+          {
+            "label": {
+              "en": "Paper trading",
+              "zh": "模拟盘"
+            },
+            "value": "0"
+          },
+          {
+            "label": {
+              "en": "Live",
+              "zh": "实盘"
+            },
+            "value": "0"
+          },
+          {
             "detail": {
-              "en": "1 archived",
-              "zh": "其中 1 个已归档"
+              "en": "Backtest, 2018-10-30 to 2026-07-31",
+              "zh": "回测，2018-10-30 至 2026-07-31"
             },
             "label": {
-              "en": "Repositories",
-              "zh": "仓库"
+              "en": "Annualized return",
+              "zh": "年化收益"
+            },
+            "value": "1.68%"
+          },
+          {
+            "detail": {
+              "en": "Backtest, 2018-10-30 to 2026-07-31",
+              "zh": "回测，2018-10-30 至 2026-07-31"
+            },
+            "label": {
+              "en": "Sharpe ratio",
+              "zh": "夏普比率"
+            },
+            "value": "0.1854"
+          },
+          {
+            "detail": {
+              "en": "Backtest, 2018-10-30 to 2026-07-31",
+              "zh": "回测，2018-10-30 至 2026-07-31"
+            },
+            "label": {
+              "en": "Maximum drawdown",
+              "zh": "最大回撤"
+            },
+            "value": "-34.17%"
+          },
+          {
+            "detail": {
+              "en": "Backtest, 2018-08-02 to 2026-07-31",
+              "zh": "回测，2018-08-02 至 2026-07-31"
+            },
+            "label": {
+              "en": "Annualized return",
+              "zh": "年化收益"
+            },
+            "value": "0.45%"
+          },
+          {
+            "detail": {
+              "en": "Backtest, 2018-08-02 to 2026-07-31",
+              "zh": "回测，2018-08-02 至 2026-07-31"
+            },
+            "label": {
+              "en": "Sharpe ratio",
+              "zh": "夏普比率"
+            },
+            "value": "0.0302"
+          },
+          {
+            "detail": {
+              "en": "Backtest, 2018-08-02 to 2026-07-31",
+              "zh": "回测，2018-08-02 至 2026-07-31"
+            },
+            "label": {
+              "en": "Maximum drawdown",
+              "zh": "最大回撤"
+            },
+            "value": "-31.68%"
+          },
+          {
+            "detail": {
+              "en": "Backtest, 2018-07-31 to 2026-07-31",
+              "zh": "回测，2018-07-31 至 2026-07-31"
+            },
+            "label": {
+              "en": "Annualized return",
+              "zh": "年化收益"
+            },
+            "value": "-0.26%"
+          },
+          {
+            "detail": {
+              "en": "Backtest, 2018-07-31 to 2026-07-31",
+              "zh": "回测，2018-07-31 至 2026-07-31"
+            },
+            "label": {
+              "en": "Sharpe ratio",
+              "zh": "夏普比率"
+            },
+            "value": "-0.1294"
+          },
+          {
+            "detail": {
+              "en": "Backtest, 2018-07-31 to 2026-07-31",
+              "zh": "回测，2018-07-31 至 2026-07-31"
+            },
+            "label": {
+              "en": "Maximum drawdown",
+              "zh": "最大回撤"
+            },
+            "value": "-57.16%"
+          },
+          {
+            "detail": {
+              "en": "Backtest, 2020-03-03 to 2026-07-31",
+              "zh": "回测，2020-03-03 至 2026-07-31"
+            },
+            "label": {
+              "en": "Annualized return",
+              "zh": "年化收益"
+            },
+            "value": "3.64%"
+          },
+          {
+            "detail": {
+              "en": "Backtest, 2020-03-03 to 2026-07-31",
+              "zh": "回测，2020-03-03 至 2026-07-31"
+            },
+            "label": {
+              "en": "Sharpe ratio",
+              "zh": "夏普比率"
+            },
+            "value": "0.2776"
+          },
+          {
+            "detail": {
+              "en": "Backtest, 2020-03-03 to 2026-07-31",
+              "zh": "回测，2020-03-03 至 2026-07-31"
+            },
+            "label": {
+              "en": "Maximum drawdown",
+              "zh": "最大回撤"
+            },
+            "value": "-45.91%"
+          },
+          {
+            "detail": {
+              "en": "Backtest, 2020-01-02 to 2026-07-31",
+              "zh": "回测，2020-01-02 至 2026-07-31"
+            },
+            "label": {
+              "en": "Annualized return",
+              "zh": "年化收益"
+            },
+            "value": "1.77%"
+          },
+          {
+            "detail": {
+              "en": "Backtest, 2020-01-02 to 2026-07-31",
+              "zh": "回测，2020-01-02 至 2026-07-31"
+            },
+            "label": {
+              "en": "Sharpe ratio",
+              "zh": "夏普比率"
+            },
+            "value": "0.1871"
+          },
+          {
+            "detail": {
+              "en": "Backtest, 2020-01-02 to 2026-07-31",
+              "zh": "回测，2020-01-02 至 2026-07-31"
+            },
+            "label": {
+              "en": "Maximum drawdown",
+              "zh": "最大回撤"
+            },
+            "value": "-41.77%"
+          }
+        ],
+        "progress": [
+          {
+            "done": 11,
+            "label": {
+              "en": "Strategies backtested",
+              "zh": "策略已回测"
+            },
+            "total": 32,
+            "unit": {
+              "en": "strategies",
+              "zh": "个"
+            }
+          }
+        ],
+        "stage": "validating",
+        "status": "active",
+        "summary": {
+          "en": "Public counts and stage for this project.",
+          "zh": "该项目公开的计数与阶段。"
+        },
+        "updated": "2026-11-04"
+      },
+      {
+        "alias": "债券策略",
+        "ci": "unknown",
+        "id": "p-1b3d321ef6",
+        "label": {
+          "en": "债券策略",
+          "zh": "债券策略"
+        },
+        "metrics": [
+          {
+            "label": {
+              "en": "Catalogued",
+              "zh": "已登记"
+            },
+            "value": "0"
+          },
+          {
+            "label": {
+              "en": "Reproduced",
+              "zh": "已复现"
+            },
+            "value": "0"
+          },
+          {
+            "label": {
+              "en": "Verified against the source",
+              "zh": "已对照原文核验"
+            },
+            "value": "0"
+          },
+          {
+            "label": {
+              "en": "Strategies",
+              "zh": "策略"
+            },
+            "value": "4"
+          },
+          {
+            "label": {
+              "en": "Backtested",
+              "zh": "已回测"
             },
             "value": "2"
           },
           {
+            "label": {
+              "en": "Out of sample",
+              "zh": "样本外"
+            },
+            "value": "0"
+          },
+          {
+            "label": {
+              "en": "Paper trading",
+              "zh": "模拟盘"
+            },
+            "value": "0"
+          },
+          {
+            "label": {
+              "en": "Live",
+              "zh": "实盘"
+            },
+            "value": "0"
+          },
+          {
             "detail": {
-              "en": "Not archived and pushed within the window",
-              "zh": "未归档且窗口内有推送"
+              "en": "Backtest, 2018-04-02 to 2026-07-31",
+              "zh": "回测，2018-04-02 至 2026-07-31"
             },
             "label": {
-              "en": "Active in the last 30 days",
-              "zh": "近 30 天活跃"
+              "en": "Annualized return",
+              "zh": "年化收益"
+            },
+            "value": "2.55%"
+          },
+          {
+            "detail": {
+              "en": "Backtest, 2018-04-02 to 2026-07-31",
+              "zh": "回测，2018-04-02 至 2026-07-31"
+            },
+            "label": {
+              "en": "Sharpe ratio",
+              "zh": "夏普比率"
+            },
+            "value": "1.0066"
+          },
+          {
+            "detail": {
+              "en": "Backtest, 2018-04-02 to 2026-07-31",
+              "zh": "回测，2018-04-02 至 2026-07-31"
+            },
+            "label": {
+              "en": "Maximum drawdown",
+              "zh": "最大回撤"
+            },
+            "value": "-4.31%"
+          },
+          {
+            "detail": {
+              "en": "Backtest, 2018-04-02 to 2026-07-31",
+              "zh": "回测，2018-04-02 至 2026-07-31"
+            },
+            "label": {
+              "en": "Annualized return",
+              "zh": "年化收益"
+            },
+            "value": "2.49%"
+          },
+          {
+            "detail": {
+              "en": "Backtest, 2018-04-02 to 2026-07-31",
+              "zh": "回测，2018-04-02 至 2026-07-31"
+            },
+            "label": {
+              "en": "Sharpe ratio",
+              "zh": "夏普比率"
+            },
+            "value": "1.0294"
+          },
+          {
+            "detail": {
+              "en": "Backtest, 2018-04-02 to 2026-07-31",
+              "zh": "回测，2018-04-02 至 2026-07-31"
+            },
+            "label": {
+              "en": "Maximum drawdown",
+              "zh": "最大回撤"
+            },
+            "value": "-3.72%"
+          }
+        ],
+        "progress": [
+          {
+            "done": 2,
+            "label": {
+              "en": "Strategies backtested",
+              "zh": "策略已回测"
+            },
+            "total": 4,
+            "unit": {
+              "en": "strategies",
+              "zh": "个"
+            }
+          }
+        ],
+        "stage": "validating",
+        "status": "active",
+        "summary": {
+          "en": "Public counts and stage for this project.",
+          "zh": "该项目公开的计数与阶段。"
+        },
+        "updated": "2026-07-31"
+      },
+      {
+        "alias": "上证50资金流",
+        "ci": "unknown",
+        "id": "p-77e053523f",
+        "label": {
+          "en": "上证50资金流",
+          "zh": "上证50资金流"
+        },
+        "metrics": [
+          {
+            "label": {
+              "en": "Catalogued",
+              "zh": "已登记"
+            },
+            "value": "0"
+          },
+          {
+            "label": {
+              "en": "Reproduced",
+              "zh": "已复现"
+            },
+            "value": "0"
+          },
+          {
+            "label": {
+              "en": "Verified against the source",
+              "zh": "已对照原文核验"
+            },
+            "value": "0"
+          },
+          {
+            "label": {
+              "en": "Strategies",
+              "zh": "策略"
+            },
+            "value": "1"
+          },
+          {
+            "label": {
+              "en": "Backtested",
+              "zh": "已回测"
+            },
+            "value": "1"
+          },
+          {
+            "label": {
+              "en": "Out of sample",
+              "zh": "样本外"
+            },
+            "value": "0"
+          },
+          {
+            "label": {
+              "en": "Paper trading",
+              "zh": "模拟盘"
+            },
+            "value": "0"
+          },
+          {
+            "label": {
+              "en": "Live",
+              "zh": "实盘"
             },
             "value": "0"
           }
         ],
-        "status": "maintained",
-        "summary": {
-          "en": "Cross-asset allocation, including permanent-portfolio designs.",
-          "zh": "跨资产配置，含永久组合类设计。"
-        },
-        "updated": "2026-11-05"
-      },
-      {
-        "id": "high-frequency-crypto",
-        "label": {
-          "en": "High-frequency and crypto",
-          "zh": "高频与加密资产"
-        },
-        "metrics": [
+        "progress": [
           {
-            "detail": {
-              "en": "1 archived",
-              "zh": "其中 1 个已归档"
-            },
+            "done": 1,
             "label": {
-              "en": "Repositories",
-              "zh": "仓库"
+              "en": "Strategies backtested",
+              "zh": "策略已回测"
             },
-            "value": "2"
-          },
-          {
-            "detail": {
-              "en": "Not archived and pushed within the window",
-              "zh": "未归档且窗口内有推送"
-            },
-            "label": {
-              "en": "Active in the last 30 days",
-              "zh": "近 30 天活跃"
-            },
-            "value": "1"
+            "total": 1,
+            "unit": {
+              "en": "strategies",
+              "zh": "个"
+            }
           }
         ],
+        "stage": "validating",
         "status": "active",
         "summary": {
-          "en": "High-frequency signals and crypto market data.",
-          "zh": "高频信号与加密资产行情数据。"
+          "en": "Public counts and stage for this project.",
+          "zh": "该项目公开的计数与阶段。"
         },
-        "updated": "2026-12-01"
+        "updated": "2022-12-30"
       },
       {
-        "id": "prediction-markets",
+        "alias": "加密日内研究",
+        "ci": "unknown",
+        "id": "p-c03c25575b",
         "label": {
-          "en": "Prediction markets",
-          "zh": "预测市场"
+          "en": "加密日内研究",
+          "zh": "加密日内研究"
         },
         "metrics": [
           {
-            "detail": {
-              "en": "0 archived",
-              "zh": "其中 0 个已归档"
-            },
             "label": {
-              "en": "Repositories",
-              "zh": "仓库"
-            },
-            "value": "1"
-          },
-          {
-            "detail": {
-              "en": "Not archived and pushed within the window",
-              "zh": "未归档且窗口内有推送"
-            },
-            "label": {
-              "en": "Active in the last 30 days",
-              "zh": "近 30 天活跃"
+              "en": "Catalogued",
+              "zh": "已登记"
             },
             "value": "0"
-          }
-        ],
-        "status": "maintained",
-        "summary": {
-          "en": "Paper trading on prediction-market contracts.",
-          "zh": "预测市场合约的模拟交易。"
-        },
-        "updated": "2026-11-05"
-      },
-      {
-        "id": "ml-factor-mining",
-        "label": {
-          "en": "Machine-learning factor mining",
-          "zh": "机器学习因子挖掘"
-        },
-        "metrics": [
-          {
-            "detail": {
-              "en": "5 archived",
-              "zh": "其中 5 个已归档"
-            },
-            "label": {
-              "en": "Repositories",
-              "zh": "仓库"
-            },
-            "value": "5"
           },
           {
-            "detail": {
-              "en": "Not archived and pushed within the window",
-              "zh": "未归档且窗口内有推送"
-            },
             "label": {
-              "en": "Active in the last 30 days",
-              "zh": "近 30 天活跃"
+              "en": "Reproduced",
+              "zh": "已复现"
             },
             "value": "0"
-          }
-        ],
-        "status": "maintained",
-        "summary": {
-          "en": "Neural-network and machine-learning research on alpha signals and factors.",
-          "zh": "神经网络与机器学习的 alpha 信号与因子研究。"
-        },
-        "updated": "2026-11-09"
-      },
-      {
-        "id": "market-data",
-        "label": {
-          "en": "Index constituents and market data",
-          "zh": "指数成分与行情数据"
-        },
-        "metrics": [
-          {
-            "detail": {
-              "en": "0 archived",
-              "zh": "其中 0 个已归档"
-            },
-            "label": {
-              "en": "Repositories",
-              "zh": "仓库"
-            },
-            "value": "2"
           },
           {
-            "detail": {
-              "en": "Not archived and pushed within the window",
-              "zh": "未归档且窗口内有推送"
-            },
             "label": {
-              "en": "Active in the last 30 days",
-              "zh": "近 30 天活跃"
+              "en": "Verified against the source",
+              "zh": "已对照原文核验"
             },
-            "value": "2"
-          }
-        ],
-        "status": "active",
-        "summary": {
-          "en": "Automated pipelines for index constituents, weights and daily market data.",
-          "zh": "指数成分、权重与日频行情的自动化数据管道。"
-        },
-        "updated": "2026-12-05"
-      },
-      {
-        "id": "tooling",
-        "label": {
-          "en": "Research tooling and tests",
-          "zh": "研究工具与测试"
-        },
-        "metrics": [
+            "value": "0"
+          },
           {
-            "detail": {
-              "en": "4 archived",
-              "zh": "其中 4 个已归档"
-            },
             "label": {
-              "en": "Repositories",
-              "zh": "仓库"
+              "en": "Strategies",
+              "zh": "策略"
+            },
+            "value": "9"
+          },
+          {
+            "label": {
+              "en": "Backtested",
+              "zh": "已回测"
             },
             "value": "6"
           },
           {
-            "detail": {
-              "en": "Not archived and pushed within the window",
-              "zh": "未归档且窗口内有推送"
-            },
             "label": {
-              "en": "Active in the last 30 days",
-              "zh": "近 30 天活跃"
+              "en": "Out of sample",
+              "zh": "样本外"
             },
             "value": "0"
-          }
-        ],
-        "status": "maintained",
-        "summary": {
-          "en": "Shared research tools and skills, backtesting utilities, and test or sandbox repositories.",
-          "zh": "共享研究工具与技能、回测框架，以及测试和沙盒仓库。"
-        },
-        "updated": "2026-11-05"
-      },
-      {
-        "id": "other",
-        "label": {
-          "en": "Other strategy bundles",
-          "zh": "其他策略合集"
-        },
-        "metrics": [
+          },
           {
-            "detail": {
-              "en": "1 archived",
-              "zh": "其中 1 个已归档"
-            },
             "label": {
-              "en": "Repositories",
-              "zh": "仓库"
+              "en": "Paper trading",
+              "zh": "模拟盘"
             },
-            "value": "1"
+            "value": "0"
+          },
+          {
+            "label": {
+              "en": "Live",
+              "zh": "实盘"
+            },
+            "value": "0"
           },
           {
             "detail": {
-              "en": "Not archived and pushed within the window",
-              "zh": "未归档且窗口内有推送"
+              "en": "Backtest, 2025-01-01 to 2025-12-31",
+              "zh": "回测，2025-01-01 至 2025-12-31"
             },
             "label": {
-              "en": "Active in the last 30 days",
-              "zh": "近 30 天活跃"
+              "en": "Annualized return",
+              "zh": "年化收益"
             },
-            "value": "0"
+            "value": "-0.89%"
+          },
+          {
+            "detail": {
+              "en": "Backtest, 2025-01-01 to 2025-12-31",
+              "zh": "回测，2025-01-01 至 2025-12-31"
+            },
+            "label": {
+              "en": "Sharpe ratio",
+              "zh": "夏普比率"
+            },
+            "value": "-1.7569"
+          },
+          {
+            "detail": {
+              "en": "Backtest, 2025-01-01 to 2025-12-31",
+              "zh": "回测，2025-01-01 至 2025-12-31"
+            },
+            "label": {
+              "en": "Maximum drawdown",
+              "zh": "最大回撤"
+            },
+            "value": "-1%"
+          },
+          {
+            "detail": {
+              "en": "Backtest, 2025-01-01 to 2025-12-31",
+              "zh": "回测，2025-01-01 至 2025-12-31"
+            },
+            "label": {
+              "en": "Annualized return",
+              "zh": "年化收益"
+            },
+            "value": "-1.48%"
+          },
+          {
+            "detail": {
+              "en": "Backtest, 2025-01-01 to 2025-12-31",
+              "zh": "回测，2025-01-01 至 2025-12-31"
+            },
+            "label": {
+              "en": "Sharpe ratio",
+              "zh": "夏普比率"
+            },
+            "value": "-2.9585"
+          },
+          {
+            "detail": {
+              "en": "Backtest, 2025-01-01 to 2025-12-31",
+              "zh": "回测，2025-01-01 至 2025-12-31"
+            },
+            "label": {
+              "en": "Maximum drawdown",
+              "zh": "最大回撤"
+            },
+            "value": "-1.7%"
+          },
+          {
+            "detail": {
+              "en": "Backtest, 2025-01-01 to 2025-12-31",
+              "zh": "回测，2025-01-01 至 2025-12-31"
+            },
+            "label": {
+              "en": "Annualized return",
+              "zh": "年化收益"
+            },
+            "value": "-3.15%"
+          },
+          {
+            "detail": {
+              "en": "Backtest, 2025-01-01 to 2025-12-31",
+              "zh": "回测，2025-01-01 至 2025-12-31"
+            },
+            "label": {
+              "en": "Sharpe ratio",
+              "zh": "夏普比率"
+            },
+            "value": "-3.5529"
+          },
+          {
+            "detail": {
+              "en": "Backtest, 2025-01-01 to 2025-12-31",
+              "zh": "回测，2025-01-01 至 2025-12-31"
+            },
+            "label": {
+              "en": "Maximum drawdown",
+              "zh": "最大回撤"
+            },
+            "value": "-3.26%"
+          },
+          {
+            "detail": {
+              "en": "Backtest, 2025-01-01 to 2025-12-31",
+              "zh": "回测，2025-01-01 至 2025-12-31"
+            },
+            "label": {
+              "en": "Annualized return",
+              "zh": "年化收益"
+            },
+            "value": "-0.75%"
+          },
+          {
+            "detail": {
+              "en": "Backtest, 2025-01-01 to 2025-12-31",
+              "zh": "回测，2025-01-01 至 2025-12-31"
+            },
+            "label": {
+              "en": "Sharpe ratio",
+              "zh": "夏普比率"
+            },
+            "value": "-1.2672"
+          },
+          {
+            "detail": {
+              "en": "Backtest, 2025-01-01 to 2025-12-31",
+              "zh": "回测，2025-01-01 至 2025-12-31"
+            },
+            "label": {
+              "en": "Maximum drawdown",
+              "zh": "最大回撤"
+            },
+            "value": "-0.88%"
+          },
+          {
+            "detail": {
+              "en": "Backtest, 2025-01-01 to 2025-12-31",
+              "zh": "回测，2025-01-01 至 2025-12-31"
+            },
+            "label": {
+              "en": "Annualized return",
+              "zh": "年化收益"
+            },
+            "value": "-0.29%"
+          },
+          {
+            "detail": {
+              "en": "Backtest, 2025-01-01 to 2025-12-31",
+              "zh": "回测，2025-01-01 至 2025-12-31"
+            },
+            "label": {
+              "en": "Sharpe ratio",
+              "zh": "夏普比率"
+            },
+            "value": "-1.6909"
+          },
+          {
+            "detail": {
+              "en": "Backtest, 2025-01-01 to 2025-12-31",
+              "zh": "回测，2025-01-01 至 2025-12-31"
+            },
+            "label": {
+              "en": "Maximum drawdown",
+              "zh": "最大回撤"
+            },
+            "value": "-0.39%"
+          },
+          {
+            "detail": {
+              "en": "Backtest, 2025-01-01 to 2025-12-31",
+              "zh": "回测，2025-01-01 至 2025-12-31"
+            },
+            "label": {
+              "en": "Annualized return",
+              "zh": "年化收益"
+            },
+            "value": "-0.1%"
+          },
+          {
+            "detail": {
+              "en": "Backtest, 2025-01-01 to 2025-12-31",
+              "zh": "回测，2025-01-01 至 2025-12-31"
+            },
+            "label": {
+              "en": "Sharpe ratio",
+              "zh": "夏普比率"
+            },
+            "value": "-0.2193"
+          },
+          {
+            "detail": {
+              "en": "Backtest, 2025-01-01 to 2025-12-31",
+              "zh": "回测，2025-01-01 至 2025-12-31"
+            },
+            "label": {
+              "en": "Maximum drawdown",
+              "zh": "最大回撤"
+            },
+            "value": "-0.42%"
           }
         ],
+        "progress": [
+          {
+            "done": 6,
+            "label": {
+              "en": "Strategies backtested",
+              "zh": "策略已回测"
+            },
+            "total": 9,
+            "unit": {
+              "en": "strategies",
+              "zh": "个"
+            }
+          }
+        ],
+        "stage": "paused",
         "status": "paused",
         "summary": {
-          "en": "Legacy bundles that cannot be classified from their metadata.",
-          "zh": "无法依据元数据归类的旧策略合集。"
+          "en": "Public counts and stage for this project.",
+          "zh": "该项目公开的计数与阶段。"
         },
-        "updated": "2026-11-05"
+        "updated": "2025-12-31"
       }
     ],
     "summary": {
       "en": "A quantitative strategy research organisation: 27 strategy projects consolidated into 4 asset-class collections, plus market-data pipelines and research tooling.",
       "zh": "量化策略研究组织：27 个策略项目已整合进 4 个按资产类别划分的合集，另有行情数据管道与研究工具。"
     },
-    "updated": "2026-12-05"
+    "updated": "2026-12-11"
   }
 }
