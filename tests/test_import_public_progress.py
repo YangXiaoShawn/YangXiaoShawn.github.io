@@ -430,9 +430,25 @@ def test_display_name_aliases_get_a_stable_page_id(tmp_path, capsys):
     assert code == 0, captured.err
     streams = json.loads(output.read_text(encoding="utf-8"))["individual_research"]["streams"]
     assert [stream["alias"] for stream in streams] == names
-    assert [stream["label"] for stream in streams] == [{"en": name, "zh": name} for name in names]
+    assert [stream["label"] for stream in streams] == [
+        {"en": "Macro paper replications", "zh": "宏观论文复现"},
+        {"en": "Open Economic Quant", "zh": "Open Economic Quant"},
+    ]
     ids = [stream["id"] for stream in streams]
     assert all(importer.ID_RE.match(stream_id) for stream_id in ids)
     assert ids == [importer.entry_id(name) for name in names]
     assert importer.entry_id("north-ledger") == "north-ledger"
     assert importer.entry_id("x" * 81) != importer.entry_id("x" * 82)
+
+
+def test_alias_without_an_english_name_gets_a_neutral_english_label():
+    labels = importer.load_alias_labels({"已命名": {"en": "Named", "zh": "已命名"}})
+    assert importer.alias_label("已命名", labels) == {"en": "Named", "zh": "已命名"}
+    assert importer.alias_label("未命名项目", labels) == {"en": importer.UNNAMED_LABEL_EN, "zh": "未命名项目"}
+    assert importer.alias_label("Plain Name", labels) == {"en": "Plain Name", "zh": "Plain Name"}
+    for bad in ({"x": {"en": "中文", "zh": "中文"}}, {"x": "only text"}, ["x"]):
+        try:
+            importer.load_alias_labels(bad)
+        except importer.ProgressImportError:
+            continue
+        raise AssertionError(f"accepted {bad!r}")

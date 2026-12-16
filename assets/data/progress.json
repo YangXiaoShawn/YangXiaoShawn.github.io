@@ -77,7 +77,7 @@
         "ci": "unknown",
         "id": "p-11107c10dc",
         "label": {
-          "en": "中国宏观与市场预测",
+          "en": "China macro and market forecasts",
           "zh": "中国宏观与市场预测"
         },
         "metrics": [
@@ -674,7 +674,7 @@
         "ci": "unknown",
         "id": "p-e605bcaf98",
         "label": {
-          "en": "数理经济论文",
+          "en": "Economic theory papers",
           "zh": "数理经济论文"
         },
         "metrics": [
@@ -749,7 +749,7 @@
         "ci": "unknown",
         "id": "p-1d77394fcd",
         "label": {
-          "en": "哲学形式化",
+          "en": "Formal philosophy",
           "zh": "哲学形式化"
         },
         "metrics": [
@@ -1191,7 +1191,7 @@
         "ci": "unknown",
         "id": "p-4bbe66fa11",
         "label": {
-          "en": "宏观论文复现",
+          "en": "Macro paper replications",
           "zh": "宏观论文复现"
         },
         "metrics": [
@@ -1279,7 +1279,7 @@
         "ci": "unknown",
         "id": "p-f1c6e36637",
         "label": {
-          "en": "美股实证复现",
+          "en": "US stock-market empirical replications",
           "zh": "美股实证复现"
         },
         "metrics": [
@@ -1482,7 +1482,7 @@
         "ci": "unknown",
         "id": "p-1050d0b356",
         "label": {
-          "en": "预测市场多策略",
+          "en": "Prediction-market research",
           "zh": "预测市场多策略"
         },
         "metrics": [
@@ -1570,7 +1570,7 @@
         "ci": "unknown",
         "id": "p-69d399b143",
         "label": {
-          "en": "可转债三因子",
+          "en": "Convertible bonds: three factors",
           "zh": "可转债三因子"
         },
         "metrics": [
@@ -1691,7 +1691,7 @@
         "ci": "unknown",
         "id": "p-be6511c4f6",
         "label": {
-          "en": "中金所与上期所期货策略",
+          "en": "CFFEX and SHFE futures trading",
           "zh": "中金所与上期所期货策略"
         },
         "metrics": [
@@ -1812,7 +1812,7 @@
         "ci": "unknown",
         "id": "p-95101a0394",
         "label": {
-          "en": "跨资产配置",
+          "en": "Cross-asset allocation",
           "zh": "跨资产配置"
         },
         "metrics": [
@@ -1999,7 +1999,7 @@
         "ci": "unknown",
         "id": "p-c2f0c198b6",
         "label": {
-          "en": "股票策略",
+          "en": "Stock selection and timing",
           "zh": "股票策略"
         },
         "metrics": [
@@ -2252,7 +2252,7 @@
         "ci": "unknown",
         "id": "p-1b3d321ef6",
         "label": {
-          "en": "债券策略",
+          "en": "Fixed income",
           "zh": "债券策略"
         },
         "metrics": [
@@ -2406,7 +2406,7 @@
         "ci": "unknown",
         "id": "p-77e053523f",
         "label": {
-          "en": "上证50资金流",
+          "en": "SSE 50 fund-flow signal",
           "zh": "上证50资金流"
         },
         "metrics": [
@@ -2494,7 +2494,7 @@
         "ci": "unknown",
         "id": "p-c03c25575b",
         "label": {
-          "en": "加密日内研究",
+          "en": "Crypto intraday research",
           "zh": "加密日内研究"
         },
         "metrics": [

@@ -1,5 +1,20 @@
 {
   "schema": "homepage.progress_template.v1",
+  "alias_labels": {
+    "宏观论文复现": {"en": "Macro paper replications", "zh": "宏观论文复现"},
+    "美股实证复现": {"en": "US stock-market empirical replications", "zh": "美股实证复现"},
+    "预测市场多策略": {"en": "Prediction-market research", "zh": "预测市场多策略"},
+    "可转债三因子": {"en": "Convertible bonds: three factors", "zh": "可转债三因子"},
+    "中金所与上期所期货策略": {"en": "CFFEX and SHFE futures trading", "zh": "中金所与上期所期货策略"},
+    "跨资产配置": {"en": "Cross-asset allocation", "zh": "跨资产配置"},
+    "股票策略": {"en": "Stock selection and timing", "zh": "股票策略"},
+    "债券策略": {"en": "Fixed income", "zh": "债券策略"},
+    "上证50资金流": {"en": "SSE 50 fund-flow signal", "zh": "上证50资金流"},
+    "加密日内研究": {"en": "Crypto intraday research", "zh": "加密日内研究"},
+    "数理经济论文": {"en": "Economic theory papers", "zh": "数理经济论文"},
+    "哲学形式化": {"en": "Formal philosophy", "zh": "哲学形式化"},
+    "中国宏观与市场预测": {"en": "China macro and market forecasts", "zh": "中国宏观与市场预测"}
+  },
   "count_metrics": [
     {
       "count": ["replication", "catalogued"],
