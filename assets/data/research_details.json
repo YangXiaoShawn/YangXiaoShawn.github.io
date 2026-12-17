@@ -155,26 +155,58 @@
   },
   "crypto-factors": {
     "postpub_source": "CryptoFactors/reports/postpub_composite_summary.csv",
+    "postpub_sources": [
+      "CryptoFactors/reports/corrected_cost/postpub_monthly_corrected.csv",
+      "CryptoFactors/reports/corrected_cost/postpub_segment.csv"
+    ],
     "postpub_windows": [
       {
         "window": "June 2026 (30d)",
         "return_pct": 4.57,
+        "sharpe": null,
         "max_dd_pct": -2.0
       },
       {
         "window": "July 2026 (31d)",
         "return_pct": -6.93,
+        "sharpe": null,
         "max_dd_pct": -5.6
       },
       {
         "window": "August 2026 (31d)",
         "return_pct": -3.97,
+        "sharpe": null,
         "max_dd_pct": -5.4
       },
       {
         "window": "Jun\u2013Aug total (92d)",
         "return_pct": -6.55,
+        "sharpe": null,
         "max_dd_pct": -11.9
+      },
+      {
+        "window": "September 2026 (30d)",
+        "return_pct": 1.47,
+        "sharpe": null,
+        "max_dd_pct": null
+      },
+      {
+        "window": "October 2026 (31d)",
+        "return_pct": 0.48,
+        "sharpe": null,
+        "max_dd_pct": null
+      },
+      {
+        "window": "November 2026 (29d)",
+        "return_pct": 0.1,
+        "sharpe": null,
+        "max_dd_pct": null
+      },
+      {
+        "window": "From publication (164d)",
+        "return_pct": -7.88,
+        "sharpe": -1.07,
+        "max_dd_pct": -12.4
       }
     ]
   }

@@ -105,10 +105,10 @@ STORIES = {
         short='Polymarket factors', fact='Illiquidity OOS IC −0.072', folder='PolymarketFactors'),
     'crypto-factors': dict(topic='Crypto funding & positioning', title='Do equity microstructure factors travel to crypto?',
         why='Crypto offers open minute-bar and perpetual-futures data. I test whether ideas from an A-share microstructure research series carry over to this different market.',
-        finding='Most factors do not travel. At the corrected 5 bp, low-price range (+1.52), retail on the reproduced series (+1.18), and funding (+1.16) stay positive; ideal reversal turns negative (−0.15).',
-        method='I test cross-sectional factors on 105 coins, check split samples and parameters, and track the composite after publication. The OKX funding comparison was not rerun at the corrected cost.',
-        takeaway='At 5 bp on both legs, low-price range is +1.52, retail long/short is +1.18 on the reproduced series (the printed +1.39 was not recovered), and funding is +1.16. Ideal reversal turns negative (−0.15). Momentum and the top-trader ratio stay negative. The composite, OKX, and post-publication months were not rerun.',
-        boundary='Backtest and out-of-sample backtest association, not live trading. Fills at the close that completes the signal, with no execution lag or market impact. The publication-window long–short books use the corrected 5 bp on both legs. OKX, the composite, and the post-publication months were not rerun. The sample is an altcoin bear market.',
+        finding='Most factors do not travel. At the corrected 5 bp, low-price range (+1.52), retail on the reproduced series (+1.18), and funding (+1.16) stay positive; ideal reversal turns negative (−0.15). The locked June–August post-publication composite is −6.5%; from 2026-06-19 to 2026-11-29 the frozen hedge is −7.88% (Sharpe −1.07).',
+        method='I test cross-sectional factors on 105 coins, check split samples and parameters, and track the composite after publication. The panel ends 2026-11-30. OKX funding was rerun as two books at the corrected cost.',
+        takeaway='At 5 bp on both legs, low-price range is +1.52, retail long/short is +1.18 on the reproduced series (the printed +1.39 was not recovered), and funding is +1.16. Ideal reversal turns negative (−0.15). Momentum and the top-trader ratio stay negative. The corrected rerun reproduces the locked June–August months. From 2026-06-19 to 2026-11-29 the frozen hedge is −7.88% (Sharpe −1.07, max drawdown −12.4%). The 2026-10 stress test, taker-buy ratio, and open-interest change were not rerun.',
+        boundary='Backtest and out-of-sample backtest association, not live trading. Fills at the close that completes the signal, with no execution lag or market impact. Publication-window books and the corrected extensions use the stated cost. The 2026-10 live-readiness stress test was not rebuilt. Taker-buy ratio and open-interest change sleeves were not rerun. The sample is an altcoin bear market.',
         short='Crypto factor transfer', fact='Corrected 5 bp: +1.52, +1.18, +1.16', folder='CryptoFactors'),
 }
 
@@ -217,8 +217,25 @@ def plot(title, rows, series, xrange, yrange, xticks, yticks, xlabel, ylabel, in
     return svg(title, body, 337)
 
 
-def chart(cid, title, subtitle, graphic, caption, columns, rows, source):
-    return dict(id=cid, title=title, subtitle=subtitle, svg=graphic, caption=caption, columns=columns, rows=rows, source=source)
+def chart(cid, title, subtitle, graphic, caption, columns, rows, source, sources=None):
+    item = dict(id=cid, title=title, subtitle=subtitle, svg=graphic, caption=caption, columns=columns, rows=rows, source=source)
+    if sources:
+        item['sources'] = list(sources)
+    return item
+
+
+def source_paths(c):
+    paths = [c['source']]
+    for extra in c.get('sources') or []:
+        if extra not in paths:
+            paths.append(extra)
+    return paths
+
+
+def source_anchors(c):
+    return ''.join(f'<a href="{esc(source_url(path))}">{esc(path)}</a>' if i == 0
+                   else f' · <a href="{esc(source_url(path))}">{esc(path)}</a>'
+                   for i, path in enumerate(source_paths(c)))
 
 
 def build_charts():
@@ -419,15 +436,25 @@ def build_charts():
             [BLUE if r['sharpe_730d'] > 1.0 else ORANGE if r['sharpe_730d'] > 0 else GREY for r in crypto['series']],
             2,
         ),
-        'At a corrected 5 bp on both legs, low-price range (+1.52), retail long/short on the reproduced series (+1.18), and funding (+1.16) stay positive. Ideal reversal turns negative (−0.15). Momentum (−0.58) and the top-trader ratio (−1.40) stay negative. OKX, the composite, and the post-publication months were not rerun.',
+        'At a corrected 5 bp on both legs, low-price range (+1.52), retail long/short on the reproduced series (+1.18), and funding (+1.16) stay positive. Ideal reversal turns negative (−0.15). Momentum (−0.58) and the top-trader ratio (−1.40) stay negative. OKX, the overlays, and the post-publication months were rerun at the corrected cost. The 2026-10 stress test was not rebuilt.',
         ['Factor', 'Corrected L/S Sharpe', 'Audit verdict'],
         [[r['factor'], f"{r['sharpe_730d']:.2f}", r['outcome']] for r in crypto['series']],
         crypto['source'],
     ))
+    def show_return(value):
+        if value is None:
+            return '—'
+        return f'{value:.2f}'
+
+    def show_optional(value):
+        if value is None:
+            return '—'
+        return value
+
     charts['crypto-factors'].append(chart(
         'crypto-postpub-composite',
         'Post-publication out-of-sample windows include both gains and drawdowns',
-        'Frozen 3-factor composite return (%) across 92 post-publication days (Jun–Aug 2026)',
+        'Locked June–August 2026 returns, later corrected months, and the window from the publication date',
         signed_bars(
             'Post-publication composite return by monthly window',
             [r['window'] for r in crypto_post],
@@ -437,10 +464,11 @@ def build_charts():
             [BLUE if r['return_pct'] > 0 else ORANGE for r in crypto_post],
             2,
         ),
-        'Tracked out of sample without re-fitting after the May 2026 cutoff, the equal-weight composite gained +4.57% in June 2026 before losing −6.93% in July and −3.97% in August (−6.55% cumulative), underscoring regime sensitivity. These month figures were not rerun at the corrected 5 bp cost.',
-        ['Post-publication window', 'Net return (%)', 'Max drawdown (%)'],
-        [[r['window'], r['return_pct'], r['max_dd_pct']] for r in crypto_post],
+        'Tracked out of sample without re-fitting after the May 2026 cutoff, the locked composite gained +4.57% in June 2026, then −6.93% in July and −3.97% in August (−6.55% cumulative, max drawdown −11.9%). The corrected rerun reproduces those months. September, October, and November are +1.47%, +0.48%, and +0.10%. From 2026-06-19 to 2026-11-29 the frozen product B hedge is −7.88% (Sharpe −1.07, max drawdown −12.4%, 164 days, 15 bp).',
+        ['Post-publication window', 'Net return (%)', 'Sharpe', 'Max drawdown (%)'],
+        [[r['window'], show_return(r['return_pct']), show_optional(r.get('sharpe')), show_optional(r.get('max_dd_pct'))] for r in crypto_post],
         DETAILS['crypto-factors']['postpub_source'],
+        DETAILS['crypto-factors'].get('postpub_sources'),
     ))
     return charts
 
@@ -451,7 +479,7 @@ def figure(c, prefix, full=True):
     if full:
         headings=''.join('<th scope="col">'+esc(x)+'</th>' for x in c['columns'])
         rows=''.join('<tr>'+''.join('<td>'+esc(x)+'</td>' for x in row)+'</tr>' for row in c['rows'])
-        table=f'<details class="figure-values"><summary>View exact values &amp; source</summary><div class="table-wrap"><table><thead><tr>{headings}</tr></thead><tbody>{rows}</tbody></table></div><p>Source: <a href="{esc(source_url(c["source"]))}">{esc(c["source"])}</a></p><a href="{prefix}{c["id"]}.svg" download>Download figure (SVG)</a></details>'
+        table=f'<details class="figure-values"><summary>View exact values &amp; source</summary><div class="table-wrap"><table><thead><tr>{headings}</tr></thead><tbody>{rows}</tbody></table></div><p>Source: {source_anchors(c)}</p><a href="{prefix}{c["id"]}.svg" download>Download figure (SVG)</a></details>'
     height=re.search(r'0 0 600 (\d+)',c['svg'])[1]
     return f'<figure class="evidence-figure"><figcaption><h3>{esc(c["title"])}</h3><p>{esc(c["subtitle"])}</p></figcaption><div class="figure-chart" tabindex="0" role="group" aria-label="Chart; scroll horizontally on narrow screens"><img src="{prefix}{c["id"]}.svg" alt="{esc(c["title"])}" width="600" height="{height}" loading="lazy"/></div>{caption}{table}</figure>'
 
@@ -510,7 +538,6 @@ def site_figure(c, prefix):
         zh = zh_text(x)
         return esc(x) if zh == x else bt(x, zh)
     rows = ''.join('<tr>' + ''.join(f'<td>{cell(x)}</td>' for x in row) + '</tr>' for row in c['rows'])
-    src = esc(source_url(c['source']))
     reading = bi(f'<strong>What this shows.</strong> {esc(c["caption"])}', f'<strong>图意。</strong>{esc(z.get("caption", c["caption"]))}')
     return (
         f'<figure class="fig" id="fig-{c["id"]}"><figcaption>{bt(c["title"], z.get("title", c["title"]), "h3")}'
@@ -521,7 +548,7 @@ def site_figure(c, prefix):
         f'<p class="fig-reading">{reading}</p>'
         f'<details><summary>{bt("Exact values & source", "精确数值与来源")}</summary>'
         f'<div class="table-wrap"><table><thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table></div>'
-        f'<p class="fig-source">{bt("Source:", "来源：")} <a href="{src}">{esc(c["source"])}</a> · '
+        f'<p class="fig-source">{bt("Source:", "来源：")} {source_anchors(c)} · '
         f'{bi(f"""<a href="{prefix}{c['id']}.svg" download>Download figure (SVG)</a>""", f"""<a href="{prefix}{c['id']}.zh.svg" download>下载图表（SVG）</a>""")}</p></details></figure>'
     )
 
