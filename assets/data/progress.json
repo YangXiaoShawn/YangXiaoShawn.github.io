@@ -1053,21 +1053,21 @@
           "en": "Catalogued",
           "zh": "已登记"
         },
-        "value": "553"
+        "value": "574"
       },
       {
         "label": {
           "en": "Reproduced",
           "zh": "已复现"
         },
-        "value": "252"
+        "value": "273"
       },
       {
         "label": {
           "en": "Verified against the source",
           "zh": "已对照原文核验"
         },
-        "value": "164"
+        "value": "180"
       },
       {
         "label": {
@@ -1173,12 +1173,12 @@
     ],
     "progress": [
       {
-        "done": 252,
+        "done": 273,
         "label": {
           "en": "Replications reproduced",
           "zh": "复现完成"
         },
-        "total": 553,
+        "total": 574,
         "unit": {
           "en": "items",
           "zh": "项"
@@ -1200,21 +1200,21 @@
               "en": "Catalogued",
               "zh": "已登记"
             },
-            "value": "124"
+            "value": "142"
           },
           {
             "label": {
               "en": "Reproduced",
               "zh": "已复现"
             },
-            "value": "123"
+            "value": "141"
           },
           {
             "label": {
               "en": "Verified against the source",
               "zh": "已对照原文核验"
             },
-            "value": "117"
+            "value": "133"
           },
           {
             "label": {
@@ -1254,12 +1254,12 @@
         ],
         "progress": [
           {
-            "done": 123,
+            "done": 141,
             "label": {
               "en": "Replications reproduced",
               "zh": "复现完成"
             },
-            "total": 124,
+            "total": 142,
             "unit": {
               "en": "items",
               "zh": "项"
@@ -1288,14 +1288,14 @@
               "en": "Catalogued",
               "zh": "已登记"
             },
-            "value": "429"
+            "value": "432"
           },
           {
             "label": {
               "en": "Reproduced",
               "zh": "已复现"
             },
-            "value": "129"
+            "value": "132"
           },
           {
             "label": {
@@ -1342,12 +1342,12 @@
         ],
         "progress": [
           {
-            "done": 129,
+            "done": 132,
             "label": {
               "en": "Replications reproduced",
               "zh": "复现完成"
             },
-            "total": 429,
+            "total": 432,
             "unit": {
               "en": "items",
               "zh": "项"
@@ -1376,49 +1376,49 @@
           "en": "Catalogued",
           "zh": "已登记"
         },
-        "value": "0"
+        "value": "18,983"
       },
       {
         "label": {
           "en": "Reproduced",
           "zh": "已复现"
         },
-        "value": "0"
+        "value": "312"
       },
       {
         "label": {
           "en": "Verified against the source",
           "zh": "已对照原文核验"
         },
-        "value": "0"
+        "value": "43"
       },
       {
         "label": {
           "en": "Strategies",
           "zh": "策略"
         },
-        "value": "106"
+        "value": "112"
       },
       {
         "label": {
           "en": "Backtested",
           "zh": "已回测"
         },
-        "value": "54"
+        "value": "57"
       },
       {
         "label": {
           "en": "Out of sample",
           "zh": "样本外"
         },
-        "value": "0"
+        "value": "3"
       },
       {
         "label": {
           "en": "Paper trading",
           "zh": "模拟盘"
         },
-        "value": "0"
+        "value": "3"
       },
       {
         "label": {
@@ -1464,12 +1464,24 @@
     ],
     "progress": [
       {
-        "done": 54,
+        "done": 312,
+        "label": {
+          "en": "Replications reproduced",
+          "zh": "复现完成"
+        },
+        "total": 18983,
+        "unit": {
+          "en": "items",
+          "zh": "项"
+        }
+      },
+      {
+        "done": 57,
         "label": {
           "en": "Strategies backtested",
           "zh": "策略已回测"
         },
-        "total": 106,
+        "total": 112,
         "unit": {
           "en": "strategies",
           "zh": "个"
@@ -1881,7 +1893,7 @@
               "en": "Annualized return",
               "zh": "年化收益"
             },
-            "value": "5.96%"
+            "value": "7.12%"
           },
           {
             "detail": {
@@ -1892,7 +1904,7 @@
               "en": "Sharpe ratio",
               "zh": "夏普比率"
             },
-            "value": "0.9041"
+            "value": "1.0456"
           },
           {
             "detail": {
@@ -1903,7 +1915,7 @@
               "en": "Maximum drawdown",
               "zh": "最大回撤"
             },
-            "value": "-9.18%"
+            "value": "-8.96%"
           },
           {
             "detail": {
@@ -1940,36 +1952,36 @@
           },
           {
             "detail": {
-              "en": "Backtest, 2018-08-01 to 2026-07-31",
-              "zh": "回测，2018-08-01 至 2026-07-31"
+              "en": "Backtest, 2018-08-01 to 2026-12-16",
+              "zh": "回测，2018-08-01 至 2026-12-16"
             },
             "label": {
               "en": "Annualized return",
               "zh": "年化收益"
             },
-            "value": "14.02%"
+            "value": "12.46%"
           },
           {
             "detail": {
-              "en": "Backtest, 2018-08-01 to 2026-07-31",
-              "zh": "回测，2018-08-01 至 2026-07-31"
+              "en": "Backtest, 2018-08-01 to 2026-12-16",
+              "zh": "回测，2018-08-01 至 2026-12-16"
             },
             "label": {
               "en": "Sharpe ratio",
               "zh": "夏普比率"
             },
-            "value": "1.0792"
+            "value": "0.974"
           },
           {
             "detail": {
-              "en": "Backtest, 2018-08-01 to 2026-07-31",
-              "zh": "回测，2018-08-01 至 2026-07-31"
+              "en": "Backtest, 2018-08-01 to 2026-12-16",
+              "zh": "回测，2018-08-01 至 2026-12-16"
             },
             "label": {
               "en": "Maximum drawdown",
               "zh": "最大回撤"
             },
-            "value": "-21.21%"
+            "value": "-21.2%"
           }
         ],
         "progress": [
@@ -1992,7 +2004,7 @@
           "en": "Public counts and stage for this project.",
           "zh": "该项目公开的计数与阶段。"
         },
-        "updated": "2026-11-02"
+        "updated": "2026-12-16"
       },
       {
         "alias": "股票策略",
@@ -2524,7 +2536,7 @@
               "en": "Strategies",
               "zh": "策略"
             },
-            "value": "9"
+            "value": "12"
           },
           {
             "label": {
@@ -2760,15 +2772,15 @@
               "en": "Strategies backtested",
               "zh": "策略已回测"
             },
-            "total": 9,
+            "total": 12,
             "unit": {
               "en": "strategies",
               "zh": "个"
             }
           }
         ],
-        "stage": "paused",
-        "status": "paused",
+        "stage": "validating",
+        "status": "active",
         "summary": {
           "en": "Public counts and stage for this project.",
           "zh": "该项目公开的计数与阶段。"
@@ -2780,6 +2792,6 @@
       "en": "A quantitative strategy research organisation: 27 strategy projects consolidated into 4 asset-class collections, plus market-data pipelines and research tooling.",
       "zh": "量化策略研究组织：27 个策略项目已整合进 4 个按资产类别划分的合集，另有行情数据管道与研究工具。"
     },
-    "updated": "2026-12-11"
+    "updated": "2026-12-16"
   }
 }
