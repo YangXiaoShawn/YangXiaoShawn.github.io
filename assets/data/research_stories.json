@@ -1978,10 +1978,10 @@
     "topic": "Crypto funding & positioning",
     "title": "Do equity microstructure factors travel to crypto?",
     "why": "Crypto offers open minute-bar and perpetual-futures data. I test whether ideas from an A-share microstructure research series carry over to this different market.",
-    "finding": "Most factors do not travel. At the corrected 5 bp, low-price range (+1.52), retail on the reproduced series (+1.18), and funding (+1.16) stay positive; ideal reversal turns negative (\u22120.15).",
-    "method": "I test cross-sectional factors on 105 coins, check split samples and parameters, and track the composite after publication. The OKX funding comparison was not rerun at the corrected cost.",
-    "takeaway": "At 5 bp on both legs, low-price range is +1.52, retail long/short is +1.18 on the reproduced series (the printed +1.39 was not recovered), and funding is +1.16. Ideal reversal turns negative (\u22120.15). Momentum and the top-trader ratio stay negative. The composite, OKX, and post-publication months were not rerun.",
-    "boundary": "Backtest and out-of-sample backtest association, not live trading. Fills at the close that completes the signal, with no execution lag or market impact. The publication-window long\u2013short books use the corrected 5 bp on both legs. OKX, the composite, and the post-publication months were not rerun. The sample is an altcoin bear market.",
+    "finding": "Most factors do not travel. At the corrected 5 bp, low-price range (+1.52), retail on the reproduced series (+1.18), and funding (+1.16) stay positive; ideal reversal turns negative (\u22120.15). The locked June\u2013August post-publication composite is \u22126.5%; from 2026-06-19 to 2026-11-29 the frozen hedge is \u22127.88% (Sharpe \u22121.07).",
+    "method": "I test cross-sectional factors on 105 coins, check split samples and parameters, and track the composite after publication. The panel ends 2026-11-30. OKX funding was rerun as two books at the corrected cost.",
+    "takeaway": "At 5 bp on both legs, low-price range is +1.52, retail long/short is +1.18 on the reproduced series (the printed +1.39 was not recovered), and funding is +1.16. Ideal reversal turns negative (\u22120.15). Momentum and the top-trader ratio stay negative. The corrected rerun reproduces the locked June\u2013August months. From 2026-06-19 to 2026-11-29 the frozen hedge is \u22127.88% (Sharpe \u22121.07, max drawdown \u221212.4%). The 2026-10 stress test, taker-buy ratio, and open-interest change were not rerun.",
+    "boundary": "Backtest and out-of-sample backtest association, not live trading. Fills at the close that completes the signal, with no execution lag or market impact. Publication-window books and the corrected extensions use the stated cost. The 2026-10 live-readiness stress test was not rebuilt. Taker-buy ratio and open-interest change sleeves were not rerun. The sample is an altcoin bear market.",
     "short": "Crypto factor transfer",
     "fact": "Corrected 5 bp: +1.52, +1.18, +1.16",
     "folder": "CryptoFactors",
@@ -1990,7 +1990,7 @@
         "id": "crypto-factor-transfer",
         "title": "Corrected 5 bp: three factors stay positive, ideal reversal turns negative",
         "subtitle": "Corrected long\u2013short Sharpe at 5 bp on both legs \u00b7 publication window \u00b7 105 coins",
-        "caption": "At a corrected 5 bp on both legs, low-price range (+1.52), retail long/short on the reproduced series (+1.18), and funding (+1.16) stay positive. Ideal reversal turns negative (\u22120.15). Momentum (\u22120.58) and the top-trader ratio (\u22121.40) stay negative. OKX, the composite, and the post-publication months were not rerun.",
+        "caption": "At a corrected 5 bp on both legs, low-price range (+1.52), retail long/short on the reproduced series (+1.18), and funding (+1.16) stay positive. Ideal reversal turns negative (\u22120.15). Momentum (\u22120.58) and the top-trader ratio (\u22121.40) stay negative. OKX, the overlays, and the post-publication months were rerun at the corrected cost. The 2026-10 stress test was not rebuilt.",
         "columns": [
           "Factor",
           "Corrected L/S Sharpe",
@@ -2000,12 +2000,12 @@
           [
             "Low-price range",
             "1.52",
-            "highest corrected Sharpe; both halves positive (printed +1.63; OKX not rerun)"
+            "highest corrected Sharpe; both halves positive (printed +1.63; OKX daily range +0.0022)"
           ],
           [
             "Funding rate",
             "1.16",
-            "still positive; rolling share 84% (printed +1.42 and 91%; OKX not rerun)"
+            "still positive; rolling share 84% (printed +1.42 and 91%; OKX funding +5.06 then -1.72)"
           ],
           [
             "Retail L/S ratio",
@@ -2038,36 +2038,69 @@
       {
         "id": "crypto-postpub-composite",
         "title": "Post-publication out-of-sample windows include both gains and drawdowns",
-        "subtitle": "Frozen 3-factor composite return (%) across 92 post-publication days (Jun\u2013Aug 2026)",
-        "caption": "Tracked out of sample without re-fitting after the May 2026 cutoff, the equal-weight composite gained +4.57% in June 2026 before losing \u22126.93% in July and \u22123.97% in August (\u22126.55% cumulative), underscoring regime sensitivity. These month figures were not rerun at the corrected 5 bp cost.",
+        "subtitle": "Locked June\u2013August 2026 returns, later corrected months, and the window from the publication date",
+        "caption": "Tracked out of sample without re-fitting after the May 2026 cutoff, the locked composite gained +4.57% in June 2026, then \u22126.93% in July and \u22123.97% in August (\u22126.55% cumulative, max drawdown \u221211.9%). The corrected rerun reproduces those months. September, October, and November are +1.47%, +0.48%, and +0.10%. From 2026-06-19 to 2026-11-29 the frozen product B hedge is \u22127.88% (Sharpe \u22121.07, max drawdown \u221212.4%, 164 days, 15 bp).",
         "columns": [
           "Post-publication window",
           "Net return (%)",
+          "Sharpe",
           "Max drawdown (%)"
         ],
         "rows": [
           [
             "June 2026 (30d)",
-            4.57,
+            "4.57",
+            "\u2014",
             -2.0
           ],
           [
             "July 2026 (31d)",
-            -6.93,
+            "-6.93",
+            "\u2014",
             -5.6
           ],
           [
             "August 2026 (31d)",
-            -3.97,
+            "-3.97",
+            "\u2014",
             -5.4
           ],
           [
             "Jun\u2013Aug total (92d)",
-            -6.55,
+            "-6.55",
+            "\u2014",
             -11.9
+          ],
+          [
+            "September 2026 (30d)",
+            "1.47",
+            "\u2014",
+            "\u2014"
+          ],
+          [
+            "October 2026 (31d)",
+            "0.48",
+            "\u2014",
+            "\u2014"
+          ],
+          [
+            "November 2026 (29d)",
+            "0.10",
+            "\u2014",
+            "\u2014"
+          ],
+          [
+            "From publication (164d)",
+            "-7.88",
+            -1.07,
+            -12.4
           ]
         ],
-        "source": "CryptoFactors/reports/postpub_composite_summary.csv"
+        "source": "CryptoFactors/reports/postpub_composite_summary.csv",
+        "sources": [
+          "CryptoFactors/reports/corrected_cost/postpub_monthly_corrected.csv",
+          "CryptoFactors/reports/corrected_cost/postpub_segment.csv"
+        ]
       }
     ]
   }

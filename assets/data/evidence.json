@@ -549,15 +549,15 @@
       "title": "Cross-market factor transfer & post-publication OOS",
       "question": "Do equity microstructure factors travel to crypto?",
       "evidence": "BACKTEST & POST-PUBLICATION OOS",
-      "period": "105 coins \u00b7 730d panel + 92d post-pub OOS",
+      "period": "105 coins \u00b7 panel through 2026-11-30",
       "headline": {
         "value": "\u22126.5%",
         "label": "92-day post-publication composite return"
       },
-      "method": "I test cross-sectional factors on 105 coins, check split samples and parameters, and track the composite after publication. The OKX funding comparison was not rerun at the corrected cost.",
-      "finding": "Most factors do not travel. At the corrected 5 bp, low-price range (+1.52), retail on the reproduced series (+1.18), and funding (+1.16) stay positive; ideal reversal turns negative (\u22120.15). Post-publication windows (June\u2013August 2026) returned \u22126.5% and were not rerun at the corrected cost.",
-      "note": "Backtest and out-of-sample backtest association, not live trading. Fills at the close that completes the signal, with no execution lag or market impact. Publication-window long\u2013short books use the corrected 5 bp on both legs. OKX, the composite, and the post-publication months were not rerun. The sample is an altcoin bear market.",
-      "chart_caption": "Corrected long\u2013short Sharpe at 5 bp on both legs for the publication window. Low-price range +1.52, retail on the reproduced series +1.18, funding +1.16. Ideal reversal turns negative. OKX, the composite, and post-publication months were not rerun.",
+      "method": "I test cross-sectional factors on 105 coins, check split samples and parameters, and track the composite after publication. The panel ends 2026-11-30. OKX funding was rerun as two books at the corrected cost.",
+      "finding": "Most factors do not travel. At the corrected 5 bp, low-price range (+1.52), retail on the reproduced series (+1.18), and funding (+1.16) stay positive; ideal reversal turns negative (\u22120.15). The locked June\u2013August post-publication composite is \u22126.5%; from 2026-06-19 to 2026-11-29 the frozen hedge is \u22127.88% (Sharpe \u22121.07).",
+      "note": "Backtest and out-of-sample backtest association, not live trading. Fills at the close that completes the signal, with no execution lag or market impact. Publication-window books and the corrected extensions use the stated cost. The 2026-10 live-readiness stress test was not rebuilt. Taker-buy ratio and open-interest change sleeves were not rerun. The sample is an altcoin bear market.",
+      "chart_caption": "Corrected long\u2013short Sharpe at 5 bp on both legs for the publication window. Low-price range +1.52, retail on the reproduced series +1.18, funding +1.16. Ideal reversal turns negative. OKX, the overlays, and the post-publication months were rerun at the corrected cost. The 2026-10 stress test was not rebuilt.",
       "source": "CryptoFactors/reports/corrected_cost/factor_transfer_corrected.csv",
       "default_metric": "sharpe_730d",
       "metrics": [
@@ -572,12 +572,12 @@
         {
           "factor": "Low-price range",
           "sharpe_730d": 1.52,
-          "outcome": "highest corrected Sharpe; both halves positive (printed +1.63; OKX not rerun)"
+          "outcome": "highest corrected Sharpe; both halves positive (printed +1.63; OKX daily range +0.0022)"
         },
         {
           "factor": "Funding rate",
           "sharpe_730d": 1.16,
-          "outcome": "still positive; rolling share 84% (printed +1.42 and 91%; OKX not rerun)"
+          "outcome": "still positive; rolling share 84% (printed +1.42 and 91%; OKX funding +5.06 then -1.72)"
         },
         {
           "factor": "Retail L/S ratio",
