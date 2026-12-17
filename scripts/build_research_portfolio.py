@@ -91,7 +91,7 @@ STORIES = {
         short='Order-flow edge', fact='Gross edge in 110 of 144 scenarios', folder='Microstructure'),
     'em-factor-timing': dict(topic='Emerging-market factor timing', title='Can machine learning time equity factors?',
         why='Factor returns vary over time. I test whether learned forecasts add value beyond a pooled, shrinkage-mean benchmark in emerging markets.',
-        finding='Pooling explains much of the apparent predictability.',
+        finding='Pooling explains much of the apparent predictability. Published shrinkage-mean net Sharpe at 20 bp is 1.91; walk-forward selection does not beat fixed kappa=240.',
         method='I compare out-of-sample linear, tree, and neural-network forecasts on JKP global factors, test developed-to-emerging-market transfer, and evaluate timing after turnover costs.',
         takeaway='On capped value-weighted factors, all learned forecasts lose to the shrinkage mean on out-of-sample R². At the baseline trading cost, the shrinkage-mean tilt also beats learned timing portfolios.',
         boundary='Out-of-sample predictive association. Results depend on factor weighting and trading costs; equal-weighted factors differ. Factor returns exclude their own rebalancing costs.',
@@ -105,11 +105,11 @@ STORIES = {
         short='Polymarket factors', fact='Illiquidity OOS IC −0.072', folder='PolymarketFactors'),
     'crypto-factors': dict(topic='Crypto funding & positioning', title='Do equity microstructure factors travel to crypto?',
         why='Crypto offers open minute-bar and perpetual-futures data. I test whether ideas from an A-share microstructure research series carry over to this different market.',
-        finding='Most factors do not travel; funding and positioning hold up better.',
-        method='I test cross-sectional factors on 105 coins, check split samples and parameters, compare funding on OKX, and track the composite after publication.',
-        takeaway='Funding (+1.42 Sharpe), retail positioning (+1.39), and a low-price range factor (+1.63) support a market-neutral composite in the 730-day panel. These published long–short Sharpes charged about 2.5 bp per side rather than the stated 5 bp, so they are upper bounds until rerun. Post-publication windows include both gains and losses.',
-        boundary='Backtest and out-of-sample backtest association, not live trading. Fills at the close that completes the signal, with no execution lag or market impact; published long–short costs were under-charged by half. The sample is an altcoin bear market and the OKX check is short.',
-        short='Crypto factor transfer', fact='Funding & positioning travel best', folder='CryptoFactors'),
+        finding='Most factors do not travel. At the corrected 5 bp, low-price range (+1.52), retail on the reproduced series (+1.18), and funding (+1.16) stay positive; ideal reversal turns negative (−0.15).',
+        method='I test cross-sectional factors on 105 coins, check split samples and parameters, and track the composite after publication. The OKX funding comparison was not rerun at the corrected cost.',
+        takeaway='At 5 bp on both legs, low-price range is +1.52, retail long/short is +1.18 on the reproduced series (the printed +1.39 was not recovered), and funding is +1.16. Ideal reversal turns negative (−0.15). Momentum and the top-trader ratio stay negative. The composite, OKX, and post-publication months were not rerun.',
+        boundary='Backtest and out-of-sample backtest association, not live trading. Fills at the close that completes the signal, with no execution lag or market impact. The publication-window long–short books use the corrected 5 bp on both legs. OKX, the composite, and the post-publication months were not rerun. The sample is an altcoin bear market.',
+        short='Crypto factor transfer', fact='Corrected 5 bp: +1.52, +1.18, +1.16', folder='CryptoFactors'),
 }
 
 
@@ -408,20 +408,20 @@ def build_charts():
     crypto_post = DETAILS['crypto-factors']['postpub_windows']
     charts['crypto-factors'].append(chart(
         'crypto-factor-transfer',
-        'Funding, retail positioning, and low-price range transfer to crypto',
-        '730-day daily quintile long–short Sharpe as published (costs effectively ~2.5 bp/side, not 5) · 105 coins',
+        'Corrected 5 bp: three factors stay positive, ideal reversal turns negative',
+        'Corrected long–short Sharpe at 5 bp on both legs · publication window · 105 coins',
         signed_bars(
-            '730-day daily long-short Sharpe ratio across seven factors on 105 coins',
+            'Corrected long-short Sharpe at 5 bp on both legs across seven factors',
             [r['factor'] for r in crypto['series']],
             [r['sharpe_730d'] for r in crypto['series']],
-            '730-day L/S Sharpe (as published)',
+            'Corrected L/S Sharpe (5 bp, both legs)',
             -1.6, 1.9,
             [BLUE if r['sharpe_730d'] > 1.0 else ORANGE if r['sharpe_730d'] > 0 else GREY for r in crypto['series']],
             2,
         ),
-        'Low-price range (+1.63), funding-rate contrarian carry (+1.42), and retail long/short positioning (+1.39) hold up across the 730-day Binance panel and OKX cross-validation, while cross-sectional momentum (−0.38) fails to transfer. The cost formula behind these published Sharpes charged about 2.5 bp per side instead of the stated 5 bp; read them as upper bounds until the rerun.',
-        ['Factor', '730-day L/S Sharpe', 'Audit verdict'],
-        [[r['factor'], r['sharpe_730d'], r['outcome']] for r in crypto['series']],
+        'At a corrected 5 bp on both legs, low-price range (+1.52), retail long/short on the reproduced series (+1.18), and funding (+1.16) stay positive. Ideal reversal turns negative (−0.15). Momentum (−0.58) and the top-trader ratio (−1.40) stay negative. OKX, the composite, and the post-publication months were not rerun.',
+        ['Factor', 'Corrected L/S Sharpe', 'Audit verdict'],
+        [[r['factor'], f"{r['sharpe_730d']:.2f}", r['outcome']] for r in crypto['series']],
         crypto['source'],
     ))
     charts['crypto-factors'].append(chart(
@@ -437,7 +437,7 @@ def build_charts():
             [BLUE if r['return_pct'] > 0 else ORANGE for r in crypto_post],
             2,
         ),
-        'Tracked out of sample without re-fitting after the May 2026 cutoff, the equal-weight composite gained +4.57% in June 2026 before losing −6.93% in July and −3.97% in August (−6.55% cumulative), underscoring regime sensitivity.',
+        'Tracked out of sample without re-fitting after the May 2026 cutoff, the equal-weight composite gained +4.57% in June 2026 before losing −6.93% in July and −3.97% in August (−6.55% cumulative), underscoring regime sensitivity. These month figures were not rerun at the corrected 5 bp cost.',
         ['Post-publication window', 'Net return (%)', 'Max drawdown (%)'],
         [[r['window'], r['return_pct'], r['max_dd_pct']] for r in crypto_post],
         DETAILS['crypto-factors']['postpub_source'],

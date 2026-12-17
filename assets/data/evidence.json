@@ -384,8 +384,8 @@
         "label": "shrinkage-mean OOS R\u00b2 vs own mean"
       },
       "method": "I compare out-of-sample linear, tree, and neural-network forecasts on JKP global factors, test developed-to-emerging-market transfer, and evaluate timing after turnover costs.",
-      "finding": "Pooling explains much of the apparent predictability. On capped value-weighted factors, all learned forecasts lose to the shrinkage mean on out-of-sample R\u00b2, and the shrinkage-mean tilt achieves the highest net Sharpe (1.91).",
-      "note": "Out-of-sample predictive association. Results depend on factor weighting and trading costs; equal-weighted factors differ. Factor returns exclude their own rebalancing costs.",
+      "finding": "Pooling explains much of the apparent predictability. On capped value-weighted factors, all learned forecasts lose to the shrinkage mean on out-of-sample R\u00b2, and the shrinkage-mean tilt achieves the highest net Sharpe (1.91, from 1.9054).",
+      "note": "Out-of-sample predictive association. Results depend on factor weighting and trading costs; equal-weighted factors differ. Factor returns exclude their own rebalancing costs. On the walk-forward window 2003-01 to 2025-12 the joint path net Sharpe is 2.0415, below fixed kappa=240 on the same months (2.0512). The adaptive-kappa row (published net Sharpe 1.9186) was not reproduced.",
       "chart_caption": "Against the unpooled own mean, every model has positive OOS R\u00b2 (+0.73% to +1.16%), but the non-timing shrinkage mean alone reaches +1.20% (t = 9.05).",
       "source": "EMFactorTiming/reports/jkp_em/r2_oos.csv",
       "default_metric": "r2_vs_hist_pct",
@@ -554,16 +554,16 @@
         "value": "\u22126.5%",
         "label": "92-day post-publication composite return"
       },
-      "method": "I test cross-sectional factors on 105 coins, check split samples and parameters, compare funding on OKX, and track the composite after publication.",
-      "finding": "Most factors do not travel; funding (+1.42 Sharpe), retail positioning (+1.39), and low-price range (+1.63) hold up in the 730-day panel, while post-publication windows (June\u2013August 2026) returned \u22126.5% without re-fitting. The published long\u2013short Sharpes charged about 2.5 bp per side instead of the stated 5 bp and are upper bounds until rerun.",
-      "note": "Backtest and out-of-sample backtest association, not live trading. Fills at the close that completes the signal, with no execution lag or market impact; published long\u2013short costs were under-charged by half. The sample is an altcoin bear market and the OKX check is short.",
-      "chart_caption": "730-day daily quintile long\u2013short Sharpe as published (stated 5 bp/side; the formula effectively charged about 2.5 bp/side) across 105 coins on Binance spot and perpetuals.",
-      "source": "CryptoFactors/reports/factor_transfer_summary.csv",
+      "method": "I test cross-sectional factors on 105 coins, check split samples and parameters, and track the composite after publication. The OKX funding comparison was not rerun at the corrected cost.",
+      "finding": "Most factors do not travel. At the corrected 5 bp, low-price range (+1.52), retail on the reproduced series (+1.18), and funding (+1.16) stay positive; ideal reversal turns negative (\u22120.15). Post-publication windows (June\u2013August 2026) returned \u22126.5% and were not rerun at the corrected cost.",
+      "note": "Backtest and out-of-sample backtest association, not live trading. Fills at the close that completes the signal, with no execution lag or market impact. Publication-window long\u2013short books use the corrected 5 bp on both legs. OKX, the composite, and the post-publication months were not rerun. The sample is an altcoin bear market.",
+      "chart_caption": "Corrected long\u2013short Sharpe at 5 bp on both legs for the publication window. Low-price range +1.52, retail on the reproduced series +1.18, funding +1.16. Ideal reversal turns negative. OKX, the composite, and post-publication months were not rerun.",
+      "source": "CryptoFactors/reports/corrected_cost/factor_transfer_corrected.csv",
       "default_metric": "sharpe_730d",
       "metrics": [
         {
           "id": "sharpe_730d",
-          "label": "730-day L/S Sharpe",
+          "label": "Corrected L/S Sharpe",
           "unit": "ratio",
           "type": "bar"
         }
@@ -571,38 +571,38 @@
       "series": [
         {
           "factor": "Low-price range",
-          "sharpe_730d": 1.63,
-          "outcome": "robust (bear-market defensive; OKX confirmed)"
+          "sharpe_730d": 1.52,
+          "outcome": "highest corrected Sharpe; both halves positive (printed +1.63; OKX not rerun)"
         },
         {
           "factor": "Funding rate",
-          "sharpe_730d": 1.42,
-          "outcome": "strongest (91% rolling windows > 0; OKX confirmed)"
+          "sharpe_730d": 1.16,
+          "outcome": "still positive; rolling share 84% (printed +1.42 and 91%; OKX not rerun)"
         },
         {
           "factor": "Retail L/S ratio",
-          "sharpe_730d": 1.39,
-          "outcome": "robust across halves (+11.8% post-pub)"
+          "sharpe_730d": 1.18,
+          "outcome": "+1.18 on the reproduced series; printed +1.39 was not recovered"
         },
         {
           "factor": "Large taker buys",
-          "sharpe_730d": 0.73,
-          "outcome": "low confidence (parameter-fragile)"
+          "sharpe_730d": 0.36,
+          "outcome": "corrected +0.36; first half turns negative (printed +0.73)"
         },
         {
           "factor": "Ideal reversal",
-          "sharpe_730d": 0.25,
-          "outcome": "low confidence (parameter-fragile)"
+          "sharpe_730d": -0.15,
+          "outcome": "turns negative at the stated 5 bp (printed +0.25)"
         },
         {
           "factor": "Cross-sect. mom.",
-          "sharpe_730d": -0.38,
-          "outcome": "does not transfer (both halves negative)"
+          "sharpe_730d": -0.58,
+          "outcome": "stays negative (printed -0.38; corrected -0.58)"
         },
         {
           "factor": "Top-trader ratio",
-          "sharpe_730d": -1.36,
-          "outcome": "contrarian (following top traders loses)"
+          "sharpe_730d": -1.4,
+          "outcome": "stays negative (printed -1.36; corrected -1.40)"
         }
       ]
     }
