@@ -14,59 +14,213 @@
     "metrics": [
       {
         "label": {
-          "en": "Catalogued",
-          "zh": "已登记"
+          "en": "Domestic macro collector series",
+          "zh": "国内宏观采集序列"
         },
-        "value": "0"
+        "value": "8"
       },
       {
         "label": {
-          "en": "Reproduced",
-          "zh": "已复现"
+          "en": "Domestic market collector series",
+          "zh": "国内市场采集序列"
         },
-        "value": "0"
+        "value": "12"
       },
       {
         "label": {
-          "en": "Verified against the source",
-          "zh": "已对照原文核验"
+          "en": "Domestic exogenous collector series",
+          "zh": "国内外生采集序列"
         },
-        "value": "0"
+        "value": "11"
       },
       {
         "label": {
-          "en": "Strategies",
-          "zh": "策略"
+          "en": "Global macro collector series",
+          "zh": "全球宏观采集序列"
         },
-        "value": "0"
+        "value": "9"
       },
       {
         "label": {
-          "en": "Backtested",
-          "zh": "已回测"
+          "en": "Collector series",
+          "zh": "采集序列合计"
         },
-        "value": "0"
+        "value": "40"
       },
       {
         "label": {
-          "en": "Out of sample",
-          "zh": "样本外"
+          "en": "Macro forecast targets",
+          "zh": "宏观预测目标"
         },
-        "value": "0"
+        "value": "9"
       },
       {
         "label": {
-          "en": "Paper trading",
-          "zh": "模拟盘"
+          "en": "Market forecast targets",
+          "zh": "市场预测目标"
         },
-        "value": "0"
+        "value": "14"
       },
       {
         "label": {
-          "en": "Live",
-          "zh": "实盘"
+          "en": "Forecast targets",
+          "zh": "预测目标合计"
         },
-        "value": "0"
+        "value": "23"
+      },
+      {
+        "label": {
+          "en": "Model families",
+          "zh": "模型族"
+        },
+        "value": "8"
+      },
+      {
+        "label": {
+          "en": "December audit rows",
+          "zh": "12月核验行"
+        },
+        "value": "20"
+      },
+      {
+        "label": {
+          "en": "December directional hits",
+          "zh": "12月方向命中"
+        },
+        "value": "15"
+      },
+      {
+        "label": {
+          "en": "December directional misses",
+          "zh": "12月方向未中"
+        },
+        "value": "5"
+      },
+      {
+        "label": {
+          "en": "December macro audit rows",
+          "zh": "12月宏观核验行"
+        },
+        "value": "6"
+      },
+      {
+        "label": {
+          "en": "December macro directional hits",
+          "zh": "12月宏观方向命中"
+        },
+        "value": "5"
+      },
+      {
+        "label": {
+          "en": "December market audit rows",
+          "zh": "12月市场核验行"
+        },
+        "value": "14"
+      },
+      {
+        "label": {
+          "en": "December market directional hits",
+          "zh": "12月市场方向命中"
+        },
+        "value": "10"
+      },
+      {
+        "label": {
+          "en": "December interval covers",
+          "zh": "12月区间覆盖"
+        },
+        "value": "20"
+      },
+      {
+        "label": {
+          "en": "December audit rows outside the target catalog",
+          "zh": "目录外的12月核验行"
+        },
+        "value": "2"
+      },
+      {
+        "label": {
+          "en": "December directional hit rate",
+          "zh": "12月方向命中率"
+        },
+        "value": "75%"
+      },
+      {
+        "label": {
+          "en": "December macro directional hit rate",
+          "zh": "12月宏观方向命中率"
+        },
+        "value": "83.33%"
+      },
+      {
+        "label": {
+          "en": "December market directional hit rate",
+          "zh": "12月市场方向命中率"
+        },
+        "value": "71.43%"
+      },
+      {
+        "label": {
+          "en": "December interval coverage",
+          "zh": "12月区间覆盖率"
+        },
+        "value": "100%"
+      },
+      {
+        "label": {
+          "en": "Unpublished nowcast rows",
+          "zh": "未出炉 nowcast 行"
+        },
+        "value": "5"
+      },
+      {
+        "label": {
+          "en": "Horizon h=1 forecast rows",
+          "zh": "h=1 预测行"
+        },
+        "value": "23"
+      },
+      {
+        "label": {
+          "en": "Horizon h=2 forecast rows",
+          "zh": "h=2 预测行"
+        },
+        "value": "23"
+      },
+      {
+        "label": {
+          "en": "PIT ledger rows",
+          "zh": "PIT 台账行"
+        },
+        "value": "28"
+      },
+      {
+        "label": {
+          "en": "PIT rows still ragged",
+          "zh": "PIT 仍有发布滞后的行"
+        },
+        "value": "13"
+      },
+      {
+        "label": {
+          "en": "PIT rows already released",
+          "zh": "PIT 当期已发布的行"
+        },
+        "value": "15"
+      },
+      {
+        "label": {
+          "en": "Frozen forecast vintages",
+          "zh": "冻结预测批次"
+        },
+        "value": "2"
+      },
+      {
+        "label": {
+          "en": "Committed forecast reports",
+          "zh": "已提交预测报告"
+        },
+        "value": "1"
       }
     ],
     "milestones": [],
@@ -76,6 +230,7 @@
         "alias": "中国宏观与市场预测",
         "ci": "unknown",
         "id": "p-11107c10dc",
+        "kind": "research",
         "label": {
           "en": "China macro and market forecasts",
           "zh": "中国宏观与市场预测"
@@ -83,67 +238,221 @@
         "metrics": [
           {
             "label": {
-              "en": "Catalogued",
-              "zh": "已登记"
+              "en": "Domestic macro collector series",
+              "zh": "国内宏观采集序列"
             },
-            "value": "0"
+            "value": "8"
           },
           {
             "label": {
-              "en": "Reproduced",
-              "zh": "已复现"
+              "en": "Domestic market collector series",
+              "zh": "国内市场采集序列"
             },
-            "value": "0"
+            "value": "12"
           },
           {
             "label": {
-              "en": "Verified against the source",
-              "zh": "已对照原文核验"
+              "en": "Domestic exogenous collector series",
+              "zh": "国内外生采集序列"
             },
-            "value": "0"
+            "value": "11"
           },
           {
             "label": {
-              "en": "Strategies",
-              "zh": "策略"
+              "en": "Global macro collector series",
+              "zh": "全球宏观采集序列"
             },
-            "value": "0"
+            "value": "9"
           },
           {
             "label": {
-              "en": "Backtested",
-              "zh": "已回测"
+              "en": "Collector series",
+              "zh": "采集序列合计"
             },
-            "value": "0"
+            "value": "40"
           },
           {
             "label": {
-              "en": "Out of sample",
-              "zh": "样本外"
+              "en": "Macro forecast targets",
+              "zh": "宏观预测目标"
             },
-            "value": "0"
+            "value": "9"
           },
           {
             "label": {
-              "en": "Paper trading",
-              "zh": "模拟盘"
+              "en": "Market forecast targets",
+              "zh": "市场预测目标"
             },
-            "value": "0"
+            "value": "14"
           },
           {
             "label": {
-              "en": "Live",
-              "zh": "实盘"
+              "en": "Forecast targets",
+              "zh": "预测目标合计"
             },
-            "value": "0"
+            "value": "23"
+          },
+          {
+            "label": {
+              "en": "Model families",
+              "zh": "模型族"
+            },
+            "value": "8"
+          },
+          {
+            "label": {
+              "en": "December audit rows",
+              "zh": "12月核验行"
+            },
+            "value": "20"
+          },
+          {
+            "label": {
+              "en": "December directional hits",
+              "zh": "12月方向命中"
+            },
+            "value": "15"
+          },
+          {
+            "label": {
+              "en": "December directional misses",
+              "zh": "12月方向未中"
+            },
+            "value": "5"
+          },
+          {
+            "label": {
+              "en": "December macro audit rows",
+              "zh": "12月宏观核验行"
+            },
+            "value": "6"
+          },
+          {
+            "label": {
+              "en": "December macro directional hits",
+              "zh": "12月宏观方向命中"
+            },
+            "value": "5"
+          },
+          {
+            "label": {
+              "en": "December market audit rows",
+              "zh": "12月市场核验行"
+            },
+            "value": "14"
+          },
+          {
+            "label": {
+              "en": "December market directional hits",
+              "zh": "12月市场方向命中"
+            },
+            "value": "10"
+          },
+          {
+            "label": {
+              "en": "December interval covers",
+              "zh": "12月区间覆盖"
+            },
+            "value": "20"
+          },
+          {
+            "label": {
+              "en": "December audit rows outside the target catalog",
+              "zh": "目录外的12月核验行"
+            },
+            "value": "2"
+          },
+          {
+            "label": {
+              "en": "December directional hit rate",
+              "zh": "12月方向命中率"
+            },
+            "value": "75%"
+          },
+          {
+            "label": {
+              "en": "December macro directional hit rate",
+              "zh": "12月宏观方向命中率"
+            },
+            "value": "83.33%"
+          },
+          {
+            "label": {
+              "en": "December market directional hit rate",
+              "zh": "12月市场方向命中率"
+            },
+            "value": "71.43%"
+          },
+          {
+            "label": {
+              "en": "December interval coverage",
+              "zh": "12月区间覆盖率"
+            },
+            "value": "100%"
+          },
+          {
+            "label": {
+              "en": "Unpublished nowcast rows",
+              "zh": "未出炉 nowcast 行"
+            },
+            "value": "5"
+          },
+          {
+            "label": {
+              "en": "Horizon h=1 forecast rows",
+              "zh": "h=1 预测行"
+            },
+            "value": "23"
+          },
+          {
+            "label": {
+              "en": "Horizon h=2 forecast rows",
+              "zh": "h=2 预测行"
+            },
+            "value": "23"
+          },
+          {
+            "label": {
+              "en": "PIT ledger rows",
+              "zh": "PIT 台账行"
+            },
+            "value": "28"
+          },
+          {
+            "label": {
+              "en": "PIT rows still ragged",
+              "zh": "PIT 仍有发布滞后的行"
+            },
+            "value": "13"
+          },
+          {
+            "label": {
+              "en": "PIT rows already released",
+              "zh": "PIT 当期已发布的行"
+            },
+            "value": "15"
+          },
+          {
+            "label": {
+              "en": "Frozen forecast vintages",
+              "zh": "冻结预测批次"
+            },
+            "value": "2"
+          },
+          {
+            "label": {
+              "en": "Committed forecast reports",
+              "zh": "已提交预测报告"
+            },
+            "value": "1"
           }
         ],
         "progress": [],
         "stage": "validating",
         "status": "active",
         "summary": {
-          "en": "Public counts and stage for this project.",
-          "zh": "该项目公开的计数与阶段。"
+          "en": "Public metrics for this research project.",
+          "zh": "该研究项目的公开指标。"
         },
         "updated": "2026-12-09"
       }
@@ -673,6 +982,7 @@
         "alias": "数理经济论文",
         "ci": "unknown",
         "id": "p-e605bcaf98",
+        "kind": "research",
         "label": {
           "en": "Economic theory papers",
           "zh": "数理经济论文"
@@ -680,67 +990,403 @@
         "metrics": [
           {
             "label": {
-              "en": "Catalogued",
-              "zh": "已登记"
+              "en": "HF manifest data rows",
+              "zh": "HF 清单数据行"
+            },
+            "value": "75"
+          },
+          {
+            "label": {
+              "en": "HF move stamp",
+              "zh": "HF 搬迁版本戳"
+            },
+            "value": "2026-11-10"
+          },
+          {
+            "label": {
+              "en": "HF manifest rows with status added",
+              "zh": "HF 清单状态 added"
+            },
+            "value": "7"
+          },
+          {
+            "label": {
+              "en": "HF manifest rows with status hf-version-kept",
+              "zh": "HF 清单状态 hf-version-kept"
+            },
+            "value": "16"
+          },
+          {
+            "label": {
+              "en": "HF manifest rows with status identical",
+              "zh": "HF 清单状态 identical"
+            },
+            "value": "52"
+          },
+          {
+            "label": {
+              "en": "lean_checks rows in the HF manifest",
+              "zh": "lean_checks 的 HF 清单行数"
+            },
+            "value": "23"
+          },
+          {
+            "label": {
+              "en": "Lean negative-control MATCH lines",
+              "zh": "Lean 负对照 MATCH 行"
+            },
+            "value": "2"
+          },
+          {
+            "label": {
+              "en": "Lean negative-control MISMATCH lines",
+              "zh": "Lean 负对照 MISMATCH 行"
+            },
+            "value": "4"
+          },
+          {
+            "label": {
+              "en": "Lean negative-control configurations",
+              "zh": "Lean 负对照配置"
+            },
+            "value": "2"
+          },
+          {
+            "label": {
+              "en": "Lean primary MATCH lines",
+              "zh": "Lean 主对照 MATCH 行"
+            },
+            "value": "16"
+          },
+          {
+            "label": {
+              "en": "Lean primary MISMATCH lines",
+              "zh": "Lean 主对照 MISMATCH 行"
             },
             "value": "0"
           },
           {
             "label": {
-              "en": "Reproduced",
-              "zh": "已复现"
+              "en": "Lean primary configurations",
+              "zh": "Lean 主对照配置"
             },
-            "value": "0"
+            "value": "9"
           },
           {
             "label": {
-              "en": "Verified against the source",
-              "zh": "已对照原文核验"
+              "en": "p1 HF manifest rows",
+              "zh": "p1 HF 清单行数"
             },
-            "value": "0"
+            "value": "6"
           },
           {
             "label": {
-              "en": "Strategies",
-              "zh": "策略"
+              "en": "p1 Paper TeX files",
+              "zh": "p1 论文 TeX 文件数"
             },
-            "value": "0"
+            "value": "5"
           },
           {
             "label": {
-              "en": "Backtested",
-              "zh": "已回测"
+              "en": "p1 Python scripts",
+              "zh": "p1 脚本数"
             },
-            "value": "0"
+            "value": "8"
           },
           {
             "label": {
-              "en": "Out of sample",
-              "zh": "样本外"
+              "en": "p1 Table files",
+              "zh": "p1 表格文件数"
             },
-            "value": "0"
+            "value": "16"
           },
           {
             "label": {
-              "en": "Paper trading",
-              "zh": "模拟盘"
+              "en": "p1 Unit-test modules",
+              "zh": "p1 单元测试模块数"
             },
-            "value": "0"
+            "value": "1"
           },
           {
             "label": {
-              "en": "Live",
-              "zh": "实盘"
+              "en": "p1 Verification Python files",
+              "zh": "p1 验证脚本数"
             },
-            "value": "0"
+            "value": "1"
+          },
+          {
+            "label": {
+              "en": "p2 HF manifest rows",
+              "zh": "p2 HF 清单行数"
+            },
+            "value": "8"
+          },
+          {
+            "label": {
+              "en": "p2 Paper TeX files",
+              "zh": "p2 论文 TeX 文件数"
+            },
+            "value": "2"
+          },
+          {
+            "label": {
+              "en": "p2 Python scripts",
+              "zh": "p2 脚本数"
+            },
+            "value": "16"
+          },
+          {
+            "label": {
+              "en": "p2 Table files",
+              "zh": "p2 表格文件数"
+            },
+            "value": "20"
+          },
+          {
+            "label": {
+              "en": "p2 Unit-test modules",
+              "zh": "p2 单元测试模块数"
+            },
+            "value": "1"
+          },
+          {
+            "label": {
+              "en": "p2 Verification Python files",
+              "zh": "p2 验证脚本数"
+            },
+            "value": "5"
+          },
+          {
+            "label": {
+              "en": "p3 HF manifest rows",
+              "zh": "p3 HF 清单行数"
+            },
+            "value": "7"
+          },
+          {
+            "label": {
+              "en": "p3 Paper TeX files",
+              "zh": "p3 论文 TeX 文件数"
+            },
+            "value": "7"
+          },
+          {
+            "label": {
+              "en": "p3 Python scripts",
+              "zh": "p3 脚本数"
+            },
+            "value": "30"
+          },
+          {
+            "label": {
+              "en": "p3 Table files",
+              "zh": "p3 表格文件数"
+            },
+            "value": "33"
+          },
+          {
+            "label": {
+              "en": "p3 Unit-test modules",
+              "zh": "p3 单元测试模块数"
+            },
+            "value": "2"
+          },
+          {
+            "label": {
+              "en": "p3 Verification Python files",
+              "zh": "p3 验证脚本数"
+            },
+            "value": "9"
+          },
+          {
+            "label": {
+              "en": "p4 HF manifest rows",
+              "zh": "p4 HF 清单行数"
+            },
+            "value": "11"
+          },
+          {
+            "label": {
+              "en": "p4 Paper TeX files",
+              "zh": "p4 论文 TeX 文件数"
+            },
+            "value": "2"
+          },
+          {
+            "label": {
+              "en": "p4 Python scripts",
+              "zh": "p4 脚本数"
+            },
+            "value": "5"
+          },
+          {
+            "label": {
+              "en": "p4 Table files",
+              "zh": "p4 表格文件数"
+            },
+            "value": "8"
+          },
+          {
+            "label": {
+              "en": "p4 Unit-test modules",
+              "zh": "p4 单元测试模块数"
+            },
+            "value": "2"
+          },
+          {
+            "label": {
+              "en": "p4 Verification Python files",
+              "zh": "p4 验证脚本数"
+            },
+            "value": "33"
+          },
+          {
+            "label": {
+              "en": "p5 HF manifest rows",
+              "zh": "p5 HF 清单行数"
+            },
+            "value": "12"
+          },
+          {
+            "label": {
+              "en": "p5 Paper TeX files",
+              "zh": "p5 论文 TeX 文件数"
+            },
+            "value": "1"
+          },
+          {
+            "label": {
+              "en": "p5 Python scripts",
+              "zh": "p5 脚本数"
+            },
+            "value": "20"
+          },
+          {
+            "label": {
+              "en": "p5 Table files",
+              "zh": "p5 表格文件数"
+            },
+            "value": "19"
+          },
+          {
+            "label": {
+              "en": "p5 Unit-test modules",
+              "zh": "p5 单元测试模块数"
+            },
+            "value": "1"
+          },
+          {
+            "label": {
+              "en": "p5 Verification Python files",
+              "zh": "p5 验证脚本数"
+            },
+            "value": "24"
+          },
+          {
+            "label": {
+              "en": "p6 HF manifest rows",
+              "zh": "p6 HF 清单行数"
+            },
+            "value": "8"
+          },
+          {
+            "label": {
+              "en": "p6 Paper TeX files",
+              "zh": "p6 论文 TeX 文件数"
+            },
+            "value": "4"
+          },
+          {
+            "label": {
+              "en": "p6 Python scripts",
+              "zh": "p6 脚本数"
+            },
+            "value": "29"
+          },
+          {
+            "label": {
+              "en": "p6 Table files",
+              "zh": "p6 表格文件数"
+            },
+            "value": "36"
+          },
+          {
+            "label": {
+              "en": "p6 Unit-test modules",
+              "zh": "p6 单元测试模块数"
+            },
+            "value": "1"
+          },
+          {
+            "label": {
+              "en": "p6 Verification Python files",
+              "zh": "p6 验证脚本数"
+            },
+            "value": "14"
+          },
+          {
+            "label": {
+              "en": "Paper TeX files, all papers",
+              "zh": "论文 TeX 文件合计"
+            },
+            "value": "21"
+          },
+          {
+            "label": {
+              "en": "Directories with a verification README",
+              "zh": "含验证说明的目录"
+            },
+            "value": "6"
+          },
+          {
+            "label": {
+              "en": "Python scripts, all papers",
+              "zh": "脚本文件合计"
+            },
+            "value": "108"
+          },
+          {
+            "label": {
+              "en": "Table files, all papers",
+              "zh": "表格文件合计"
+            },
+            "value": "132"
+          },
+          {
+            "label": {
+              "en": "Unit-test modules, all papers",
+              "zh": "单元测试模块合计"
+            },
+            "value": "8"
+          },
+          {
+            "label": {
+              "en": "Verification Python files, all papers",
+              "zh": "验证脚本合计"
+            },
+            "value": "86"
+          },
+          {
+            "label": {
+              "en": "Share of directories with a verification README",
+              "zh": "含验证说明的目录比例"
+            },
+            "value": "100%"
+          },
+          {
+            "label": {
+              "en": "Working-paper directories",
+              "zh": "工作论文目录数"
+            },
+            "value": "6"
           }
         ],
         "progress": [],
         "stage": "validating",
         "status": "active",
         "summary": {
-          "en": "Public counts and stage for this project.",
-          "zh": "该项目公开的计数与阶段。"
+          "en": "Public metrics for this research project.",
+          "zh": "该研究项目的公开指标。"
         },
         "updated": "2026-12-16"
       },
@@ -748,6 +1394,7 @@
         "alias": "哲学形式化",
         "ci": "unknown",
         "id": "p-1d77394fcd",
+        "kind": "research",
         "label": {
           "en": "Formal philosophy",
           "zh": "哲学形式化"
@@ -755,57 +1402,85 @@
         "metrics": [
           {
             "label": {
-              "en": "Catalogued",
-              "zh": "已登记"
+              "en": "Codex files",
+              "zh": "法典文件数"
+            },
+            "value": "1"
+          },
+          {
+            "label": {
+              "en": "Codex theorems",
+              "zh": "法典定理数"
+            },
+            "value": "18"
+          },
+          {
+            "label": {
+              "en": "Codex sorry tokens",
+              "zh": "法典 sorry 数"
             },
             "value": "0"
           },
           {
             "label": {
-              "en": "Reproduced",
-              "zh": "已复现"
+              "en": "Codex axiom declarations",
+              "zh": "法典全局公理数"
             },
             "value": "0"
           },
           {
             "label": {
-              "en": "Verified against the source",
-              "zh": "已对照原文核验"
+              "en": "Classic-text instances",
+              "zh": "名著实例数"
+            },
+            "value": "1"
+          },
+          {
+            "label": {
+              "en": "Classic-text theorems",
+              "zh": "名著实例定理数"
+            },
+            "value": "18"
+          },
+          {
+            "label": {
+              "en": "Classic-text sorry tokens",
+              "zh": "名著实例 sorry 数"
             },
             "value": "0"
           },
           {
             "label": {
-              "en": "Strategies",
-              "zh": "策略"
+              "en": "Classic-text axiom declarations",
+              "zh": "名著实例全局公理数"
             },
             "value": "0"
           },
           {
             "label": {
-              "en": "Backtested",
-              "zh": "已回测"
+              "en": "Lean source files",
+              "zh": "Lean 源文件数"
+            },
+            "value": "2"
+          },
+          {
+            "label": {
+              "en": "Theorems",
+              "zh": "定理数"
+            },
+            "value": "36"
+          },
+          {
+            "label": {
+              "en": "Sorry tokens",
+              "zh": "sorry 数"
             },
             "value": "0"
           },
           {
             "label": {
-              "en": "Out of sample",
-              "zh": "样本外"
-            },
-            "value": "0"
-          },
-          {
-            "label": {
-              "en": "Paper trading",
-              "zh": "模拟盘"
-            },
-            "value": "0"
-          },
-          {
-            "label": {
-              "en": "Live",
-              "zh": "实盘"
+              "en": "Axiom declarations",
+              "zh": "全局公理数"
             },
             "value": "0"
           }
@@ -814,8 +1489,8 @@
         "stage": "validating",
         "status": "active",
         "summary": {
-          "en": "Public counts and stage for this project.",
-          "zh": "该项目公开的计数与阶段。"
+          "en": "Public metrics for this research project.",
+          "zh": "该研究项目的公开指标。"
         },
         "updated": "2026-12-01"
       },

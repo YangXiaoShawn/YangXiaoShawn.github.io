@@ -1737,7 +1737,7 @@
     "topic": "Emerging-market factor timing",
     "title": "Can machine learning time equity factors?",
     "why": "Factor returns vary over time. I test whether learned forecasts add value beyond a pooled, shrinkage-mean benchmark in emerging markets.",
-    "finding": "Pooling explains much of the apparent predictability.",
+    "finding": "Pooling explains much of the apparent predictability. Published shrinkage-mean net Sharpe at 20 bp is 1.91; walk-forward selection does not beat fixed kappa=240.",
     "method": "I compare out-of-sample linear, tree, and neural-network forecasts on JKP global factors, test developed-to-emerging-market transfer, and evaluate timing after turnover costs.",
     "takeaway": "On capped value-weighted factors, all learned forecasts lose to the shrinkage mean on out-of-sample R\u00b2. At the baseline trading cost, the shrinkage-mean tilt also beats learned timing portfolios.",
     "boundary": "Out-of-sample predictive association. Results depend on factor weighting and trading costs; equal-weighted factors differ. Factor returns exclude their own rebalancing costs.",
@@ -1978,68 +1978,68 @@
     "topic": "Crypto funding & positioning",
     "title": "Do equity microstructure factors travel to crypto?",
     "why": "Crypto offers open minute-bar and perpetual-futures data. I test whether ideas from an A-share microstructure research series carry over to this different market.",
-    "finding": "Most factors do not travel; funding and positioning hold up better.",
-    "method": "I test cross-sectional factors on 105 coins, check split samples and parameters, compare funding on OKX, and track the composite after publication.",
-    "takeaway": "Funding (+1.42 Sharpe), retail positioning (+1.39), and a low-price range factor (+1.63) support a market-neutral composite in the 730-day panel. These published long\u2013short Sharpes charged about 2.5 bp per side rather than the stated 5 bp, so they are upper bounds until rerun. Post-publication windows include both gains and losses.",
-    "boundary": "Backtest and out-of-sample backtest association, not live trading. Fills at the close that completes the signal, with no execution lag or market impact; published long\u2013short costs were under-charged by half. The sample is an altcoin bear market and the OKX check is short.",
+    "finding": "Most factors do not travel. At the corrected 5 bp, low-price range (+1.52), retail on the reproduced series (+1.18), and funding (+1.16) stay positive; ideal reversal turns negative (\u22120.15).",
+    "method": "I test cross-sectional factors on 105 coins, check split samples and parameters, and track the composite after publication. The OKX funding comparison was not rerun at the corrected cost.",
+    "takeaway": "At 5 bp on both legs, low-price range is +1.52, retail long/short is +1.18 on the reproduced series (the printed +1.39 was not recovered), and funding is +1.16. Ideal reversal turns negative (\u22120.15). Momentum and the top-trader ratio stay negative. The composite, OKX, and post-publication months were not rerun.",
+    "boundary": "Backtest and out-of-sample backtest association, not live trading. Fills at the close that completes the signal, with no execution lag or market impact. The publication-window long\u2013short books use the corrected 5 bp on both legs. OKX, the composite, and the post-publication months were not rerun. The sample is an altcoin bear market.",
     "short": "Crypto factor transfer",
-    "fact": "Funding & positioning travel best",
+    "fact": "Corrected 5 bp: +1.52, +1.18, +1.16",
     "folder": "CryptoFactors",
     "charts": [
       {
         "id": "crypto-factor-transfer",
-        "title": "Funding, retail positioning, and low-price range transfer to crypto",
-        "subtitle": "730-day daily quintile long\u2013short Sharpe as published (costs effectively ~2.5 bp/side, not 5) \u00b7 105 coins",
-        "caption": "Low-price range (+1.63), funding-rate contrarian carry (+1.42), and retail long/short positioning (+1.39) hold up across the 730-day Binance panel and OKX cross-validation, while cross-sectional momentum (\u22120.38) fails to transfer. The cost formula behind these published Sharpes charged about 2.5 bp per side instead of the stated 5 bp; read them as upper bounds until the rerun.",
+        "title": "Corrected 5 bp: three factors stay positive, ideal reversal turns negative",
+        "subtitle": "Corrected long\u2013short Sharpe at 5 bp on both legs \u00b7 publication window \u00b7 105 coins",
+        "caption": "At a corrected 5 bp on both legs, low-price range (+1.52), retail long/short on the reproduced series (+1.18), and funding (+1.16) stay positive. Ideal reversal turns negative (\u22120.15). Momentum (\u22120.58) and the top-trader ratio (\u22121.40) stay negative. OKX, the composite, and the post-publication months were not rerun.",
         "columns": [
           "Factor",
-          "730-day L/S Sharpe",
+          "Corrected L/S Sharpe",
           "Audit verdict"
         ],
         "rows": [
           [
             "Low-price range",
-            1.63,
-            "robust (bear-market defensive; OKX confirmed)"
+            "1.52",
+            "highest corrected Sharpe; both halves positive (printed +1.63; OKX not rerun)"
           ],
           [
             "Funding rate",
-            1.42,
-            "strongest (91% rolling windows > 0; OKX confirmed)"
+            "1.16",
+            "still positive; rolling share 84% (printed +1.42 and 91%; OKX not rerun)"
           ],
           [
             "Retail L/S ratio",
-            1.39,
-            "robust across halves (+11.8% post-pub)"
+            "1.18",
+            "+1.18 on the reproduced series; printed +1.39 was not recovered"
           ],
           [
             "Large taker buys",
-            0.73,
-            "low confidence (parameter-fragile)"
+            "0.36",
+            "corrected +0.36; first half turns negative (printed +0.73)"
           ],
           [
             "Ideal reversal",
-            0.25,
-            "low confidence (parameter-fragile)"
+            "-0.15",
+            "turns negative at the stated 5 bp (printed +0.25)"
           ],
           [
             "Cross-sect. mom.",
-            -0.38,
-            "does not transfer (both halves negative)"
+            "-0.58",
+            "stays negative (printed -0.38; corrected -0.58)"
           ],
           [
             "Top-trader ratio",
-            -1.36,
-            "contrarian (following top traders loses)"
+            "-1.40",
+            "stays negative (printed -1.36; corrected -1.40)"
           ]
         ],
-        "source": "CryptoFactors/reports/factor_transfer_summary.csv"
+        "source": "CryptoFactors/reports/corrected_cost/factor_transfer_corrected.csv"
       },
       {
         "id": "crypto-postpub-composite",
         "title": "Post-publication out-of-sample windows include both gains and drawdowns",
         "subtitle": "Frozen 3-factor composite return (%) across 92 post-publication days (Jun\u2013Aug 2026)",
-        "caption": "Tracked out of sample without re-fitting after the May 2026 cutoff, the equal-weight composite gained +4.57% in June 2026 before losing \u22126.93% in July and \u22123.97% in August (\u22126.55% cumulative), underscoring regime sensitivity.",
+        "caption": "Tracked out of sample without re-fitting after the May 2026 cutoff, the equal-weight composite gained +4.57% in June 2026 before losing \u22126.93% in July and \u22123.97% in August (\u22126.55% cumulative), underscoring regime sensitivity. These month figures were not rerun at the corrected 5 bp cost.",
         "columns": [
           "Post-publication window",
           "Net return (%)",

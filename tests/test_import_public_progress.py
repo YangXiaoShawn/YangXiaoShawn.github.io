@@ -441,6 +441,153 @@ def test_display_name_aliases_get_a_stable_page_id(tmp_path, capsys):
     assert importer.entry_id("x" * 81) != importer.entry_id("x" * 82)
 
 
+def _zero_counts():
+    return {
+        "replication": {
+            "catalogued": 0,
+            "queued": 0,
+            "in_progress": 0,
+            "reproduced": 0,
+            "verified": 0,
+            "failed": 0,
+            "not_reproducible": 0,
+        },
+        "strategy": {
+            "total": 0,
+            "backtested": 0,
+            "oos_validated": 0,
+            "paper_trading": 0,
+            "live": 0,
+        },
+    }
+
+
+def _research_metrics():
+    return [
+        {
+            "key": "targets_total",
+            "label": {"en": "Targets", "zh": "目标数"},
+            "unit": "count",
+            "value": 23,
+        },
+        {
+            "key": "hit_ratio",
+            "label": {"en": "Hit rate", "zh": "命中率"},
+            "unit": "ratio",
+            "value": 0.75,
+        },
+        {
+            "key": "macro_hit",
+            "label": {"en": "Macro hit rate", "zh": "宏观命中率"},
+            "unit": "ratio",
+            "value": 0.8333333333333334,
+        },
+    ]
+
+
+def _research_item(alias, *, kind=None):
+    item = {
+        "public_alias": alias,
+        "as_of": "2026-12-09",
+        "stage": "maintained",
+        "counts": _zero_counts(),
+        "metrics": _research_metrics(),
+    }
+    if kind is not None:
+        item["type"] = kind
+    return item
+
+
+def _import_mutated(tmp_path, public, capsys, previous=None):
+    hashes = tmp_path / "hashes.txt"
+    write_hashes(hashes, ["sentinel-marker"])
+    output = tmp_path / "progress.json"
+    if previous is not None:
+        output.write_text(json.dumps(previous), encoding="utf-8")
+    path = tmp_path / "public.json"
+    path.write_text(json.dumps(public, ensure_ascii=False), encoding="utf-8")
+    code = importer.main([
+        str(path),
+        "--template", str(PRODUCTION_TEMPLATE),
+        "--hashes", str(hashes),
+        "--output", str(output),
+    ])
+    captured = capsys.readouterr()
+    return code, output, captured
+
+
+def test_research_project_keeps_its_own_metrics(tmp_path, capsys):
+    public = json.loads(FIXTURE.read_text(encoding="utf-8"))
+    economics = next(section for section in public["sections"] if section["id"] == "economics_2030")
+    economics["public"] = [_research_item("china-macro", kind="research")]
+    code, output, captured = _import_mutated(tmp_path, public, capsys)
+    assert code == 0, captured.err
+    snapshot = json.loads(output.read_text(encoding="utf-8"))
+    section = snapshot["economics_2030"]
+    assert values(section["metrics"], "Targets") == ["23"]
+    assert values(section["metrics"], "Hit rate") == ["75%"]
+    assert values(section["metrics"], "Macro hit rate") == ["83.33%"]
+    assert values(section["metrics"], "Catalogued") == []
+    assert section["progress"] == []
+    assert [stream["id"] for stream in section["streams"]] == ["china-macro"]
+    stream = section["streams"][0]
+    assert stream["kind"] == "research"
+    assert stream["progress"] == []
+    assert stream["summary"]["en"] == "Public metrics for this research project."
+    assert values(stream["metrics"], "Strategies") == []
+    # The same zeros-plus-metrics shape is research when type is absent.
+    economics["public"] = [_research_item("china-macro")]
+    code, output, captured = _import_mutated(tmp_path, public, capsys)
+    assert code == 0, captured.err
+    again = json.loads(output.read_text(encoding="utf-8"))["economics_2030"]
+    assert values(again["metrics"], "Targets") == ["23"]
+    assert again["streams"][0]["kind"] == "research"
+    # An explicit strategy book keeps the eight count cells, even when they are zero.
+    book = _research_item("zero-book", kind="strategy")
+    book["metrics"] = [{
+        "key": "scratch",
+        "label": {"en": "Scratch", "zh": "草稿"},
+        "unit": "text",
+        "value": "do-not-copy",
+    }]
+    economics["public"] = [book]
+    code, output, captured = _import_mutated(tmp_path, public, capsys)
+    assert code == 0, captured.err
+    text = output.read_text(encoding="utf-8")
+    strategy = json.loads(text)["economics_2030"]["streams"][0]
+    assert "kind" not in strategy
+    assert values(strategy["metrics"], "Catalogued") == ["0"]
+    assert "do-not-copy" not in text
+
+
+def test_several_research_projects_do_not_restore_old_zeros(tmp_path, capsys):
+    public = json.loads(FIXTURE.read_text(encoding="utf-8"))
+    economics = next(section for section in public["sections"] if section["id"] == "economics_2030")
+    economics["public"] = [_research_item("macro-one"), _research_item("macro-two")]
+    previous = {
+        "economics_2030": {
+            "metrics": [{"label": {"en": "Catalogued", "zh": "已登记"}, "value": "999"}],
+            "progress": [{
+                "done": 0,
+                "total": 8,
+                "label": {"en": "Replications reproduced", "zh": "复现完成"},
+                "unit": {"en": "items", "zh": "项"},
+            }],
+            "streams": [],
+            "updated": "2026-12-01",
+        }
+    }
+    code, output, captured = _import_mutated(tmp_path, public, capsys, previous)
+    assert code == 0, captured.err
+    text = output.read_text(encoding="utf-8")
+    section = json.loads(text)["economics_2030"]
+    assert section["metrics"] == []
+    assert section["progress"] == []
+    assert [stream["id"] for stream in section["streams"]] == ["macro-one", "macro-two"]
+    assert "999" not in text
+    assert all(stream["kind"] == "research" for stream in section["streams"])
+
+
 def test_alias_without_an_english_name_gets_a_neutral_english_label():
     labels = importer.load_alias_labels({"已命名": {"en": "Named", "zh": "已命名"}})
     assert importer.alias_label("已命名", labels) == {"en": "Named", "zh": "已命名"}

@@ -14,6 +14,7 @@ import argparse
 import json
 import math
 import re
+from datetime import date, datetime, timezone
 from pathlib import Path
 
 from site_layout import bi, bt, crumbs, esc, page, section
@@ -58,6 +59,41 @@ OVERVIEW_FIELDS = (
 )
 PERFORMANCE_LABELS = ("Annualized return", "Sharpe ratio", "Maximum drawdown")
 COUNT_RE = re.compile(r"^(?:\d{1,3}(?:,\d{3})*|\d+)$")
+AS_OF_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+STALE_AFTER_DAYS = 7
+# English labels of the eight replication and strategy count cells.
+FUNNEL_LABELS = {
+    "Strategies": "total",
+    "Backtested": "backtested",
+    "Out of sample": "oos",
+    "Paper trading": "paper",
+    "Paper strategies": "paper",
+    "Live": "live",
+    "Live strategies": "live",
+}
+INTEGRATION_STAGE = {
+    "backtest": ("backtest", "回测"),
+    "out-of-sample": ("out of sample", "样本外"),
+    "paper": ("paper", "模拟"),
+    "live": ("live", "实盘"),
+    "n/a": ("n/a", "n/a"),
+}
+PROGRESS_SECTIONS = (
+    "research_bank",
+    "trove_quant",
+    "individual_research",
+    "finance_os",
+    "economics_2030",
+    "courses",
+)
+DIRECTORY_SECTIONS = {
+    "economics-2030/": "economics_2030",
+    "courses/": "courses",
+    "replications/": "research_bank",
+    "research/": "individual_research",
+    "trove-quant/": "trove_quant",
+    "enlightenment/": "finance_os",
+}
 MONEY_TEXT = re.compile(r"(?:\$|¥|￥)\s*\d|\d[\d,]*(?:\.\d+)?\s*(?:元|万元|亿元|美元)")
 HIDDEN_METRIC_LABELS = {
     "amount", "amounts", "capital", "nav", "aum", "notional", "pnl", "balance",
@@ -291,7 +327,167 @@ def performance_notes(metrics: list) -> str:
     return "".join(lines)
 
 
-def project_board(items: list[dict] | None) -> str:
+def build_today() -> date:
+    """UTC date used to decide whether a snapshot date is stale. Tests replace this."""
+    return datetime.now(timezone.utc).date()
+
+
+def is_stale(updated: object, today: date | None = None) -> bool:
+    """True when a YYYY-MM-DD stamp is more than seven days before today."""
+    if not isinstance(updated, str) or not AS_OF_RE.fullmatch(updated):
+        return False
+    current = today or build_today()
+    return (current - date.fromisoformat(updated)).days > STALE_AFTER_DAYS
+
+
+def data_as_of(updated: object, tag: str = "p") -> str:
+    """Bilingual stamp. Grey when the date is older than seven days. Empty if missing."""
+    if not isinstance(updated, str) or not AS_OF_RE.fullmatch(updated):
+        return ""
+    stale = " stale" if is_stale(updated) else ""
+    return (
+        f'<{tag} class="data-as-of{stale}">'
+        f'{bt("Data as of", "数据截至")} '
+        f'<time datetime="{esc(updated)}">{esc(updated)}</time></{tag}>'
+    )
+
+
+def research_metric_list(items: list) -> str:
+    """Dense label/value rows for a research project. Not the large count cells."""
+    rows = []
+    for metric in items or []:
+        if not isinstance(metric, dict) or not metric_is_public(metric):
+            continue
+        rows.append(
+            f"<li><span>{L(metric.get('label'))}</span>"
+            f'<strong class="num">{esc(str(metric.get("value") or ""))}</strong></li>'
+        )
+    if not rows:
+        return '<span class="num muted">—</span>'
+    return f'<ul class="research-metrics">{"".join(rows)}</ul>'
+
+
+def _metric_identity(metric: dict) -> tuple:
+    label = metric.get("label") or {}
+    return (label.get("en"), label.get("zh"), str(metric.get("value") or ""))
+
+
+def section_repeats_research(block: dict) -> bool:
+    """The section grid already shows the only research project's own metrics."""
+    streams = [
+        stream for stream in (block.get("streams") or [])
+        if isinstance(stream, dict) and stream.get("kind") == "research"
+    ]
+    if len(streams) != 1:
+        return False
+    section_metrics = [
+        metric for metric in (block.get("metrics") or [])
+        if isinstance(metric, dict) and metric_is_public(metric)
+    ]
+    stream_metrics = [
+        metric for metric in (streams[0].get("metrics") or [])
+        if isinstance(metric, dict) and metric_is_public(metric)
+    ]
+    if not section_metrics:
+        return False
+    return [_metric_identity(metric) for metric in section_metrics] == [
+        _metric_identity(metric) for metric in stream_metrics
+    ]
+
+
+def strategy_funnel(stream: dict) -> dict[str, int] | None:
+    """Strategy counts already printed on the stream. Research rows are not books."""
+    if not isinstance(stream, dict) or stream.get("kind") == "research":
+        return None
+    found: dict[str, int] = {}
+    for metric in stream.get("metrics") or []:
+        if not isinstance(metric, dict):
+            continue
+        key = FUNNEL_LABELS.get((metric.get("label") or {}).get("en"))
+        if key is None or key in found:
+            continue
+        number = parse_count(metric.get("value"))
+        if number is None:
+            continue
+        found[key] = number
+    if found.get("total", 0) <= 0:
+        return None
+    return found
+
+
+def integration_stage(counts: dict[str, int]) -> str:
+    """One stage only when the whole book sits there. A mixed book is n/a."""
+    total = counts.get("total", 0)
+    live = counts.get("live", 0)
+    paper = counts.get("paper", 0)
+    oos = counts.get("oos", 0)
+    backtested = counts.get("backtested", 0)
+    if total > 0 and live == total:
+        return "live"
+    if paper == total and live == 0:
+        return "paper"
+    if oos == total and paper == 0:
+        return "out-of-sample"
+    if backtested == total and oos == 0:
+        return "backtest"
+    return "n/a"
+
+
+def strategy_rows(progress: dict) -> list[dict]:
+    rows = []
+    for name in PROGRESS_SECTIONS:
+        section = progress.get(name)
+        if not isinstance(section, dict):
+            continue
+        for stream in section.get("streams") or []:
+            counts = strategy_funnel(stream)
+            if counts is None:
+                continue
+            rows.append({
+                "id": str(stream.get("id") or ""),
+                "label": stream.get("label"),
+                "stage": integration_stage(counts),
+            })
+    return rows
+
+
+def strategy_integration_table(progress: dict) -> str:
+    """Public alias, stage, and signal-update status. No holdings or private names."""
+    rows = strategy_rows(progress)
+    if not rows:
+        return ""
+    body = []
+    for row in rows:
+        stage = row["stage"]
+        en, zh = INTEGRATION_STAGE[stage]
+        label = row.get("label")
+        name = L(label) if label else esc(row["id"])
+        body.append(
+            f'<tr data-strategy="{esc(row["id"])}">'
+            f"<td>{name}</td>"
+            f'<td data-stage="{esc(stage)}">{bt(en, zh)}</td>'
+            f'<td>{bt("n/a", "n/a")}</td></tr>'
+        )
+    note = bi(
+        "Each row is a public project alias with a positive strategy count. The stage is filled only when every counted strategy is in that one stage. Whether its signal is being updated is not a field in the public snapshot, so that column is n/a.",
+        "每一行是策略计数大于零的公开项目别名。仅当全部已计数策略都处于同一阶段时才填写阶段。公开快照没有“信号是否在更新”这一字段，因此该列为 n/a。",
+        "p",
+        "note",
+    )
+    return (
+        '<div class="table-wrap"><table class="strategy-integration">'
+        "<thead><tr>"
+        f"<th>{bt('Strategy', '策略')}</th>"
+        f"<th>{bt('Stage', '阶段')}</th>"
+        f"<th>{bt('Signal updating', '信号是否在更新')}</th>"
+        "</tr></thead><tbody>"
+        + "".join(body)
+        + "</tbody></table></div>"
+        + note
+    )
+
+
+def project_board(items: list[dict] | None, *, hide_research_metrics: bool = False) -> str:
     """Public-name, stage, done/total bar, date and CI dot. Empty when there are no rows."""
     if not items:
         return ""
@@ -311,15 +507,23 @@ def project_board(items: list[dict] | None) -> str:
         name = L(label) if label else esc(alias)
         stage = str(item.get("stage") or item.get("status") or "")
         stage_text = bt(*STAGE_LABELS[stage]) if stage in STAGE_LABELS else esc(stage)
-        bars = item.get("progress") or []
-        progress = progress_bars(bars) if bars else '<span class="num muted">—</span>'
-        updated = esc(item.get("updated") or "")
+        if item.get("kind") == "research":
+            progress = (
+                '<span class="num muted">—</span>'
+                if hide_research_metrics
+                else research_metric_list(item.get("metrics") or [])
+            )
+        else:
+            bars = item.get("progress") or []
+            progress = progress_bars(bars) if bars else '<span class="num muted">—</span>'
+        updated = str(item.get("updated") or "")
+        stale = " stale" if is_stale(updated) else ""
         rows.append(
             f'<article class="board-row" role="row" data-project="{esc(item.get("id") or alias)}">'
             f'<h3 class="board-name">{name}</h3>'
             f'<p class="board-stage">{stage_text}</p>'
             f'<div class="board-progress">{progress}</div>'
-            f'<p class="board-updated"><span class="num">{updated}</span></p>'
+            f'<p class="board-updated{stale}"><span class="num">{esc(updated)}</span></p>'
             f'<p class="board-ci">{status_dot(str(item.get("ci") or "unknown"))}</p>'
             f"{performance_notes(item.get('metrics') or [])}</article>"
         )
@@ -330,13 +534,19 @@ def section_progress_block(block: dict | None) -> str:
     """Section totals plus the project board. Empty when the snapshot has neither."""
     if not isinstance(block, dict):
         return ""
-    chunks = []
     metrics_html = [metric for metric in (block.get("metrics") or []) if metric_is_public(metric)]
+    if not (metrics_html or block.get("progress") or block.get("streams")):
+        return ""
+    chunks = []
+    note = data_as_of(block.get("updated"))
+    if note:
+        chunks.append(note)
+    repeats = section_repeats_research(block)
     if metrics_html:
-        chunks.append(metrics(metrics_html))
+        chunks.append(research_metric_list(metrics_html) if repeats else metrics(metrics_html))
     if block.get("progress"):
         chunks.append(progress_bars(block["progress"]))
-    board = project_board(block.get("streams") or [])
+    board = project_board(block.get("streams") or [], hide_research_metrics=repeats)
     if board:
         chunks.append(board)
     return "".join(chunks)
@@ -478,11 +688,14 @@ def page_research_bank(progress: dict) -> str:
         art=star_chart(),
     )
     parts = ""
+    stamp = data_as_of(rb.get("updated"))
     if rb.get("metrics"):
-        parts += section("I", "Overview", "概览", metrics(rb["metrics"]) + snapshot_note(rb, progress.get("generated_at", "")))
+        parts += section("I", "Overview", "概览", stamp + metrics(rb["metrics"]) + snapshot_note(rb, progress.get("generated_at", "")))
+        stamp = ""
     if rb.get("progress") or rb.get("streams"):
         parts += section("II", "Progress", "进度",
-                         (progress_bars(rb["progress"]) if rb.get("progress") else "")
+                         stamp
+                         + (progress_bars(rb["progress"]) if rb.get("progress") else "")
                          + project_board(rb.get("streams") or [])
                          + f'<p class="note">{bt("Status labels follow each paper’s own review record. A completed main-conclusion review is not counted as a full replication.", "状态以每篇论文自身的审阅记录为准；主要结论审阅完成不计为全文复现。")}</p>')
     if rb.get("streams"):
@@ -528,6 +741,7 @@ def page_trove(progress: dict) -> str:
         f'<section class="tq-sec"><div class="wrap">{tq_head("01", "Overview", "概览")}'
         f'<div class="tq-kpis">{kpis}</div>'
         f'<p class="tq-note" style="margin-top:14px">{bt("Snapshot generated on", "快照生成于")} {esc(generated)}{bt("; latest repository update", "；仓库最近更新")} {esc(tq.get("updated", ""))}.</p>'
+        f'{data_as_of(tq.get("updated"))}'
         f'{project_board(tq.get("streams") or [])}'
         "</div></section>"
     )
@@ -595,13 +809,17 @@ def page_enlightenment(progress: dict) -> str:
         f'<div class="sec-intro"><span class="kicker">{bt("Finance OS", "金融操作系统")} {esc(version)}</span>'
         + (L(os_.get("summary"), "p") or "")
         + "</div>"
+        + data_as_of(os_.get("updated"))
         + (metrics(os_["metrics"]) if os_.get("metrics") else "")
         + (progress_bars(os_["progress"]) if os_.get("progress") else "")
         + project_board(os_.get("streams") or [])
         + snapshot_note(os_, progress.get("generated_at", ""))
     )
     parts = section("I", "Finance OS", "金融操作系统", sec1)
-    numerals = iter(("II", "III", "IV", "V"))
+    numerals = iter(("II", "III", "IV", "V", "VI"))
+    integration = strategy_integration_table(progress)
+    if integration:
+        parts += section(next(numerals), "Strategy integration", "策略集成", integration)
     caps = os_.get("capabilities", [])
     if caps:
         cards = "".join(
@@ -702,12 +920,20 @@ def page_home(profile: dict, progress: dict) -> str:
         ("trove-quant/", "Trove Quant", "崇文量化", "Trove Applied Quant&Tech, the quantitative research group I founded in 2021.", "崇文量化科技，我于 2021 年创立的量化研究团队。", ("Founder", "创始人")),
         ("enlightenment/", "Enlightenment Technologies", "因来明科技", "Research infrastructure for economics and finance, including a finance operating system.", "经济与金融研究基础设施，包括一套金融操作系统。", ("Founder", "创始人")),
     ]
-    items = "".join(
-        f'<a class="dir-item" href="{p}{href}"><span class="dir-no">{i:02d}</span><span>{bt(en, zh, "h3")}{bt(den, dzh, "p")}'
-        f'<span class="dir-status">{bt(*status)}</span></span></a>'
-        for i, (href, en, zh, den, dzh, status) in enumerate(directory, 1)
-    )
+    rows = []
+    for i, (href, en, zh, den, dzh, status) in enumerate(directory, 1):
+        block = progress.get(DIRECTORY_SECTIONS[href])
+        updated = block.get("updated") if isinstance(block, dict) else None
+        rows.append(
+            f'<a class="dir-item" href="{p}{href}"><span class="dir-no">{i:02d}</span><span>{bt(en, zh, "h3")}{bt(den, dzh, "p")}'
+            f'<span class="dir-status">{bt(*status)}</span>{data_as_of(updated, "span")}</span></a>'
+        )
+    items = "".join(rows)
     body += section("II", "Sections", "版块", f'<div class="dir">{items}</div>')
+    numerals = iter(("III", "IV", "V", "VI", "VII", "VIII"))
+    integration = strategy_integration_table(progress)
+    if integration:
+        body += section(next(numerals), "Strategy integration", "策略集成", integration)
 
     def cv(entries):
         rows = []
@@ -722,7 +948,6 @@ def page_home(profile: dict, progress: dict) -> str:
             rows.append(f'<li><span class="cv-when">{L(e["when"]) if isinstance(e.get("when"), dict) else esc(e.get("when", ""))}</span><div class="cv-what"><h3>{L(e["title"])}</h3>{org}{text}</div></li>')
         return f'<ul class="cv-list">{"".join(rows)}</ul>'
 
-    numerals = iter(("III", "IV", "V", "VI", "VII"))
     for key, en, zh in (("education", "Education", "教育"), ("experience", "Experience", "经历"), ("teaching", "Teaching", "教学")):
         if profile.get(key):
             body += section(next(numerals), en, zh, cv(profile[key]))

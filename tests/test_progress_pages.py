@@ -2,6 +2,7 @@
 
 import json
 import re
+from datetime import date
 from pathlib import Path
 
 import build_pages
@@ -112,6 +113,12 @@ def test_production_template_pages_list_public_projects(tmp_path, capsys):
     assert overview_value(home, "Paper") == "1"
     assert overview_value(home, "Live") == "0"
     assert overview_value(home, "Engine") == "v0.5"
+    north_row = re.search(r'<tr data-strategy="north-ledger">.*?</tr>', home, flags=re.S)
+    assert north_row, "strategy integration table"
+    assert 'data-stage="n/a"' in north_row.group(0)
+    assert north_row.group(0).count(">n/a<") >= 2
+    assert 'class="strategy-integration"' in pages["enlightenment"]
+    assert "sealed-room" not in pages["enlightenment"]
     assert 'class="board"' not in pages["economics"]
     assert 'class="board"' not in pages["courses"]
     assert articles(pages["bank"], "north-ledger") == []
@@ -150,3 +157,80 @@ def test_allow_list_template_hides_unnamed_projects(tmp_path, capsys):
     assert overview_value(home, "Paper") == "1"
     assert overview_value(home, "Live") == "0"
     assert overview_value(home, "Engine") == "v0.5"
+
+
+def _zero_counts():
+    return {
+        "replication": {
+            "catalogued": 0, "queued": 0, "in_progress": 0, "reproduced": 0,
+            "verified": 0, "failed": 0, "not_reproducible": 0,
+        },
+        "strategy": {
+            "total": 0, "backtested": 0, "oos_validated": 0, "paper_trading": 0, "live": 0,
+        },
+    }
+
+
+def _write_public(tmp_path, public):
+    path = tmp_path / "public.json"
+    path.write_text(json.dumps(public), encoding="utf-8")
+    return path
+
+
+def test_research_metrics_and_stale_dates(tmp_path, capsys, monkeypatch):
+    public = json.loads(FIXTURE.read_text(encoding="utf-8"))
+    economics = next(section for section in public["sections"] if section["id"] == "economics_2030")
+    economics["public"] = [{
+        "public_alias": "china-macro",
+        "as_of": "2026-12-12",
+        "stage": "maintained",
+        "counts": _zero_counts(),
+        "metrics": [
+            {"key": "targets_total", "label": {"en": "Targets", "zh": "目标数"}, "unit": "count", "value": 23},
+            {"key": "hit_ratio", "label": {"en": "Hit rate", "zh": "命中率"}, "unit": "ratio", "value": 0.75},
+        ],
+    }]
+    trove = next(section for section in public["sections"] if section["id"] == "trove_quant")
+    trove["public"] = [{
+        "public_alias": "one-book",
+        "as_of": "2026-12-13",
+        "stage": "validating",
+        "counts": {
+            "replication": _zero_counts()["replication"],
+            "strategy": {
+                "total": 1, "backtested": 1, "oos_validated": 0, "paper_trading": 0, "live": 0,
+            },
+        },
+    }]
+    output = tmp_path / "progress.json"
+    code = importer.main([
+        str(_write_public(tmp_path, public)),
+        "--template", str(PRODUCTION),
+        "--hashes", str(HASHES),
+        "--output", str(output),
+    ])
+    captured = capsys.readouterr()
+    assert code == 0, captured.err
+    progress = json.loads(output.read_text(encoding="utf-8"))
+    monkeypatch.setattr(build_pages, "build_today", lambda: date(2026, 12, 20))
+    assert build_pages.is_stale("2026-12-12")
+    assert not build_pages.is_stale("2026-12-13")
+    assert not build_pages.is_stale("2026-12-14")
+    pages = render(progress)
+    economics_html = pages["economics"]
+    assert 'class="research-metrics"' in economics_html
+    assert "Targets" in economics_html and "75%" in economics_html
+    assert "Catalogued" not in economics_html
+    assert 'class="metrics"' not in economics_html
+    row = articles(economics_html, "china-macro")[0]
+    assert "Targets" not in row
+    assert "board-updated stale" in row
+    assert 'class="data-as-of stale"' in economics_html
+    book = articles(pages["trove"], "one-book")[0]
+    assert "board-updated stale" not in book
+    home_row = re.search(r'<tr data-strategy="one-book">.*?</tr>', pages["home"], flags=re.S)
+    assert home_row
+    assert 'data-stage="backtest"' in home_row.group(0)
+    assert ">n/a<" in home_row.group(0)
+    assert "sealed-room" not in pages["home"]
+    assert "signal is being updated is not a field" in pages["home"]

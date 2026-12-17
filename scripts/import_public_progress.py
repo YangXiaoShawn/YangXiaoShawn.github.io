@@ -43,7 +43,12 @@ public[] item                              one stream
     ci                                     pass, fail, pending or unknown
     counts                                 stream metrics chosen by the template,
                                            and the stream progress bars
-    metrics                                not copied (still leak-checked)
+    metrics                                copied when the project is research
+                                           (type is research, or both count
+                                           groups are zero and metrics exist);
+                                           otherwise leak-checked and not copied
+    type                                   optional; only "research" changes
+                                           which metrics the page shows
     performance.segments                   extra stream metrics
         live and paper                     annualized return, Sharpe, drawdown
         backtest and post-publication      the template's performance list,
@@ -322,6 +327,56 @@ def safe_snapshot_error(exc: SnapshotError) -> str:
     return message
 
 
+def counts_all_zero(counts: dict[str, dict[str, int]]) -> bool:
+    return all(value == 0 for group in counts.values() for value in group.values())
+
+
+def is_research_item(item: dict, counts: dict[str, dict[str, int]]) -> bool:
+    """A research project shows its own metrics instead of the eight count cells.
+
+    The public file may say type=research. When that field is absent, a project
+    whose replication and strategy counts are all zero and which carries its own
+    metrics is treated the same way. Those eight cells would otherwise be zeros.
+    """
+    kind = item.get("type")
+    metrics = item.get("metrics")
+    has_metrics = isinstance(metrics, list) and len(metrics) > 0
+    if kind == "research":
+        return True
+    if kind is not None:
+        return False
+    return counts_all_zero(counts) and has_metrics
+
+
+def format_public_metrics(raw: Any) -> list[dict]:
+    """Copy a research project's own metrics. Counts, ratios and short text only."""
+    if not isinstance(raw, list):
+        raise ProgressImportError("research metrics are invalid")
+    metrics = []
+    for row in raw:
+        if not isinstance(row, dict) or set(row) != {"key", "label", "unit", "value"}:
+            raise ProgressImportError("research metrics are invalid")
+        if not isinstance(row["key"], str) or not row["key"].strip():
+            raise ProgressImportError("research metrics are invalid")
+        label = bilingual_pair(row["label"], "metric.label")
+        unit = row["unit"]
+        value = row["value"]
+        if unit == "count":
+            shown = format_count(require_int(value))
+        elif unit == "ratio":
+            if isinstance(value, bool) or not isinstance(value, (int, float)):
+                raise ProgressImportError("research metrics are invalid")
+            shown = format_percent(float(value))
+        elif unit == "text":
+            if not isinstance(value, str) or not value.strip():
+                raise ProgressImportError("research metrics are invalid")
+            shown = value.strip()
+        else:
+            raise ProgressImportError("research metrics are invalid")
+        metrics.append({"label": label, "value": shown})
+    return metrics
+
+
 def metric_from_template(spec: dict, counts: dict[str, dict[str, int]]) -> dict:
     if not isinstance(spec, dict) or "count" not in spec or "label" not in spec:
         raise ProgressImportError("template metric is invalid")
@@ -531,8 +586,10 @@ def public_items_by_alias(items: list) -> dict[str, dict]:
     for item in items:
         if not isinstance(item, dict):
             raise ProgressImportError("public item is invalid")
-        allowed = {"public_alias", "as_of", "stage", "counts", "metrics", "performance", "visibility", "ci"}
+        allowed = {"public_alias", "as_of", "stage", "counts", "metrics", "performance", "visibility", "ci", "type"}
         if not set(item) <= allowed or "public_alias" not in item:
+            raise ProgressImportError("public item is invalid")
+        if "type" in item and item["type"] not in ("research", "strategy", "replication"):
             raise ProgressImportError("public item is invalid")
         alias = item["public_alias"]
         if not isinstance(alias, str) or not alias.strip() or alias in found:
@@ -586,12 +643,17 @@ def default_entries(template_section: dict, by_alias: dict[str, dict]) -> list[d
     return entries
 
 
-def stream_from_item(entry: dict, item: dict) -> dict:
+def stream_from_item(entry: dict, item: dict, *, research: bool = False) -> dict:
     stage = item.get("stage")
     if stage not in STAGE_STATUS or STAGE_STATUS[stage] not in STREAM_STATUSES:
         raise ProgressImportError("public item stage is invalid")
     counts = parse_counts(item.get("counts"))
-    metrics = [metric_from_template(spec, counts) for spec in entry["metrics"]]
+    # Research projects publish their own metrics. The eight count cells are all
+    # zero for those projects and would hide the target and hit-rate figures.
+    if research:
+        metrics = format_public_metrics(item.get("metrics"))
+    else:
+        metrics = [metric_from_template(spec, counts) for spec in entry["metrics"]]
     performance = item.get("performance")
     if performance is not None:
         if not isinstance(performance, dict):
@@ -615,7 +677,7 @@ def stream_from_item(entry: dict, item: dict) -> dict:
                 if extra:
                     raise ProgressImportError("performance segment is incomplete")
             metrics.extend(performance_metrics(segment, entry["performance"]))
-    return {
+    result = {
         "id": entry["id"],
         "label": entry["label"],
         "metrics": metrics,
@@ -623,6 +685,12 @@ def stream_from_item(entry: dict, item: dict) -> dict:
         "summary": entry["summary"],
         "updated": as_date(item.get("as_of"), "as_of"),
     }
+    if research and result["summary"]["en"] == "Public counts and stage for this project.":
+        result["summary"] = {
+            "en": "Public metrics for this research project.",
+            "zh": "该研究项目的公开指标。",
+        }
+    return result
 
 
 def build_section(section_id: str, source: dict | None, template_section: dict, generated_on: str) -> dict:
@@ -656,11 +724,16 @@ def build_section(section_id: str, source: dict | None, template_section: dict, 
         included.append((entry, item))
     streams = []
     included_dates: list[str] = []
+    research_streams: list[dict] = []
     for entry, item in included:
         # Hidden items never reach this loop. With a non-empty allow-list, an
         # alias the template does not name does not reach it either.
         counts = parse_counts(item.get("counts"))
-        counted.append(counts)
+        research = is_research_item(item, counts)
+        # A research project's eight count cells are zeros. Leave them out of
+        # the section total so the grid can show targets and hit rate instead.
+        if not research:
+            counted.append(counts)
         included_dates.append(as_date(item.get("as_of"), "as_of"))
         if item.get("stage") not in STAGE_STATUS:
             raise ProgressImportError("public item stage is invalid")
@@ -668,16 +741,21 @@ def build_section(section_id: str, source: dict | None, template_section: dict, 
         # aggregate mark does the same, even when a template entry says public.
         if item.get("visibility") == "aggregate" or entry["visibility"] != "public":
             continue
-        stream = stream_from_item(entry, item)
+        stream = stream_from_item(entry, item, research=research)
         stream["alias"] = entry["alias"]
         stream["stage"] = item.get("stage")
         stream["ci"] = ci_value(item)
-        bars = []
-        for spec in template_section["progress"]:
-            bar = progress_from_template(spec, counts)
-            if bar is not None:
-                bars.append(bar)
-        stream["progress"] = bars
+        if research:
+            stream["kind"] = "research"
+            stream["progress"] = []
+            research_streams.append(stream)
+        else:
+            bars = []
+            for spec in template_section["progress"]:
+                bar = progress_from_template(spec, counts)
+                if bar is not None:
+                    bars.append(bar)
+            stream["progress"] = bars
         streams.append(stream)
     section = {
         "metrics": [],
@@ -687,10 +765,13 @@ def build_section(section_id: str, source: dict | None, template_section: dict, 
         "summary": template_section["summary"],
         "updated": max(included_dates) if included_dates else generated_on,
     }
-    if counted:
-        total = empty_counts()
-        for counts in counted:
-            add_counts(total, counts)
+    total = empty_counts()
+    for counts in counted:
+        add_counts(total, counts)
+    # Zeros from an empty replication book are not a result. One research
+    # project then owns the section grid; several research projects keep their
+    # metrics on the row, and the section grid stays empty.
+    if counted and not counts_all_zero(total):
         section["metrics"] = [metric_from_template(spec, total) for spec in template_section["metrics"]]
         progress = []
         for spec in template_section["progress"]:
@@ -698,6 +779,9 @@ def build_section(section_id: str, source: dict | None, template_section: dict, 
             if bar is not None:
                 progress.append(bar)
         section["progress"] = progress
+    elif len(research_streams) == 1:
+        section["metrics"] = list(research_streams[0]["metrics"])
+        section["progress"] = []
     if section_id == "finance_os":
         section["capabilities"] = template_section["capabilities"]
         section["disclaimer"] = template_section["disclaimer"]
@@ -793,8 +877,9 @@ def preserve_curated(snapshot: dict, previous: Any) -> dict:
     """Keep published prose, and keep figures the public file did not replace.
 
     Section summaries and the finance disclaimer are curated. Capability cards,
-    milestones, metrics, progress bars and project rows are kept only when the
-    import would otherwise leave them empty.
+    milestones and project rows are kept only when the import leaves them empty.
+    Metrics and progress bars are kept only when the import also leaves the
+    project rows empty, so a research section does not regain the old zeros.
     """
     if not isinstance(previous, dict):
         return snapshot
@@ -808,9 +893,21 @@ def preserve_curated(snapshot: dict, previous: Any) -> dict:
             new["summary"] = {"en": old["summary"]["en"], "zh": old["summary"]["zh"]}
         if not new.get("milestones") and _milestones_ok(old.get("milestones")):
             new["milestones"] = old["milestones"]
-        if not new.get("metrics") and isinstance(old.get("metrics"), list) and old["metrics"]:
+        # Once the import has project rows, the old eight cells are stale.
+        # Putting them back would hide a research project's own metrics.
+        if (
+            not new.get("metrics")
+            and not new.get("streams")
+            and isinstance(old.get("metrics"), list)
+            and old["metrics"]
+        ):
             new["metrics"] = old["metrics"]
-        if not new.get("progress") and isinstance(old.get("progress"), list) and old["progress"]:
+        if (
+            not new.get("progress")
+            and not new.get("streams")
+            and isinstance(old.get("progress"), list)
+            and old["progress"]
+        ):
             new["progress"] = old["progress"]
         if not new.get("streams") and isinstance(old.get("streams"), list) and old["streams"]:
             new["streams"] = old["streams"]

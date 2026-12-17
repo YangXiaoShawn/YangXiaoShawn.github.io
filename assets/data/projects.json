@@ -30,7 +30,7 @@
     {
       "title": "Equity Microstructure Factors in Crypto: Funding Rates and Positioning",
       "slug": "crypto-factors",
-      "summary": "Most factors do not travel; funding and positioning hold up better.",
+      "summary": "Most factors do not travel. At the corrected 5 bp, low-price range (+1.52), retail on the reproduced series (+1.18), and funding (+1.16) stay positive; ideal reversal turns negative (\u22120.15).",
       "research_question": "Do equity microstructure factors travel to crypto?",
       "research_fields": [
         "Asset pricing",
@@ -56,7 +56,7 @@
     {
       "title": "Do Factor Premia Travel? Machine-Learning Factor Timing in Emerging-Market Equities",
       "slug": "em-factor-timing",
-      "summary": "Pooling explains much of the apparent predictability.",
+      "summary": "Pooling explains much of the apparent predictability. Published shrinkage-mean net Sharpe at 20 bp is 1.91; walk-forward selection does not beat fixed kappa=240.",
       "research_question": "Can machine learning time equity factors?",
       "research_fields": [
         "Asset pricing",
