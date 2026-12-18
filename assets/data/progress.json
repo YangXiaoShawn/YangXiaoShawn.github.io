@@ -221,6 +221,41 @@
           "zh": "已提交预测报告"
         },
         "value": "1"
+      },
+      {
+        "label": {
+          "en": "Rolling resolved rows",
+          "zh": "滚动已结算行"
+        },
+        "value": "20"
+      },
+      {
+        "label": {
+          "en": "Rolling directional hits",
+          "zh": "滚动方向命中"
+        },
+        "value": "15"
+      },
+      {
+        "label": {
+          "en": "Rolling interval covers",
+          "zh": "滚动区间覆盖"
+        },
+        "value": "20"
+      },
+      {
+        "label": {
+          "en": "Rolling directional hit rate",
+          "zh": "滚动方向命中率"
+        },
+        "value": "75%"
+      },
+      {
+        "label": {
+          "en": "Rolling interval coverage",
+          "zh": "滚动区间覆盖率"
+        },
+        "value": "100%"
       }
     ],
     "milestones": [],
@@ -445,6 +480,41 @@
               "zh": "已提交预测报告"
             },
             "value": "1"
+          },
+          {
+            "label": {
+              "en": "Rolling resolved rows",
+              "zh": "滚动已结算行"
+            },
+            "value": "20"
+          },
+          {
+            "label": {
+              "en": "Rolling directional hits",
+              "zh": "滚动方向命中"
+            },
+            "value": "15"
+          },
+          {
+            "label": {
+              "en": "Rolling interval covers",
+              "zh": "滚动区间覆盖"
+            },
+            "value": "20"
+          },
+          {
+            "label": {
+              "en": "Rolling directional hit rate",
+              "zh": "滚动方向命中率"
+            },
+            "value": "75%"
+          },
+          {
+            "label": {
+              "en": "Rolling interval coverage",
+              "zh": "滚动区间覆盖率"
+            },
+            "value": "100%"
           }
         ],
         "progress": [],
@@ -902,7 +972,7 @@
     "updated": "2026-12-03",
     "version": "v0.5"
   },
-  "generated_at": "2026-12-16",
+  "generated_at": "2026-12-17",
   "individual_research": {
     "metrics": [
       {
@@ -1690,6 +1760,39 @@
               "zh": "最大回撤"
             },
             "value": "-29.12%"
+          },
+          {
+            "detail": {
+              "en": "Post-publication out of sample, 2026-06-19 to 2026-11-29",
+              "zh": "发表后样本外，2026-06-19 至 2026-11-29"
+            },
+            "label": {
+              "en": "Annualized return",
+              "zh": "年化收益"
+            },
+            "value": "-16.7%"
+          },
+          {
+            "detail": {
+              "en": "Post-publication out of sample, 2026-06-19 to 2026-11-29",
+              "zh": "发表后样本外，2026-06-19 至 2026-11-29"
+            },
+            "label": {
+              "en": "Sharpe ratio",
+              "zh": "夏普比率"
+            },
+            "value": "-1.0703"
+          },
+          {
+            "detail": {
+              "en": "Post-publication out of sample, 2026-06-19 to 2026-11-29",
+              "zh": "发表后样本外，2026-06-19 至 2026-11-29"
+            },
+            "label": {
+              "en": "Maximum drawdown",
+              "zh": "最大回撤"
+            },
+            "value": "-12.45%"
           }
         ],
         "progress": [
@@ -2035,14 +2138,14 @@
           "en": "Public counts and stage for this project.",
           "zh": "该项目公开的计数与阶段。"
         },
-        "updated": "2026-12-16"
+        "updated": "2026-12-17"
       }
     ],
     "summary": {
       "en": "A shared economics and finance replication bank: a 137-paper core catalogue, with a first round of 300 finance-journal papers being worked up into full research dossiers.",
       "zh": "经济学与金融学论文复现库：核心目录 137 篇，首轮 300 篇金融期刊论文正逐篇建立完整研究档案。"
     },
-    "updated": "2026-12-16"
+    "updated": "2026-12-17"
   },
   "trove_quant": {
     "metrics": [
