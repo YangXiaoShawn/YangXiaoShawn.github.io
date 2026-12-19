@@ -972,7 +972,7 @@
     "updated": "2026-12-03",
     "version": "v0.5"
   },
-  "generated_at": "2026-12-17",
+  "generated_at": "2026-12-18",
   "individual_research": {
     "metrics": [
       {
@@ -2730,8 +2730,8 @@
           },
           {
             "detail": {
-              "en": "Backtest, 2018-08-01 to 2026-12-16",
-              "zh": "回测，2018-08-01 至 2026-12-16"
+              "en": "Backtest, 2018-08-01 to 2026-12-17",
+              "zh": "回测，2018-08-01 至 2026-12-17"
             },
             "label": {
               "en": "Annualized return",
@@ -2741,19 +2741,19 @@
           },
           {
             "detail": {
-              "en": "Backtest, 2018-08-01 to 2026-12-16",
-              "zh": "回测，2018-08-01 至 2026-12-16"
+              "en": "Backtest, 2018-08-01 to 2026-12-17",
+              "zh": "回测，2018-08-01 至 2026-12-17"
             },
             "label": {
               "en": "Sharpe ratio",
               "zh": "夏普比率"
             },
-            "value": "0.974"
+            "value": "0.9737"
           },
           {
             "detail": {
-              "en": "Backtest, 2018-08-01 to 2026-12-16",
-              "zh": "回测，2018-08-01 至 2026-12-16"
+              "en": "Backtest, 2018-08-01 to 2026-12-17",
+              "zh": "回测，2018-08-01 至 2026-12-17"
             },
             "label": {
               "en": "Maximum drawdown",
@@ -2782,7 +2782,7 @@
           "en": "Public counts and stage for this project.",
           "zh": "该项目公开的计数与阶段。"
         },
-        "updated": "2026-12-16"
+        "updated": "2026-12-17"
       },
       {
         "alias": "股票策略",
@@ -3570,6 +3570,6 @@
       "en": "A quantitative strategy research organisation: 27 strategy projects consolidated into 4 asset-class collections, plus market-data pipelines and research tooling.",
       "zh": "量化策略研究组织：27 个策略项目已整合进 4 个按资产类别划分的合集，另有行情数据管道与研究工具。"
     },
-    "updated": "2026-12-16"
+    "updated": "2026-12-17"
   }
 }
