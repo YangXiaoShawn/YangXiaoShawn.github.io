@@ -972,7 +972,7 @@
     "updated": "2026-12-03",
     "version": "v0.5"
   },
-  "generated_at": "2026-12-20",
+  "generated_at": "2026-12-21",
   "individual_research": {
     "metrics": [
       {
@@ -2760,6 +2760,39 @@
               "zh": "最大回撤"
             },
             "value": "-21.2%"
+          },
+          {
+            "detail": {
+              "en": "Paper trading, 2026-12-17 to 2026-12-21",
+              "zh": "模拟盘，2026-12-17 至 2026-12-21"
+            },
+            "label": {
+              "en": "Annualized return",
+              "zh": "年化收益"
+            },
+            "value": "-35.13%"
+          },
+          {
+            "detail": {
+              "en": "Paper trading, 2026-12-17 to 2026-12-21",
+              "zh": "模拟盘，2026-12-17 至 2026-12-21"
+            },
+            "label": {
+              "en": "Sharpe ratio",
+              "zh": "夏普比率"
+            },
+            "value": "-19.4763"
+          },
+          {
+            "detail": {
+              "en": "Paper trading, 2026-12-17 to 2026-12-21",
+              "zh": "模拟盘，2026-12-17 至 2026-12-21"
+            },
+            "label": {
+              "en": "Maximum drawdown",
+              "zh": "最大回撤"
+            },
+            "value": "-0.34%"
           }
         ],
         "progress": [
@@ -3013,6 +3046,72 @@
               "zh": "最大回撤"
             },
             "value": "-41.77%"
+          },
+          {
+            "detail": {
+              "en": "Paper trading, 2026-12-17 to 2026-12-21",
+              "zh": "模拟盘，2026-12-17 至 2026-12-21"
+            },
+            "label": {
+              "en": "Annualized return",
+              "zh": "年化收益"
+            },
+            "value": "-20.74%"
+          },
+          {
+            "detail": {
+              "en": "Paper trading, 2026-12-17 to 2026-12-21",
+              "zh": "模拟盘，2026-12-17 至 2026-12-21"
+            },
+            "label": {
+              "en": "Sharpe ratio",
+              "zh": "夏普比率"
+            },
+            "value": "-466.6304"
+          },
+          {
+            "detail": {
+              "en": "Paper trading, 2026-12-17 to 2026-12-21",
+              "zh": "模拟盘，2026-12-17 至 2026-12-21"
+            },
+            "label": {
+              "en": "Maximum drawdown",
+              "zh": "最大回撤"
+            },
+            "value": "-0.18%"
+          },
+          {
+            "detail": {
+              "en": "Paper trading, 2026-12-17 to 2026-12-21",
+              "zh": "模拟盘，2026-12-17 至 2026-12-21"
+            },
+            "label": {
+              "en": "Annualized return",
+              "zh": "年化收益"
+            },
+            "value": "-0.31%"
+          },
+          {
+            "detail": {
+              "en": "Paper trading, 2026-12-17 to 2026-12-21",
+              "zh": "模拟盘，2026-12-17 至 2026-12-21"
+            },
+            "label": {
+              "en": "Sharpe ratio",
+              "zh": "夏普比率"
+            },
+            "value": "0.0199"
+          },
+          {
+            "detail": {
+              "en": "Paper trading, 2026-12-17 to 2026-12-21",
+              "zh": "模拟盘，2026-12-17 至 2026-12-21"
+            },
+            "label": {
+              "en": "Maximum drawdown",
+              "zh": "最大回撤"
+            },
+            "value": "-0.7%"
           }
         ],
         "progress": [
