@@ -157,7 +157,8 @@
     "postpub_source": "CryptoFactors/reports/postpub_composite_summary.csv",
     "postpub_sources": [
       "CryptoFactors/reports/corrected_cost/postpub_monthly_corrected.csv",
-      "CryptoFactors/reports/corrected_cost/postpub_segment.csv"
+      "CryptoFactors/reports/corrected_cost/postpub_segment.csv",
+      "CryptoFactors/reports/corrected_cost/december_2026_mtd_corrected.csv"
     ],
     "postpub_windows": [
       {
@@ -197,15 +198,15 @@
         "max_dd_pct": null
       },
       {
-        "window": "November 2026 (29d)",
-        "return_pct": 0.1,
+        "window": "November 2026 (30d)",
+        "return_pct": 0.27,
         "sharpe": null,
         "max_dd_pct": null
       },
       {
-        "window": "From publication (164d)",
-        "return_pct": -7.88,
-        "sharpe": -1.07,
+        "window": "From publication (165d)",
+        "return_pct": -7.72,
+        "sharpe": -1.05,
         "max_dd_pct": -12.4
       }
     ]

@@ -13,7 +13,7 @@ authors:
   - Repository owner and maintainer
 original_source: Microstructure workspace project
 original_sample_period: Public BTCUSDT and ETHUSDT market-data studies use fixed UTC intervals declared in their protocols; deterministic synthetic fixtures exercise the software path.
-updated_sample_period: The website and Space summarize one continuous four-hour BTCUSDT/ETHUSDT L2 pilot captured across 2026-08-13/14 UTC; the separate frozen trade-only M8 terminal remains historical evidence.
+updated_sample_period: The website and Space summarize one continuous four-hour BTCUSDT/ETHUSDT L2 pilot captured across 2026-08-13/14 UTC, plus a 22,462-trade Binance Spot public sample captured and verified on 2026-12-22 (14:00-14:15 UTC); the separate frozen trade-only M8 terminal remains historical evidence.
 data_sources:
   - Binance Spot public aggregate-trade endpoints and official archive metadata
   - Optional public live diff-depth and REST snapshots for locally captured L2 sessions
@@ -34,7 +34,7 @@ github_url: https://github.com/YangXiaoShawn/open-economic-quant/tree/main/Micro
 site_url: https://yangxiaoshawn.github.io/projects/microstructure/
 dataset_url: https://huggingface.co/datasets/ShawnChamberlain/open-economic-quant-research-data/tree/main/Microstructure
 space_url: https://huggingface.co/spaces/ShawnChamberlain/open-economic-quant-research-observatory
-last_updated: 2026-08-23
+last_updated: 2026-12-22
 limitations: The current result is one four-hour, nonconfirmatory deterministic market-order simulation. Its 144 counterfactual scenarios overlap and cannot be summed; adjacent pseudo-heldout phases are not prospectively untouched or cross-day replication. Drawdown is marked net equity from zero capital normalized by turnover, not account return. No live-trading, profitability, capacity, or significance claim is authorized.
 catalog:
   field: market-microstructure

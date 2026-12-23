@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30",
+  "generated_at": "2026-12-22",
   "projects": [
     {
       "title": "CasualLab",
@@ -13,7 +13,7 @@
       ],
       "project_type": "research-replication",
       "status": "public-live",
-      "last_updated": "2026-08-10",
+      "last_updated": "2026-12-22",
       "field": "causal",
       "accent": "teal",
       "tags": [
@@ -30,7 +30,7 @@
     {
       "title": "Equity Microstructure Factors in Crypto: Funding Rates and Positioning",
       "slug": "crypto-factors",
-      "summary": "Most factors do not travel. At the corrected 5 bp, low-price range (+1.52), retail on the reproduced series (+1.18), and funding (+1.16) stay positive; ideal reversal turns negative (\u22120.15). The locked June\u2013August post-publication composite is \u22126.5%; from 2026-06-19 to 2026-11-29 the frozen hedge is \u22127.88% (Sharpe \u22121.07).",
+      "summary": "Most factors do not travel. At the corrected 5 bp, low-price range (+1.52), retail on the reproduced series (+1.18), and funding (+1.16) stay positive; ideal reversal turns negative (\u22120.15). The locked June\u2013August post-publication composite is \u22126.5%; from 2026-06-19 to 2026-11-30 the frozen hedge is \u22127.72% (Sharpe \u22121.05), while in December 2026 (through 12-21/22) OKX funding L/S gained +11.46% MTD against BTC \u221224.54%.",
       "research_question": "Do equity microstructure factors travel to crypto?",
       "research_fields": [
         "Asset pricing",
@@ -39,7 +39,7 @@
       ],
       "project_type": "empirical-research",
       "status": "public-research-snapshot",
-      "last_updated": "2026-11-30",
+      "last_updated": "2026-12-22",
       "field": "crypto-derivatives",
       "accent": "teal",
       "tags": [
@@ -47,7 +47,7 @@
         "Factor Transfer",
         "Post-Publication Audit"
       ],
-      "metric": "105 coins \u00b7 panel through 2026-11-30",
+      "metric": "105 coins \u00b7 panel through 2026-12-22",
       "site_url": "https://yangxiaoshawn.github.io/projects/crypto-factors/",
       "github_url": "https://github.com/YangXiaoShawn/open-economic-quant/tree/main/CryptoFactors",
       "dataset_url": "https://huggingface.co/datasets/ShawnChamberlain/open-economic-quant-research-data/tree/main/CryptoFactors",
@@ -65,7 +65,7 @@
       ],
       "project_type": "empirical-research",
       "status": "public-live",
-      "last_updated": "2026-10-28",
+      "last_updated": "2026-12-22",
       "field": "emerging-markets",
       "accent": "blue",
       "tags": [
@@ -91,7 +91,7 @@
       ],
       "project_type": "research-replication",
       "status": "public-live",
-      "last_updated": "2026-08-10",
+      "last_updated": "2026-12-22",
       "field": "macro",
       "accent": "blue",
       "tags": [
@@ -117,7 +117,7 @@
       ],
       "project_type": "empirical-research-system",
       "status": "public-live",
-      "last_updated": "2026-08-23",
+      "last_updated": "2026-12-22",
       "field": "market-microstructure",
       "accent": "violet",
       "tags": [
@@ -143,7 +143,7 @@
       ],
       "project_type": "empirical-research",
       "status": "public-research-snapshot",
-      "last_updated": "2026-09-30",
+      "last_updated": "2026-12-22",
       "field": "prediction-markets",
       "accent": "amber",
       "tags": [
@@ -169,7 +169,7 @@
       ],
       "project_type": "empirical-research",
       "status": "public-live",
-      "last_updated": "2026-08-14",
+      "last_updated": "2026-12-22",
       "field": "housing",
       "accent": "amber",
       "tags": [
@@ -195,7 +195,7 @@
       ],
       "project_type": "empirical-research",
       "status": "public-live",
-      "last_updated": "2026-08-17",
+      "last_updated": "2026-12-22",
       "field": "trade",
       "accent": "green",
       "tags": [

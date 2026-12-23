@@ -13,7 +13,7 @@ authors:
   - Repository owner and maintainer
 original_source: RealEstate workspace project
 original_sample_period: Registered Freddie Mac cohorts from 2013Q1 through 2022Q4, with public aggregate outcomes through their documented source periods.
-updated_sample_period: The current public reports cover registered-data analyses completed on 2026-08-13; source-specific periods remain recorded in each artifact.
+updated_sample_period: The current public reports cover registered-data analyses completed on 2026-08-13, paired with Freddie Mac PMMS weekly rates refreshed through 2026-12-17 (2,908 weeks) and Berkson-vs-classical rate-dispersion prepayment audits.
 data_sources:
   - Freddie Mac Single-Family Loan-Level Dataset under registration and license; loan-level records are never redistributed
   - Freddie Mac Primary Mortgage Market Survey
@@ -35,7 +35,7 @@ github_url: https://github.com/YangXiaoShawn/open-economic-quant/tree/main/RealE
 site_url: https://yangxiaoshawn.github.io/projects/realestate/
 dataset_url: https://huggingface.co/datasets/ShawnChamberlain/open-economic-quant-research-data/tree/main/RealEstate
 space_url: https://huggingface.co/spaces/ShawnChamberlain/open-economic-quant-research-observatory
-last_updated: 2026-08-14
+last_updated: 2026-12-22
 limitations: The loan-level outcome is prepayment, not a home sale or household move. Registered loan-level records and loan-granular derivatives are not redistributed. Loan-level estimates are associations; market-level causal language is allowed only where pre-trends and placebos pass.
 catalog:
   field: housing

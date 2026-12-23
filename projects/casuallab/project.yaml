@@ -13,7 +13,7 @@ authors:
   - Repository owner and maintainer
 original_source: CasualLab workspace project
 original_sample_period: Not applicable; the public package uses synthetic and open examples.
-updated_sample_period: Updated when a documented public-data refresh is released.
+updated_sample_period: Published with the current checksummed public-data, known-truth validation, K-fold Empirical Bayes CATE shrinkage, and OD exposure-miswiring audit artifacts (2026-12-22).
 data_sources:
   - Public synthetic or open policy data configured per run
   - Repository fixtures and NYC sample data
@@ -31,7 +31,7 @@ github_url: https://github.com/YangXiaoShawn/open-economic-quant/tree/main/Casua
 site_url: https://yangxiaoshawn.github.io/projects/casuallab/
 dataset_url: https://huggingface.co/datasets/ShawnChamberlain/open-economic-quant-research-data/tree/main/CasualLab
 space_url: https://huggingface.co/spaces/ShawnChamberlain/open-economic-quant-research-observatory
-last_updated: 2026-08-10
+last_updated: 2026-12-22
 limitations: Numerical result comparisons are reported only when a source, sample, and validation record are available. Publication rights for new raw sources must be reviewed before release.
 catalog:
   field: causal

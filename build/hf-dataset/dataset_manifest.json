@@ -10,8 +10,8 @@
     "PolymarketFactors",
     "CryptoFactors"
   ],
-  "file_count": 917,
-  "size_bytes": 22331144,
+  "file_count": 974,
+  "size_bytes": 24608357,
   "excluded_parts": [
     ".DS_Store",
     ".git",
@@ -32,23 +32,7 @@
     },
     {
       "path": "CasualLab/AGENTS.md",
-      "size_bytes": 1619
-    },
-    {
-      "path": "CasualLab/LICENSE",
-      "size_bytes": 1066
-    },
-    {
-      "path": "CasualLab/Makefile",
-      "size_bytes": 2146
-    },
-    {
-      "path": "CasualLab/README.md",
-      "size_bytes": 13745
-    },
-    {
-      "path": "CasualLab/STATUS.md",
-      "size_bytes": 18185
+      "size_bytes": 1869
     },
     {
       "path": "CasualLab/configs/benchmark.yaml",
@@ -79,16 +63,16 @@
       "size_bytes": 1114
     },
     {
-      "path": "CasualLab/data/fixtures/README.md",
-      "size_bytes": 2527
-    },
-    {
       "path": "CasualLab/data/fixtures/chicago_tnp_2022-01-01_300.csv",
       "size_bytes": 70621
     },
     {
       "path": "CasualLab/data/fixtures/manifest.json",
       "size_bytes": 919
+    },
+    {
+      "path": "CasualLab/data/fixtures/README.md",
+      "size_bytes": 2527
     },
     {
       "path": "CasualLab/data/nyc_sample/clean/trips/source=nyc_hvfhv/service_year=2024/service_month=1/part-00000.parquet",
@@ -115,16 +99,12 @@
       "size_bytes": 16716
     },
     {
-      "path": "CasualLab/docs/PROJECT_PLAN.md",
-      "size_bytes": 7480
-    },
-    {
       "path": "CasualLab/docs/estimands.md",
       "size_bytes": 17343
     },
     {
-      "path": "CasualLab/fixtures/README.md",
-      "size_bytes": 2527
+      "path": "CasualLab/docs/PROJECT_PLAN.md",
+      "size_bytes": 7480
     },
     {
       "path": "CasualLab/fixtures/chicago_tnp_2022-01-01_300.csv",
@@ -133,6 +113,18 @@
     {
       "path": "CasualLab/fixtures/manifest.json",
       "size_bytes": 919
+    },
+    {
+      "path": "CasualLab/fixtures/README.md",
+      "size_bytes": 2527
+    },
+    {
+      "path": "CasualLab/LICENSE",
+      "size_bytes": 1066
+    },
+    {
+      "path": "CasualLab/Makefile",
+      "size_bytes": 2146
     },
     {
       "path": "CasualLab/nyc_sample/clean/trips/source=nyc_hvfhv/service_year=2024/service_month=1/part-00000.parquet",
@@ -168,11 +160,19 @@
     },
     {
       "path": "CasualLab/project.yaml",
-      "size_bytes": 1995
+      "size_bytes": 2005
     },
     {
       "path": "CasualLab/pyproject.toml",
       "size_bytes": 1416
+    },
+    {
+      "path": "CasualLab/README.md",
+      "size_bytes": 13745
+    },
+    {
+      "path": "CasualLab/reports/eb_shrinkage_and_exposure_audit.json",
+      "size_bytes": 3188
     },
     {
       "path": "CasualLab/reports/experiment_design_memo.md",
@@ -229,6 +229,10 @@
     {
       "path": "CasualLab/src/casuallab/designs.py",
       "size_bytes": 18982
+    },
+    {
+      "path": "CasualLab/src/casuallab/eb_policy_and_interference_audit.py",
+      "size_bytes": 13560
     },
     {
       "path": "CasualLab/src/casuallab/enrichments.py",
@@ -315,6 +319,10 @@
       "size_bytes": 28607
     },
     {
+      "path": "CasualLab/STATUS.md",
+      "size_bytes": 18185
+    },
+    {
       "path": "CasualLab/tests/test_analysis.py",
       "size_bytes": 1998
     },
@@ -341,6 +349,10 @@
     {
       "path": "CasualLab/tests/test_designs.py",
       "size_bytes": 5335
+    },
+    {
+      "path": "CasualLab/tests/test_eb_policy_and_interference_audit.py",
+      "size_bytes": 2760
     },
     {
       "path": "CasualLab/tests/test_enrichments.py",
@@ -440,23 +452,7 @@
     },
     {
       "path": "Macroeconomics/AGENTS.md",
-      "size_bytes": 3435
-    },
-    {
-      "path": "Macroeconomics/LICENSE",
-      "size_bytes": 1066
-    },
-    {
-      "path": "Macroeconomics/Makefile",
-      "size_bytes": 3191
-    },
-    {
-      "path": "Macroeconomics/README.md",
-      "size_bytes": 18186
-    },
-    {
-      "path": "Macroeconomics/STATUS.md",
-      "size_bytes": 24295
+      "size_bytes": 3685
     },
     {
       "path": "Macroeconomics/config/sample.toml",
@@ -471,16 +467,16 @@
       "size_bytes": 4891
     },
     {
-      "path": "Macroeconomics/data/fixtures/synthetic_payroll/README.md",
-      "size_bytes": 306
-    },
-    {
       "path": "Macroeconomics/data/fixtures/synthetic_payroll/manifest.json",
       "size_bytes": 625
     },
     {
       "path": "Macroeconomics/data/fixtures/synthetic_payroll/observation_vintages.parquet",
       "size_bytes": 120059
+    },
+    {
+      "path": "Macroeconomics/data/fixtures/synthetic_payroll/README.md",
+      "size_bytes": 306
     },
     {
       "path": "Macroeconomics/data/fixtures/synthetic_payroll/series_catalog.parquet",
@@ -511,10 +507,6 @@
       "size_bytes": 3810
     },
     {
-      "path": "Macroeconomics/fixtures/synthetic_payroll/README.md",
-      "size_bytes": 306
-    },
-    {
       "path": "Macroeconomics/fixtures/synthetic_payroll/manifest.json",
       "size_bytes": 625
     },
@@ -523,12 +515,24 @@
       "size_bytes": 120059
     },
     {
+      "path": "Macroeconomics/fixtures/synthetic_payroll/README.md",
+      "size_bytes": 306
+    },
+    {
       "path": "Macroeconomics/fixtures/synthetic_payroll/series_catalog.parquet",
       "size_bytes": 3751
     },
     {
       "path": "Macroeconomics/fixtures/synthetic_payroll/target_release_calendar.parquet",
       "size_bytes": 4982
+    },
+    {
+      "path": "Macroeconomics/LICENSE",
+      "size_bytes": 1066
+    },
+    {
+      "path": "Macroeconomics/Makefile",
+      "size_bytes": 3191
     },
     {
       "path": "Macroeconomics/portfolio/interview_story.md",
@@ -544,11 +548,15 @@
     },
     {
       "path": "Macroeconomics/project.yaml",
-      "size_bytes": 2082
+      "size_bytes": 2092
     },
     {
       "path": "Macroeconomics/pyproject.toml",
       "size_bytes": 1483
+    },
+    {
+      "path": "Macroeconomics/README.md",
+      "size_bytes": 18186
     },
     {
       "path": "Macroeconomics/reports/methodology_and_limitations.md",
@@ -569,6 +577,10 @@
     {
       "path": "Macroeconomics/reports/technical_report.md",
       "size_bytes": 7156
+    },
+    {
+      "path": "Macroeconomics/reports/treasury_2026_12_and_conformal_audit.json",
+      "size_bytes": 6593
     },
     {
       "path": "Macroeconomics/reports/vintage_leakage_study.md",
@@ -683,6 +695,10 @@
       "size_bytes": 18336
     },
     {
+      "path": "Macroeconomics/src/macro_nowcast/multihorizon_conformal_and_treasury.py",
+      "size_bytes": 14006
+    },
+    {
       "path": "Macroeconomics/src/macro_nowcast/multitarget_pipeline.py",
       "size_bytes": 47529
     },
@@ -733,6 +749,10 @@
     {
       "path": "Macroeconomics/src/macro_nowcast/treasury_rates_archive.py",
       "size_bytes": 21412
+    },
+    {
+      "path": "Macroeconomics/STATUS.md",
+      "size_bytes": 24295
     },
     {
       "path": "Macroeconomics/tests/test_adapters.py",
@@ -815,6 +835,10 @@
       "size_bytes": 3186
     },
     {
+      "path": "Macroeconomics/tests/test_multihorizon_conformal_and_treasury.py",
+      "size_bytes": 2053
+    },
+    {
       "path": "Macroeconomics/tests/test_multitarget_pipeline.py",
       "size_bytes": 8184
     },
@@ -868,23 +892,7 @@
     },
     {
       "path": "RealEstate/AGENTS.md",
-      "size_bytes": 6389
-    },
-    {
-      "path": "RealEstate/LICENSE",
-      "size_bytes": 1090
-    },
-    {
-      "path": "RealEstate/Makefile",
-      "size_bytes": 3961
-    },
-    {
-      "path": "RealEstate/README.md",
-      "size_bytes": 7683
-    },
-    {
-      "path": "RealEstate/STATUS.md",
-      "size_bytes": 16430
+      "size_bytes": 6639
     },
     {
       "path": "RealEstate/configs/full.yaml",
@@ -915,12 +923,12 @@
       "size_bytes": 17610
     },
     {
-      "path": "RealEstate/data/LICENSE_AND_REDISTRIBUTION.md",
-      "size_bytes": 6199
-    },
-    {
       "path": "RealEstate/data/fixtures/freddie/_dataset.manifest.json",
       "size_bytes": 3920
+    },
+    {
+      "path": "RealEstate/data/LICENSE_AND_REDISTRIBUTION.md",
+      "size_bytes": 6199
     },
     {
       "path": "RealEstate/data/reference/freddie_llds_layout.yaml",
@@ -940,11 +948,19 @@
     },
     {
       "path": "RealEstate/docs/PUBLICATION.md",
-      "size_bytes": 1620
+      "size_bytes": 1630
     },
     {
       "path": "RealEstate/docs/RESEARCH_DESIGN.md",
       "size_bytes": 12253
+    },
+    {
+      "path": "RealEstate/LICENSE",
+      "size_bytes": 1090
+    },
+    {
+      "path": "RealEstate/Makefile",
+      "size_bytes": 3961
     },
     {
       "path": "RealEstate/portfolio/interview_story.md",
@@ -964,11 +980,15 @@
     },
     {
       "path": "RealEstate/project.yaml",
-      "size_bytes": 2941
+      "size_bytes": 2951
     },
     {
       "path": "RealEstate/pyproject.toml",
       "size_bytes": 3843
+    },
+    {
+      "path": "RealEstate/README.md",
+      "size_bytes": 7693
     },
     {
       "path": "RealEstate/reports/.lockin_profile.json",
@@ -1001,6 +1021,10 @@
     {
       "path": "RealEstate/reports/methodology_and_limitations.md",
       "size_bytes": 13636
+    },
+    {
+      "path": "RealEstate/reports/pmms_dec2026_and_dispersion_audit.json",
+      "size_bytes": 5962
     },
     {
       "path": "RealEstate/reports/policy_counterfactuals.md",
@@ -1143,6 +1167,10 @@
       "size_bytes": 4437
     },
     {
+      "path": "RealEstate/src/lockin/rate_dispersion_and_pmms_update.py",
+      "size_bytes": 9373
+    },
+    {
       "path": "RealEstate/src/lockin/rates.py",
       "size_bytes": 7531
     },
@@ -1201,6 +1229,10 @@
     {
       "path": "RealEstate/src/lockin/validate.py",
       "size_bytes": 8293
+    },
+    {
+      "path": "RealEstate/STATUS.md",
+      "size_bytes": 16430
     },
     {
       "path": "RealEstate/tests/__init__.py",
@@ -1263,6 +1295,10 @@
       "size_bytes": 7500
     },
     {
+      "path": "RealEstate/tests/test_rate_dispersion_and_pmms_update.py",
+      "size_bytes": 2206
+    },
+    {
       "path": "RealEstate/tests/test_teleworkable.py",
       "size_bytes": 3101
     },
@@ -1280,23 +1316,7 @@
     },
     {
       "path": "TariffIncidence/AGENTS.md",
-      "size_bytes": 4737
-    },
-    {
-      "path": "TariffIncidence/LICENSE",
-      "size_bytes": 1066
-    },
-    {
-      "path": "TariffIncidence/Makefile",
-      "size_bytes": 3514
-    },
-    {
-      "path": "TariffIncidence/README.md",
-      "size_bytes": 14205
-    },
-    {
-      "path": "TariffIncidence/STATUS.md",
-      "size_bytes": 35260
+      "size_bytes": 4987
     },
     {
       "path": "TariffIncidence/config/episodes/us_section301_china.yaml",
@@ -1383,6 +1403,10 @@
       "size_bytes": 507
     },
     {
+      "path": "TariffIncidence/data/results/honest_pretrend_and_two_tier_bounds.json",
+      "size_bytes": 18576
+    },
+    {
       "path": "TariffIncidence/data/results/identification_checks.json",
       "size_bytes": 32989
     },
@@ -1447,6 +1471,14 @@
       "size_bytes": 7712
     },
     {
+      "path": "TariffIncidence/LICENSE",
+      "size_bytes": 1066
+    },
+    {
+      "path": "TariffIncidence/Makefile",
+      "size_bytes": 3514
+    },
+    {
       "path": "TariffIncidence/portfolio/interview_story.md",
       "size_bytes": 5822
     },
@@ -1464,11 +1496,15 @@
     },
     {
       "path": "TariffIncidence/project.yaml",
-      "size_bytes": 2818
+      "size_bytes": 2827
     },
     {
       "path": "TariffIncidence/pyproject.toml",
       "size_bytes": 2473
+    },
+    {
+      "path": "TariffIncidence/README.md",
+      "size_bytes": 14214
     },
     {
       "path": "TariffIncidence/reports/executive_trade_policy_memo.md",
@@ -1643,6 +1679,10 @@
       "size_bytes": 15306
     },
     {
+      "path": "TariffIncidence/src/tariff_incidence/econ/honest_pretrend_and_armington_bounds.py",
+      "size_bytes": 12103
+    },
+    {
       "path": "TariffIncidence/src/tariff_incidence/io_exposure/__init__.py",
       "size_bytes": 0
     },
@@ -1719,6 +1759,10 @@
       "size_bytes": 11725
     },
     {
+      "path": "TariffIncidence/STATUS.md",
+      "size_bytes": 35260
+    },
+    {
       "path": "TariffIncidence/tests/__init__.py",
       "size_bytes": 0
     },
@@ -1749,6 +1793,10 @@
     {
       "path": "TariffIncidence/tests/test_exclusions.py",
       "size_bytes": 5819
+    },
+    {
+      "path": "TariffIncidence/tests/test_honest_pretrend_and_armington_bounds.py",
+      "size_bytes": 3089
     },
     {
       "path": "TariffIncidence/tests/test_panel_and_quality.py",
@@ -1784,23 +1832,7 @@
     },
     {
       "path": "Microstructure/AGENTS.md",
-      "size_bytes": 2834
-    },
-    {
-      "path": "Microstructure/LICENSE",
-      "size_bytes": 1088
-    },
-    {
-      "path": "Microstructure/Makefile",
-      "size_bytes": 16917
-    },
-    {
-      "path": "Microstructure/README.md",
-      "size_bytes": 29281
-    },
-    {
-      "path": "Microstructure/STATUS.md",
-      "size_bytes": 10873
+      "size_bytes": 3084
     },
     {
       "path": "Microstructure/configs/exploratory_aggtrades_2026-08-05_08.toml",
@@ -1821,6 +1853,10 @@
     {
       "path": "Microstructure/configs/public_sample.toml",
       "size_bytes": 1389
+    },
+    {
+      "path": "Microstructure/configs/public_sample_2026_12_22.toml",
+      "size_bytes": 1423
     },
     {
       "path": "Microstructure/configs/smoke.toml",
@@ -1883,16 +1919,24 @@
       "size_bytes": 10566
     },
     {
-      "path": "Microstructure/docs/PUBLICATION.md",
-      "size_bytes": 2133
-    },
-    {
       "path": "Microstructure/docs/PUBLIC_TRADE_PROTOCOL.md",
       "size_bytes": 4809
     },
     {
+      "path": "Microstructure/docs/PUBLICATION.md",
+      "size_bytes": 2143
+    },
+    {
       "path": "Microstructure/docs/RESEARCH_PROTOCOL.md",
       "size_bytes": 6950
+    },
+    {
+      "path": "Microstructure/LICENSE",
+      "size_bytes": 1088
+    },
+    {
+      "path": "Microstructure/Makefile",
+      "size_bytes": 16917
     },
     {
       "path": "Microstructure/portfolio/interview_story.md",
@@ -1908,11 +1952,15 @@
     },
     {
       "path": "Microstructure/project.yaml",
-      "size_bytes": 3593
+      "size_bytes": 3603
     },
     {
       "path": "Microstructure/pyproject.toml",
       "size_bytes": 1709
+    },
+    {
+      "path": "Microstructure/README.md",
+      "size_bytes": 29291
     },
     {
       "path": "Microstructure/reports/executive_memo.md",
@@ -1935,6 +1983,10 @@
       "size_bytes": 634
     },
     {
+      "path": "Microstructure/reports/public_sample_2026_12_22.json",
+      "size_bytes": 10169
+    },
+    {
       "path": "Microstructure/reports/technical_report.md",
       "size_bytes": 3797
     },
@@ -1944,7 +1996,7 @@
     },
     {
       "path": "Microstructure/src/microstructure/cli.py",
-      "size_bytes": 79687
+      "size_bytes": 79735
     },
     {
       "path": "Microstructure/src/microstructure/config.py",
@@ -1956,11 +2008,11 @@
     },
     {
       "path": "Microstructure/src/microstructure/data/binance.py",
-      "size_bytes": 51595
+      "size_bytes": 51634
     },
     {
       "path": "Microstructure/src/microstructure/data/binance_archive.py",
-      "size_bytes": 56897
+      "size_bytes": 56936
     },
     {
       "path": "Microstructure/src/microstructure/data/book.py",
@@ -2024,7 +2076,7 @@
     },
     {
       "path": "Microstructure/src/microstructure/m8_l2_capture.py",
-      "size_bytes": 137429
+      "size_bytes": 138395
     },
     {
       "path": "Microstructure/src/microstructure/m8_l2_config.py",
@@ -2060,7 +2112,7 @@
     },
     {
       "path": "Microstructure/src/microstructure/provenance.py",
-      "size_bytes": 13091
+      "size_bytes": 13153
     },
     {
       "path": "Microstructure/src/microstructure/public_data.py",
@@ -2080,11 +2132,11 @@
     },
     {
       "path": "Microstructure/src/microstructure/reporting/bundle.py",
-      "size_bytes": 19281
+      "size_bytes": 19329
     },
     {
       "path": "Microstructure/src/microstructure/reporting/l2.py",
-      "size_bytes": 15443
+      "size_bytes": 15491
     },
     {
       "path": "Microstructure/src/microstructure/reporting/render.py",
@@ -2137,6 +2189,10 @@
     {
       "path": "Microstructure/src/microstructure/research/trade_only.py",
       "size_bytes": 15021
+    },
+    {
+      "path": "Microstructure/STATUS.md",
+      "size_bytes": 17990
     },
     {
       "path": "Microstructure/tests/test_analysis.py",
@@ -2232,7 +2288,7 @@
     },
     {
       "path": "Microstructure/tests/test_m8_l2_capture.py",
-      "size_bytes": 66673
+      "size_bytes": 68708
     },
     {
       "path": "Microstructure/tests/test_m8_l2_config.py",
@@ -2328,23 +2384,7 @@
     },
     {
       "path": "EMFactorTiming/AGENTS.md",
-      "size_bytes": 2257
-    },
-    {
-      "path": "EMFactorTiming/LICENSE",
-      "size_bytes": 1066
-    },
-    {
-      "path": "EMFactorTiming/Makefile",
-      "size_bytes": 2293
-    },
-    {
-      "path": "EMFactorTiming/README.md",
-      "size_bytes": 12756
-    },
-    {
-      "path": "EMFactorTiming/STATUS.md",
-      "size_bytes": 2486
+      "size_bytes": 2507
     },
     {
       "path": "EMFactorTiming/config/market_history.yaml",
@@ -2365,6 +2405,14 @@
     {
       "path": "EMFactorTiming/docs/METHODOLOGY.md",
       "size_bytes": 987
+    },
+    {
+      "path": "EMFactorTiming/LICENSE",
+      "size_bytes": 1066
+    },
+    {
+      "path": "EMFactorTiming/Makefile",
+      "size_bytes": 2518
     },
     {
       "path": "EMFactorTiming/paper/draft.pdf",
@@ -2432,23 +2480,19 @@
     },
     {
       "path": "EMFactorTiming/project.yaml",
-      "size_bytes": 3186
+      "size_bytes": 3412
     },
     {
       "path": "EMFactorTiming/pyproject.toml",
       "size_bytes": 1073
     },
     {
-      "path": "EMFactorTiming/reports/LIVE_READINESS_AUDIT_2026-10.md",
-      "size_bytes": 6819
-    },
-    {
-      "path": "EMFactorTiming/reports/UPDATE_2026-10.md",
-      "size_bytes": 9752
+      "path": "EMFactorTiming/README.md",
+      "size_bytes": 14399
     },
     {
       "path": "EMFactorTiming/reports/failed_hypotheses.md",
-      "size_bytes": 2971
+      "size_bytes": 3489
     },
     {
       "path": "EMFactorTiming/reports/jkp_em/coverage.csv",
@@ -2459,8 +2503,20 @@
       "size_bytes": 93871
     },
     {
+      "path": "EMFactorTiming/reports/jkp_em/eb_and_long_only_rebuilt.csv",
+      "size_bytes": 2107
+    },
+    {
       "path": "EMFactorTiming/reports/jkp_em/eb_and_long_only_summary.csv",
       "size_bytes": 1447
+    },
+    {
+      "path": "EMFactorTiming/reports/jkp_em/eb_summary_max_abs_diff.csv",
+      "size_bytes": 174
+    },
+    {
+      "path": "EMFactorTiming/reports/jkp_em/eb_summary_reproduction.csv",
+      "size_bytes": 11739
     },
     {
       "path": "EMFactorTiming/reports/jkp_em/forecast_slopes.csv",
@@ -2493,6 +2549,14 @@
     {
       "path": "EMFactorTiming/reports/jkp_em/transfer_by_country_enet.csv",
       "size_bytes": 2194
+    },
+    {
+      "path": "EMFactorTiming/reports/jkp_em/walk_forward_monthly.csv",
+      "size_bytes": 88051
+    },
+    {
+      "path": "EMFactorTiming/reports/jkp_em/walk_forward_summary.csv",
+      "size_bytes": 3180
     },
     {
       "path": "EMFactorTiming/reports/jkp_em_ew/coverage.csv",
@@ -2815,6 +2879,18 @@
       "size_bytes": 3405
     },
     {
+      "path": "EMFactorTiming/reports/live_readiness_2026_12/em_countries_day_by_day_2026_12_21.csv",
+      "size_bytes": 1784
+    },
+    {
+      "path": "EMFactorTiming/reports/live_readiness_2026_12/em_day_by_day_comparison_2026_12_21.csv",
+      "size_bytes": 1448
+    },
+    {
+      "path": "EMFactorTiming/reports/LIVE_READINESS_AUDIT_2026-10.md",
+      "size_bytes": 6819
+    },
+    {
       "path": "EMFactorTiming/reports/post_2025_oos_2026_10/direct_factor_etf_daily_2026.csv",
       "size_bytes": 374
     },
@@ -2833,6 +2909,26 @@
     {
       "path": "EMFactorTiming/reports/post_2025_oos_2026_10/r2_oos_2026.csv",
       "size_bytes": 1906
+    },
+    {
+      "path": "EMFactorTiming/reports/post_2025_oos_2026_12/direct_factor_etf_daily_2026_12.csv",
+      "size_bytes": 1109
+    },
+    {
+      "path": "EMFactorTiming/reports/post_2025_oos_2026_12/em_countries_2026_12.csv",
+      "size_bytes": 1784
+    },
+    {
+      "path": "EMFactorTiming/reports/post_2025_oos_2026_12/etf_timing_monthly_2026_12.csv",
+      "size_bytes": 3146
+    },
+    {
+      "path": "EMFactorTiming/reports/post_2025_oos_2026_12/etf_timing_portfolios_2026_12.csv",
+      "size_bytes": 504
+    },
+    {
+      "path": "EMFactorTiming/reports/post_2025_oos_2026_12/monthly_factor_matrix_2026_12_pct.csv",
+      "size_bytes": 1110
     },
     {
       "path": "EMFactorTiming/reports/robustness/breakeven.csv",
@@ -2881,6 +2977,10 @@
     {
       "path": "EMFactorTiming/reports/synthetic_demo/summary.md",
       "size_bytes": 2732
+    },
+    {
+      "path": "EMFactorTiming/reports/UPDATE_2026-10.md",
+      "size_bytes": 9752
     },
     {
       "path": "EMFactorTiming/reports/validation/size_power.csv",
@@ -2947,8 +3047,20 @@
       "size_bytes": 5985
     },
     {
+      "path": "EMFactorTiming/src/emft/rebuild_summary.py",
+      "size_bytes": 30052
+    },
+    {
       "path": "EMFactorTiming/src/emft/report.py",
       "size_bytes": 5303
+    },
+    {
+      "path": "EMFactorTiming/src/emft/update_2026_etf_oos.py",
+      "size_bytes": 15615
+    },
+    {
+      "path": "EMFactorTiming/STATUS.md",
+      "size_bytes": 8257
     },
     {
       "path": "EMFactorTiming/tests/test_loader.py",
@@ -2971,6 +3083,14 @@
       "size_bytes": 2149
     },
     {
+      "path": "EMFactorTiming/tests/test_update_2026_etf_oos.py",
+      "size_bytes": 1586
+    },
+    {
+      "path": "EMFactorTiming/tests/test_walk_forward_summary.py",
+      "size_bytes": 6574
+    },
+    {
       "path": "PolymarketFactors/.env.example",
       "size_bytes": 289
     },
@@ -2984,7 +3104,23 @@
     },
     {
       "path": "PolymarketFactors/AGENTS.md",
-      "size_bytes": 516
+      "size_bytes": 766
+    },
+    {
+      "path": "PolymarketFactors/data/DATA_ACCESS.md",
+      "size_bytes": 610
+    },
+    {
+      "path": "PolymarketFactors/data/fixtures/real_polymarket_panel.csv",
+      "size_bytes": 229669
+    },
+    {
+      "path": "PolymarketFactors/data/fixtures/sample_markets.csv",
+      "size_bytes": 7114
+    },
+    {
+      "path": "PolymarketFactors/docs/METHODOLOGY.md",
+      "size_bytes": 963
     },
     {
       "path": "PolymarketFactors/LICENSE",
@@ -2993,30 +3129,6 @@
     {
       "path": "PolymarketFactors/Makefile",
       "size_bytes": 423
-    },
-    {
-      "path": "PolymarketFactors/README.md",
-      "size_bytes": 8935
-    },
-    {
-      "path": "PolymarketFactors/STATUS.md",
-      "size_bytes": 1029
-    },
-    {
-      "path": "PolymarketFactors/data/DATA_ACCESS.md",
-      "size_bytes": 610
-    },
-    {
-      "path": "PolymarketFactors/data/fixtures/real_polymarket_panel.csv",
-      "size_bytes": 231480
-    },
-    {
-      "path": "PolymarketFactors/data/fixtures/sample_markets.csv",
-      "size_bytes": 7195
-    },
-    {
-      "path": "PolymarketFactors/docs/METHODOLOGY.md",
-      "size_bytes": 963
     },
     {
       "path": "PolymarketFactors/portfolio/interview_story.md",
@@ -3032,23 +3144,15 @@
     },
     {
       "path": "PolymarketFactors/project.yaml",
-      "size_bytes": 2777
+      "size_bytes": 2786
     },
     {
       "path": "PolymarketFactors/pyproject.toml",
       "size_bytes": 1292
     },
     {
-      "path": "PolymarketFactors/reports/README_app.md",
-      "size_bytes": 1771
-    },
-    {
-      "path": "PolymarketFactors/reports/REPORT.md",
-      "size_bytes": 10381
-    },
-    {
-      "path": "PolymarketFactors/reports/REPORT_EN.md",
-      "size_bytes": 11883
+      "path": "PolymarketFactors/README.md",
+      "size_bytes": 8935
     },
     {
       "path": "PolymarketFactors/reports/artifact_funnel.csv",
@@ -3063,8 +3167,32 @@
       "size_bytes": 617
     },
     {
+      "path": "PolymarketFactors/reports/live_clob_2026_12/live_clob_factor_ic_2026_12_22.csv",
+      "size_bytes": 459
+    },
+    {
+      "path": "PolymarketFactors/reports/live_clob_2026_12/live_panel_manifest_2026_12_22.json",
+      "size_bytes": 516
+    },
+    {
+      "path": "PolymarketFactors/reports/live_clob_2026_12/live_walkforward_capacity_2026_12_22.csv",
+      "size_bytes": 366
+    },
+    {
+      "path": "PolymarketFactors/reports/README_app.md",
+      "size_bytes": 1771
+    },
+    {
       "path": "PolymarketFactors/reports/real_clob_factor_ic.csv",
       "size_bytes": 990
+    },
+    {
+      "path": "PolymarketFactors/reports/REPORT.md",
+      "size_bytes": 10381
+    },
+    {
+      "path": "PolymarketFactors/reports/REPORT_EN.md",
+      "size_bytes": 11883
     },
     {
       "path": "PolymarketFactors/reports/report_figs/fig1_artifact_funnel.png",
@@ -3152,7 +3280,7 @@
     },
     {
       "path": "PolymarketFactors/src/polymarket_factors/data_fetcher.py",
-      "size_bytes": 17048
+      "size_bytes": 17337
     },
     {
       "path": "PolymarketFactors/src/polymarket_factors/db.py",
@@ -3239,6 +3367,10 @@
       "size_bytes": 9153
     },
     {
+      "path": "PolymarketFactors/src/polymarket_factors/update_live_clob_panel.py",
+      "size_bytes": 17128
+    },
+    {
       "path": "PolymarketFactors/src/polymarket_factors/verify_db.py",
       "size_bytes": 1057
     },
@@ -3263,6 +3395,10 @@
       "size_bytes": 31980
     },
     {
+      "path": "PolymarketFactors/STATUS.md",
+      "size_bytes": 1029
+    },
+    {
       "path": "PolymarketFactors/tests/test_cache_fingerprint.py",
       "size_bytes": 1820
     },
@@ -3283,6 +3419,10 @@
       "size_bytes": 4201
     },
     {
+      "path": "PolymarketFactors/tests/test_update_live_clob_panel.py",
+      "size_bytes": 1660
+    },
+    {
       "path": "CryptoFactors/.github/workflows/ci.yml",
       "size_bytes": 947
     },
@@ -3292,27 +3432,7 @@
     },
     {
       "path": "CryptoFactors/AGENTS.md",
-      "size_bytes": 308
-    },
-    {
-      "path": "CryptoFactors/LICENSE",
-      "size_bytes": 1066
-    },
-    {
-      "path": "CryptoFactors/Makefile",
-      "size_bytes": 446
-    },
-    {
-      "path": "CryptoFactors/README.md",
-      "size_bytes": 13994
-    },
-    {
-      "path": "CryptoFactors/README_zh.md",
-      "size_bytes": 27047
-    },
-    {
-      "path": "CryptoFactors/STATUS.md",
-      "size_bytes": 1547
+      "size_bytes": 558
     },
     {
       "path": "CryptoFactors/dashboard/dashboard.html",
@@ -3320,11 +3440,11 @@
     },
     {
       "path": "CryptoFactors/data/DATA_ACCESS.md",
-      "size_bytes": 535
+      "size_bytes": 808
     },
     {
       "path": "CryptoFactors/data/fixtures/sample_perp_panel.csv",
-      "size_bytes": 6951
+      "size_bytes": 6850
     },
     {
       "path": "CryptoFactors/data/results/crypto_latest_2026_10_meta.json",
@@ -3332,15 +3452,15 @@
     },
     {
       "path": "CryptoFactors/data/results/equity_binance.csv",
-      "size_bytes": 488473
+      "size_bytes": 477555
     },
     {
       "path": "CryptoFactors/data/results/equity_curves.csv",
-      "size_bytes": 57355
+      "size_bytes": 56045
     },
     {
       "path": "CryptoFactors/data/results/equity_perp.csv",
-      "size_bytes": 132872
+      "size_bytes": 132085
     },
     {
       "path": "CryptoFactors/data/results/equity_perp_2026-10.csv",
@@ -3348,15 +3468,15 @@
     },
     {
       "path": "CryptoFactors/data/results/equity_portfolio.csv",
-      "size_bytes": 62591
+      "size_bytes": 61871
     },
     {
       "path": "CryptoFactors/data/results/funding_proxy_validation.csv",
-      "size_bytes": 219486
+      "size_bytes": 216492
     },
     {
       "path": "CryptoFactors/data/results/funding_timing.csv",
-      "size_bytes": 75471
+      "size_bytes": 74742
     },
     {
       "path": "CryptoFactors/data/results/report_postpub.csv",
@@ -3376,19 +3496,27 @@
     },
     {
       "path": "CryptoFactors/data/results/report_update.csv",
-      "size_bytes": 13970
+      "size_bytes": 13935
     },
     {
       "path": "CryptoFactors/data/results/report_windows.csv",
-      "size_bytes": 12814
+      "size_bytes": 12779
     },
     {
       "path": "CryptoFactors/docs/METHODOLOGY.md",
       "size_bytes": 1244
     },
     {
+      "path": "CryptoFactors/LICENSE",
+      "size_bytes": 1066
+    },
+    {
+      "path": "CryptoFactors/Makefile",
+      "size_bytes": 1624
+    },
+    {
       "path": "CryptoFactors/portfolio/interview_story.md",
-      "size_bytes": 831
+      "size_bytes": 1164
     },
     {
       "path": "CryptoFactors/portfolio/resume_bullets.md",
@@ -3396,39 +3524,79 @@
     },
     {
       "path": "CryptoFactors/portfolio/ten_minute_presentation_outline.md",
-      "size_bytes": 496
+      "size_bytes": 641
     },
     {
       "path": "CryptoFactors/project.yaml",
-      "size_bytes": 3213
+      "size_bytes": 3992
     },
     {
       "path": "CryptoFactors/pyproject.toml",
-      "size_bytes": 1146
+      "size_bytes": 1309
     },
     {
-      "path": "CryptoFactors/reports/LIVE_READINESS_AUDIT_2026-10.md",
-      "size_bytes": 6492
+      "path": "CryptoFactors/README.md",
+      "size_bytes": 18610
     },
     {
-      "path": "CryptoFactors/reports/REPORT.md",
-      "size_bytes": 8276
+      "path": "CryptoFactors/README_zh.md",
+      "size_bytes": 29604
     },
     {
-      "path": "CryptoFactors/reports/UPDATE_2026-07.md",
-      "size_bytes": 10041
+      "path": "CryptoFactors/reports/corrected_cost/december_2026_mtd_corrected.csv",
+      "size_bytes": 2084
     },
     {
-      "path": "CryptoFactors/reports/UPDATE_2026-08.md",
-      "size_bytes": 5777
+      "path": "CryptoFactors/reports/corrected_cost/equity_postpub_corrected.png",
+      "size_bytes": 111467
     },
     {
-      "path": "CryptoFactors/reports/UPDATE_2026-09.md",
-      "size_bytes": 8964
+      "path": "CryptoFactors/reports/corrected_cost/factor_transfer_corrected.csv",
+      "size_bytes": 3256
     },
     {
-      "path": "CryptoFactors/reports/UPDATE_2026-10.md",
-      "size_bytes": 10659
+      "path": "CryptoFactors/reports/corrected_cost/funding_accrual_corrected.csv",
+      "size_bytes": 1718
+    },
+    {
+      "path": "CryptoFactors/reports/corrected_cost/okx_replication_corrected.csv",
+      "size_bytes": 1324
+    },
+    {
+      "path": "CryptoFactors/reports/corrected_cost/overlay_corrected.csv",
+      "size_bytes": 2929
+    },
+    {
+      "path": "CryptoFactors/reports/corrected_cost/panel_manifest.json",
+      "size_bytes": 1699579
+    },
+    {
+      "path": "CryptoFactors/reports/corrected_cost/param_sweep_corrected.csv",
+      "size_bytes": 2777
+    },
+    {
+      "path": "CryptoFactors/reports/corrected_cost/pool_breadth_corrected.csv",
+      "size_bytes": 751
+    },
+    {
+      "path": "CryptoFactors/reports/corrected_cost/postpub_monthly_corrected.csv",
+      "size_bytes": 13993
+    },
+    {
+      "path": "CryptoFactors/reports/corrected_cost/postpub_segment.csv",
+      "size_bytes": 367
+    },
+    {
+      "path": "CryptoFactors/reports/corrected_cost/postpub_windows_corrected.csv",
+      "size_bytes": 12982
+    },
+    {
+      "path": "CryptoFactors/reports/corrected_cost/README.md",
+      "size_bytes": 3590
+    },
+    {
+      "path": "CryptoFactors/reports/corrected_cost/weekly_basket_corrected.csv",
+      "size_bytes": 1597
     },
     {
       "path": "CryptoFactors/reports/factor_transfer_summary.csv",
@@ -3527,6 +3695,14 @@
       "size_bytes": 1694
     },
     {
+      "path": "CryptoFactors/reports/live_readiness_2026_12/crypto_day_by_day_comparison_2026_12_22.csv",
+      "size_bytes": 2258
+    },
+    {
+      "path": "CryptoFactors/reports/LIVE_READINESS_AUDIT_2026-10.md",
+      "size_bytes": 6492
+    },
+    {
       "path": "CryptoFactors/reports/postpub_composite_summary.csv",
       "size_bytes": 749
     },
@@ -3537,6 +3713,26 @@
     {
       "path": "CryptoFactors/reports/regime_conditioned_composite_summary.csv",
       "size_bytes": 628
+    },
+    {
+      "path": "CryptoFactors/reports/REPORT.md",
+      "size_bytes": 9868
+    },
+    {
+      "path": "CryptoFactors/reports/UPDATE_2026-07.md",
+      "size_bytes": 10254
+    },
+    {
+      "path": "CryptoFactors/reports/UPDATE_2026-08.md",
+      "size_bytes": 5990
+    },
+    {
+      "path": "CryptoFactors/reports/UPDATE_2026-09.md",
+      "size_bytes": 9177
+    },
+    {
+      "path": "CryptoFactors/reports/UPDATE_2026-10.md",
+      "size_bytes": 10872
     },
     {
       "path": "CryptoFactors/src/crypto_factors/__init__.py",
@@ -3579,8 +3775,16 @@
       "size_bytes": 3592
     },
     {
+      "path": "CryptoFactors/src/crypto_factors/december_2026_update_summary.py",
+      "size_bytes": 6614
+    },
+    {
       "path": "CryptoFactors/src/crypto_factors/deploy_spot.py",
       "size_bytes": 4722
+    },
+    {
+      "path": "CryptoFactors/src/crypto_factors/extend_panel.py",
+      "size_bytes": 30168
     },
     {
       "path": "CryptoFactors/src/crypto_factors/factor_library.py",
@@ -3628,7 +3832,7 @@
     },
     {
       "path": "CryptoFactors/src/crypto_factors/oos_okx.py",
-      "size_bytes": 5155
+      "size_bytes": 5164
     },
     {
       "path": "CryptoFactors/src/crypto_factors/oos_validate.py",
@@ -3663,6 +3867,14 @@
       "size_bytes": 6743
     },
     {
+      "path": "CryptoFactors/src/crypto_factors/rerun_corrected_costs.py",
+      "size_bytes": 12393
+    },
+    {
+      "path": "CryptoFactors/src/crypto_factors/rerun_corrected_extensions.py",
+      "size_bytes": 28986
+    },
+    {
       "path": "CryptoFactors/src/crypto_factors/smart_money_factor.py",
       "size_bytes": 4494
     },
@@ -3675,8 +3887,24 @@
       "size_bytes": 22336
     },
     {
+      "path": "CryptoFactors/STATUS.md",
+      "size_bytes": 14705
+    },
+    {
+      "path": "CryptoFactors/tests/test_corrected_cost_rerun.py",
+      "size_bytes": 4044
+    },
+    {
+      "path": "CryptoFactors/tests/test_corrected_extensions.py",
+      "size_bytes": 8236
+    },
+    {
       "path": "CryptoFactors/tests/test_cost_accounting.py",
       "size_bytes": 4457
+    },
+    {
+      "path": "CryptoFactors/tests/test_extend_panel.py",
+      "size_bytes": 3632
     },
     {
       "path": "CryptoFactors/tests/test_factor_fixtures.py",

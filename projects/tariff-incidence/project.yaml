@@ -13,7 +13,7 @@ authors:
   - Repository owner and maintainer
 original_source: Tariff Incidence workspace project
 original_sample_period: 2017-01 through 2020-02, covering all four Section 301 actions in the research window.
-updated_sample_period: Official U.S. Census HS10 by country by month panel through 2020-02, as documented by the current run stamps.
+updated_sample_period: Official U.S. Census HS10 by country by month panel through 2020-02, augmented on 2026-12-22 with Rambachan-Roth relative-magnitudes pre-trend breakdown frontiers and two-tier Armington domestic-share partial-identification bounds.
 data_sources:
   - U.S. Census Bureau international trade API
   - U.S. Federal Register and USTR Section 301 notices
@@ -35,7 +35,7 @@ github_url: https://github.com/YangXiaoShawn/open-economic-quant/tree/main/Tarif
 site_url: https://yangxiaoshawn.github.io/projects/tariff-incidence/
 dataset_url: https://huggingface.co/datasets/ShawnChamberlain/open-economic-quant-research-data/tree/main/TariffIncidence
 space_url: https://huggingface.co/spaces/ShawnChamberlain/open-economic-quant-research-observatory
-last_updated: 2026-08-17
+last_updated: 2026-12-22
 limitations: Quantity estimates fail the date placebo and require a qualified reading; product exclusions are intention-to-treat because exclusion grants are finer than published import statistics; the structural model covers foreign sourcing only and produces no welfare estimate.
 catalog:
   field: trade

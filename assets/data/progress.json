@@ -1763,30 +1763,30 @@
           },
           {
             "detail": {
-              "en": "Post-publication out of sample, 2026-06-19 to 2026-11-29",
-              "zh": "发表后样本外，2026-06-19 至 2026-11-29"
+              "en": "Post-publication out of sample, 2026-06-19 to 2026-11-30",
+              "zh": "发表后样本外，2026-06-19 至 2026-11-30"
             },
             "label": {
               "en": "Annualized return",
               "zh": "年化收益"
             },
-            "value": "-16.7%"
+            "value": "-16.28%"
           },
           {
             "detail": {
-              "en": "Post-publication out of sample, 2026-06-19 to 2026-11-29",
-              "zh": "发表后样本外，2026-06-19 至 2026-11-29"
+              "en": "Post-publication out of sample, 2026-06-19 to 2026-11-30",
+              "zh": "发表后样本外，2026-06-19 至 2026-11-30"
             },
             "label": {
               "en": "Sharpe ratio",
               "zh": "夏普比率"
             },
-            "value": "-1.0703"
+            "value": "-1.0462"
           },
           {
             "detail": {
-              "en": "Post-publication out of sample, 2026-06-19 to 2026-11-29",
-              "zh": "发表后样本外，2026-06-19 至 2026-11-29"
+              "en": "Post-publication out of sample, 2026-06-19 to 2026-11-30",
+              "zh": "发表后样本外，2026-06-19 至 2026-11-30"
             },
             "label": {
               "en": "Maximum drawdown",
@@ -1815,14 +1815,14 @@
           "en": "Public counts and stage for this project.",
           "zh": "该项目公开的计数与阶段。"
         },
-        "updated": "2026-10-28"
+        "updated": "2026-12-22"
       }
     ],
     "summary": {
       "en": "Empirical studies and working papers published on this site.",
       "zh": "本站公开的实证研究与工作论文。"
     },
-    "updated": "2026-12-16"
+    "updated": "2026-12-22"
   },
   "research_bank": {
     "metrics": [
