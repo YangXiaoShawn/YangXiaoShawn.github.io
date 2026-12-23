@@ -13,7 +13,7 @@ authors:
   - Repository owner and maintainer
 original_source: PolymarketFactors workspace project
 original_sample_period: 2024-09-01 through 2026-03-28 (4,000 markets x 574 days, including resolved markets).
-updated_sample_period: Factor signs set on 2024-10 to 2025-06; out-of-sample evaluation across 54 five-day periods from 2025-06-28 through 2026-03-20.
+updated_sample_period: Factor signs set on 2024-10 to 2025-06; out-of-sample evaluation across 54 five-day periods from 2025-06-28 through 2026-03-20, plus a refreshed 365-market Data API v2 live CLOB panel (98 five-day periods, 5,198 observations) through 2026-12-22.
 data_sources:
   - Polymarket Users dataset (Akey, Gregoire, Harvie, and Martineau 2026, CC BY 4.0)
   - Polymarket-v1 on-chain OrderFilled and CTF database (Qin and Yang 2026, CC BY 4.0)
@@ -33,7 +33,7 @@ github_url: https://github.com/YangXiaoShawn/open-economic-quant/tree/main/Polym
 site_url: https://yangxiaoshawn.github.io/projects/polymarket-factors/
 dataset_url: https://huggingface.co/datasets/ShawnChamberlain/open-economic-quant-research-data/tree/main/PolymarketFactors
 space_url: https://huggingface.co/spaces/ShawnChamberlain/open-economic-quant-research-observatory?project=polymarket-factors
-last_updated: 2026-09-30
+last_updated: 2026-12-22
 limitations: Backtest association, not live execution. Capacity is roughly $100-200 per position; daily-close fills omit intraday slippage; the 50/50 combined-strategy weight was chosen in sample and is not validated out of sample.
 catalog:
   field: prediction-markets

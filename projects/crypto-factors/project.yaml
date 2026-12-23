@@ -1,6 +1,6 @@
 title: "Equity Microstructure Factors in Crypto: Funding Rates and Positioning"
 slug: crypto-factors
-summary: Transfer study testing 32 A-share market-microstructure factors and perpetual-futures positioning signals across 105 crypto assets over 730 days, with OKX replication and frozen post-publication out-of-sample tracking through 2026-11-29.
+summary: Transfer study testing 32 A-share market-microstructure factors and perpetual-futures positioning signals across 105 crypto assets over 730 days, with OKX replication and frozen post-publication out-of-sample tracking through 2026-12-22.
 research_question: Do equity market-microstructure factors carry over to crypto where minute bars, taker flow, and perpetual-futures data are freely available, and does a frozen composite hold up after publication?
 why_it_matters: Short 120-day crypto backtests easily manufacture Sharpe > 3 factors that fail over full cycles; testing transfer across 730 days and tracking frozen weights after publication separates structural derivatives signals from sample noise.
 research_fields:
@@ -13,7 +13,7 @@ authors:
   - Repository owner and maintainer
 original_source: CryptoFactors workspace project
 original_sample_period: 2024-06 through 2026-05 (105 coins x 730 days on Binance spot and USDT-margined perpetuals).
-updated_sample_period: Panel through 2026-11-30 (last booked return 2026-11-29). Locked 92-day June-August 2026 composite, plus the publication-date segment 2026-06-19 to 2026-11-29. The October 2026 readiness record stays archived through 2026-10-28.
+updated_sample_period: Daily Binance Vision klines and positioning archives through 2026-12-21 and OKX candles and 8h funding through 2026-12-22 (Binance monthly funding archive through 2026-11-30). Locked 92-day June-August 2026 composite, publication-date Product B hedge 2026-06-19 to 2026-11-30 (165d), and December 2026 single-factor out-of-sample tracking. The October 2026 readiness record stays archived through 2026-10-28.
 data_sources:
   - Binance public archives (data.binance.vision) for 1-minute spot/perpetual klines, funding rates, open interest, and long/short ratios
   - OKX public market data via ccxt for cross-exchange replication
@@ -33,7 +33,7 @@ github_url: https://github.com/YangXiaoShawn/open-economic-quant/tree/main/Crypt
 site_url: https://yangxiaoshawn.github.io/projects/crypto-factors/
 dataset_url: https://huggingface.co/datasets/ShawnChamberlain/open-economic-quant-research-data/tree/main/CryptoFactors
 space_url: https://huggingface.co/spaces/ShawnChamberlain/open-economic-quant-research-observatory?project=crypto-factors
-last_updated: 2026-11-30
+last_updated: 2026-12-22
 limitations: Backtest and post-publication out-of-sample backtest association, not live trading. Fills at the close that completes the signal (no execution lag) and omit market impact; publication-window long-short books and the corrected extensions use 5 bp on traded notional (rerun 2026-12-16). The 2026-10 live-readiness stress test was not rebuilt. Taker-buy ratio and open-interest change sleeves were not rerun. About five names per leg in the large-coin pool; the 2024-2026 sample is an altcoin bear market; on this run the OKX funding-rate endpoint's earliest returned day is 2026-09-15.
 catalog:
   field: crypto-derivatives
@@ -42,4 +42,4 @@ catalog:
     - Crypto Derivatives
     - Factor Transfer
     - Post-Publication Audit
-  metric: 105 coins · panel through 2026-11-30
+  metric: 105 coins · panel through 2026-12-22

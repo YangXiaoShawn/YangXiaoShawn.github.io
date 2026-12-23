@@ -2,78 +2,78 @@
   "generated_at": "2026-09-30",
   "dataset_revision": "9f99d54d2ea527aa52f97f151cedbb8f2b2e5d92",
   "portfolio": {
-    "total_files": 917,
-    "total_bytes": 22331144,
+    "total_files": 974,
+    "total_bytes": 24608357,
     "categories": {
-      "code": 441,
-      "data": 92,
-      "reports": 236,
-      "tests": 148
+      "code": 453,
+      "data": 93,
+      "reports": 270,
+      "tests": 158
     },
     "projects": {
       "casuallab": {
-        "files": 102,
-        "bytes": 3623849,
-        "code": 55,
+        "files": 105,
+        "bytes": 3643617,
+        "code": 56,
         "data": 11,
-        "reports": 7,
-        "tests": 29
+        "reports": 8,
+        "tests": 30
       },
       "macroeconomics": {
-        "files": 107,
-        "bytes": 1687349,
-        "code": 55,
+        "files": 110,
+        "bytes": 1710261,
+        "code": 56,
         "data": 10,
-        "reports": 11,
-        "tests": 31
+        "reports": 12,
+        "tests": 32
       },
       "realestate": {
-        "files": 103,
-        "bytes": 1186961,
-        "code": 64,
+        "files": 106,
+        "bytes": 1204782,
+        "code": 65,
         "data": 6,
-        "reports": 16,
-        "tests": 17
+        "reports": 17,
+        "tests": 18
       },
       "tariff-incidence": {
-        "files": 125,
-        "bytes": 1482767,
-        "code": 67,
-        "data": 30,
+        "files": 128,
+        "bytes": 1516803,
+        "code": 68,
+        "data": 31,
         "reports": 15,
-        "tests": 13
+        "tests": 14
       },
       "microstructure": {
-        "files": 137,
-        "bytes": 3584466,
-        "code": 62,
+        "files": 139,
+        "bytes": 3606740,
+        "code": 63,
         "data": 14,
-        "reports": 17,
+        "reports": 18,
         "tests": 44
       },
       "em-factor-timing": {
-        "files": 163,
-        "bytes": 5767189,
-        "code": 41,
+        "files": 179,
+        "bytes": 5945785,
+        "code": 43,
         "data": 2,
-        "reports": 115,
-        "tests": 5
+        "reports": 127,
+        "tests": 7
       },
       "polymarket-factors": {
-        "files": 78,
-        "bytes": 1450452,
-        "code": 49,
+        "files": 83,
+        "bytes": 1469237,
+        "code": 50,
         "data": 3,
-        "reports": 21,
-        "tests": 5
+        "reports": 24,
+        "tests": 6
       },
       "crypto-factors": {
-        "files": 102,
-        "bytes": 3548111,
-        "code": 48,
+        "files": 124,
+        "bytes": 5511132,
+        "code": 52,
         "data": 16,
-        "reports": 34,
-        "tests": 4
+        "reports": 49,
+        "tests": 7
       }
     }
   },
