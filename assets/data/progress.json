@@ -227,28 +227,28 @@
           "en": "Rolling resolved rows",
           "zh": "滚动已结算行"
         },
-        "value": "20"
+        "value": "23"
       },
       {
         "label": {
           "en": "Rolling directional hits",
           "zh": "滚动方向命中"
         },
-        "value": "15"
+        "value": "16"
       },
       {
         "label": {
           "en": "Rolling interval covers",
           "zh": "滚动区间覆盖"
         },
-        "value": "20"
+        "value": "23"
       },
       {
         "label": {
           "en": "Rolling directional hit rate",
           "zh": "滚动方向命中率"
         },
-        "value": "75%"
+        "value": "69.57%"
       },
       {
         "label": {
@@ -486,28 +486,28 @@
               "en": "Rolling resolved rows",
               "zh": "滚动已结算行"
             },
-            "value": "20"
+            "value": "23"
           },
           {
             "label": {
               "en": "Rolling directional hits",
               "zh": "滚动方向命中"
             },
-            "value": "15"
+            "value": "16"
           },
           {
             "label": {
               "en": "Rolling interval covers",
               "zh": "滚动区间覆盖"
             },
-            "value": "20"
+            "value": "23"
           },
           {
             "label": {
               "en": "Rolling directional hit rate",
               "zh": "滚动方向命中率"
             },
-            "value": "75%"
+            "value": "69.57%"
           },
           {
             "label": {
@@ -972,7 +972,7 @@
     "updated": "2026-12-03",
     "version": "v0.5"
   },
-  "generated_at": "2026-12-22",
+  "generated_at": "2026-12-23",
   "individual_research": {
     "metrics": [
       {
@@ -1831,21 +1831,21 @@
           "en": "Catalogued",
           "zh": "已登记"
         },
-        "value": "585"
+        "value": "634"
       },
       {
         "label": {
           "en": "Reproduced",
           "zh": "已复现"
         },
-        "value": "284"
+        "value": "332"
       },
       {
         "label": {
           "en": "Verified against the source",
           "zh": "已对照原文核验"
         },
-        "value": "186"
+        "value": "202"
       },
       {
         "label": {
@@ -1951,12 +1951,12 @@
     ],
     "progress": [
       {
-        "done": 284,
+        "done": 332,
         "label": {
           "en": "Replications reproduced",
           "zh": "复现完成"
         },
-        "total": 585,
+        "total": 634,
         "unit": {
           "en": "items",
           "zh": "项"
@@ -1978,21 +1978,21 @@
               "en": "Catalogued",
               "zh": "已登记"
             },
-            "value": "153"
+            "value": "202"
           },
           {
             "label": {
               "en": "Reproduced",
               "zh": "已复现"
             },
-            "value": "152"
+            "value": "200"
           },
           {
             "label": {
               "en": "Verified against the source",
               "zh": "已对照原文核验"
             },
-            "value": "139"
+            "value": "155"
           },
           {
             "label": {
@@ -2032,12 +2032,12 @@
         ],
         "progress": [
           {
-            "done": 152,
+            "done": 200,
             "label": {
               "en": "Replications reproduced",
               "zh": "复现完成"
             },
-            "total": 153,
+            "total": 202,
             "unit": {
               "en": "items",
               "zh": "项"
@@ -2050,7 +2050,7 @@
           "en": "Public counts and stage for this project.",
           "zh": "该项目公开的计数与阶段。"
         },
-        "updated": "2026-12-22"
+        "updated": "2026-12-23"
       },
       {
         "alias": "美股实证复现",
@@ -2145,7 +2145,7 @@
       "en": "A shared economics and finance replication bank: a 137-paper core catalogue, with a first round of 300 finance-journal papers being worked up into full research dossiers.",
       "zh": "经济学与金融学论文复现库：核心目录 137 篇，首轮 300 篇金融期刊论文正逐篇建立完整研究档案。"
     },
-    "updated": "2026-12-22"
+    "updated": "2026-12-23"
   },
   "trove_quant": {
     "metrics": [
@@ -2763,36 +2763,36 @@
           },
           {
             "detail": {
-              "en": "Paper trading, 2026-12-17 to 2026-12-22",
-              "zh": "模拟盘，2026-12-17 至 2026-12-22"
+              "en": "Paper trading, 2026-12-17 to 2026-12-23",
+              "zh": "模拟盘，2026-12-17 至 2026-12-23"
             },
             "label": {
               "en": "Annualized return",
               "zh": "年化收益"
             },
-            "value": "-68.27%"
+            "value": "-65.68%"
           },
           {
             "detail": {
-              "en": "Paper trading, 2026-12-17 to 2026-12-22",
-              "zh": "模拟盘，2026-12-17 至 2026-12-22"
+              "en": "Paper trading, 2026-12-17 to 2026-12-23",
+              "zh": "模拟盘，2026-12-17 至 2026-12-23"
             },
             "label": {
               "en": "Sharpe ratio",
               "zh": "夏普比率"
             },
-            "value": "-14.4465"
+            "value": "-16.3092"
           },
           {
             "detail": {
-              "en": "Paper trading, 2026-12-17 to 2026-12-22",
-              "zh": "模拟盘，2026-12-17 至 2026-12-22"
+              "en": "Paper trading, 2026-12-17 to 2026-12-23",
+              "zh": "模拟盘，2026-12-17 至 2026-12-23"
             },
             "label": {
               "en": "Maximum drawdown",
               "zh": "最大回撤"
             },
-            "value": "-1.36%"
+            "value": "-1.68%"
           }
         ],
         "progress": [
@@ -3049,69 +3049,102 @@
           },
           {
             "detail": {
-              "en": "Paper trading, 2026-12-17 to 2026-12-22",
-              "zh": "模拟盘，2026-12-17 至 2026-12-22"
+              "en": "Paper trading, 2026-12-17 to 2026-12-23",
+              "zh": "模拟盘，2026-12-17 至 2026-12-23"
             },
             "label": {
               "en": "Annualized return",
               "zh": "年化收益"
             },
-            "value": "-23.05%"
+            "value": "-22.33%"
           },
           {
             "detail": {
-              "en": "Paper trading, 2026-12-17 to 2026-12-22",
-              "zh": "模拟盘，2026-12-17 至 2026-12-22"
+              "en": "Paper trading, 2026-12-17 to 2026-12-23",
+              "zh": "模拟盘，2026-12-17 至 2026-12-23"
             },
             "label": {
               "en": "Sharpe ratio",
               "zh": "夏普比率"
             },
-            "value": "-80.6408"
+            "value": "-87.1745"
           },
           {
             "detail": {
-              "en": "Paper trading, 2026-12-17 to 2026-12-22",
-              "zh": "模拟盘，2026-12-17 至 2026-12-22"
+              "en": "Paper trading, 2026-12-17 to 2026-12-23",
+              "zh": "模拟盘，2026-12-17 至 2026-12-23"
             },
             "label": {
               "en": "Maximum drawdown",
               "zh": "最大回撤"
             },
-            "value": "-0.31%"
+            "value": "-0.4%"
           },
           {
             "detail": {
-              "en": "Paper trading, 2026-12-17 to 2026-12-22",
-              "zh": "模拟盘，2026-12-17 至 2026-12-22"
+              "en": "Paper trading, 2026-12-17 to 2026-12-23",
+              "zh": "模拟盘，2026-12-17 至 2026-12-23"
             },
             "label": {
               "en": "Annualized return",
               "zh": "年化收益"
             },
-            "value": "150.9%"
+            "value": "246.35%"
           },
           {
             "detail": {
-              "en": "Paper trading, 2026-12-17 to 2026-12-22",
-              "zh": "模拟盘，2026-12-17 至 2026-12-22"
+              "en": "Paper trading, 2026-12-17 to 2026-12-23",
+              "zh": "模拟盘，2026-12-17 至 2026-12-23"
             },
             "label": {
               "en": "Sharpe ratio",
               "zh": "夏普比率"
             },
-            "value": "6.1839"
+            "value": "9.6855"
           },
           {
             "detail": {
-              "en": "Paper trading, 2026-12-17 to 2026-12-22",
-              "zh": "模拟盘，2026-12-17 至 2026-12-22"
+              "en": "Paper trading, 2026-12-17 to 2026-12-23",
+              "zh": "模拟盘，2026-12-17 至 2026-12-23"
             },
             "label": {
               "en": "Maximum drawdown",
               "zh": "最大回撤"
             },
             "value": "-0.7%"
+          },
+          {
+            "detail": {
+              "en": "Paper trading, 2026-12-17 to 2026-12-23",
+              "zh": "模拟盘，2026-12-17 至 2026-12-23"
+            },
+            "label": {
+              "en": "Annualized return",
+              "zh": "年化收益"
+            },
+            "value": "-37.17%"
+          },
+          {
+            "detail": {
+              "en": "Paper trading, 2026-12-17 to 2026-12-23",
+              "zh": "模拟盘，2026-12-17 至 2026-12-23"
+            },
+            "label": {
+              "en": "Sharpe ratio",
+              "zh": "夏普比率"
+            },
+            "value": "-9.5778"
+          },
+          {
+            "detail": {
+              "en": "Paper trading, 2026-12-17 to 2026-12-23",
+              "zh": "模拟盘，2026-12-17 至 2026-12-23"
+            },
+            "label": {
+              "en": "Maximum drawdown",
+              "zh": "最大回撤"
+            },
+            "value": "-0.73%"
           },
           {
             "detail": {
