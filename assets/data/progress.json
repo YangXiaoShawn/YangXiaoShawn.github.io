@@ -972,7 +972,7 @@
     "updated": "2026-12-03",
     "version": "v0.5"
   },
-  "generated_at": "2026-12-23",
+  "generated_at": "2026-12-24",
   "individual_research": {
     "metrics": [
       {
@@ -1482,7 +1482,7 @@
               "en": "Codex theorems",
               "zh": "法典定理数"
             },
-            "value": "18"
+            "value": "34"
           },
           {
             "label": {
@@ -1503,14 +1503,14 @@
               "en": "Classic-text instances",
               "zh": "名著实例数"
             },
-            "value": "1"
+            "value": "13"
           },
           {
             "label": {
               "en": "Classic-text theorems",
               "zh": "名著实例定理数"
             },
-            "value": "18"
+            "value": "146"
           },
           {
             "label": {
@@ -1531,14 +1531,14 @@
               "en": "Lean source files",
               "zh": "Lean 源文件数"
             },
-            "value": "2"
+            "value": "14"
           },
           {
             "label": {
               "en": "Theorems",
               "zh": "定理数"
             },
-            "value": "36"
+            "value": "180"
           },
           {
             "label": {
@@ -1562,7 +1562,7 @@
           "en": "Public metrics for this research project.",
           "zh": "该研究项目的公开指标。"
         },
-        "updated": "2026-12-01"
+        "updated": "2026-12-22"
       },
       {
         "alias": "Open Economic Quant",
@@ -2138,7 +2138,7 @@
           "en": "Public counts and stage for this project.",
           "zh": "该项目公开的计数与阶段。"
         },
-        "updated": "2026-12-22"
+        "updated": "2026-12-23"
       }
     ],
     "summary": {
@@ -2763,30 +2763,30 @@
           },
           {
             "detail": {
-              "en": "Paper trading, 2026-12-17 to 2026-12-23",
-              "zh": "模拟盘，2026-12-17 至 2026-12-23"
+              "en": "Paper trading, 2026-12-17 to 2026-12-24",
+              "zh": "模拟盘，2026-12-17 至 2026-12-24"
             },
             "label": {
               "en": "Annualized return",
               "zh": "年化收益"
             },
-            "value": "-65.68%"
+            "value": "-47.33%"
           },
           {
             "detail": {
-              "en": "Paper trading, 2026-12-17 to 2026-12-23",
-              "zh": "模拟盘，2026-12-17 至 2026-12-23"
+              "en": "Paper trading, 2026-12-17 to 2026-12-24",
+              "zh": "模拟盘，2026-12-17 至 2026-12-24"
             },
             "label": {
               "en": "Sharpe ratio",
               "zh": "夏普比率"
             },
-            "value": "-16.3092"
+            "value": "-7.71"
           },
           {
             "detail": {
-              "en": "Paper trading, 2026-12-17 to 2026-12-23",
-              "zh": "模拟盘，2026-12-17 至 2026-12-23"
+              "en": "Paper trading, 2026-12-17 to 2026-12-24",
+              "zh": "模拟盘，2026-12-17 至 2026-12-24"
             },
             "label": {
               "en": "Maximum drawdown",
@@ -3049,30 +3049,30 @@
           },
           {
             "detail": {
-              "en": "Paper trading, 2026-12-17 to 2026-12-23",
-              "zh": "模拟盘，2026-12-17 至 2026-12-23"
+              "en": "Paper trading, 2026-12-17 to 2026-12-24",
+              "zh": "模拟盘，2026-12-17 至 2026-12-24"
             },
             "label": {
               "en": "Annualized return",
               "zh": "年化收益"
             },
-            "value": "-22.33%"
+            "value": "-15.36%"
           },
           {
             "detail": {
-              "en": "Paper trading, 2026-12-17 to 2026-12-23",
-              "zh": "模拟盘，2026-12-17 至 2026-12-23"
+              "en": "Paper trading, 2026-12-17 to 2026-12-24",
+              "zh": "模拟盘，2026-12-17 至 2026-12-24"
             },
             "label": {
               "en": "Sharpe ratio",
               "zh": "夏普比率"
             },
-            "value": "-87.1745"
+            "value": "-13.4819"
           },
           {
             "detail": {
-              "en": "Paper trading, 2026-12-17 to 2026-12-23",
-              "zh": "模拟盘，2026-12-17 至 2026-12-23"
+              "en": "Paper trading, 2026-12-17 to 2026-12-24",
+              "zh": "模拟盘，2026-12-17 至 2026-12-24"
             },
             "label": {
               "en": "Maximum drawdown",
@@ -3082,63 +3082,63 @@
           },
           {
             "detail": {
-              "en": "Paper trading, 2026-12-17 to 2026-12-23",
-              "zh": "模拟盘，2026-12-17 至 2026-12-23"
+              "en": "Paper trading, 2026-12-17 to 2026-12-24",
+              "zh": "模拟盘，2026-12-17 至 2026-12-24"
             },
             "label": {
               "en": "Annualized return",
               "zh": "年化收益"
             },
-            "value": "246.35%"
+            "value": "74.46%"
           },
           {
             "detail": {
-              "en": "Paper trading, 2026-12-17 to 2026-12-23",
-              "zh": "模拟盘，2026-12-17 至 2026-12-23"
+              "en": "Paper trading, 2026-12-17 to 2026-12-24",
+              "zh": "模拟盘，2026-12-17 至 2026-12-24"
             },
             "label": {
               "en": "Sharpe ratio",
               "zh": "夏普比率"
             },
-            "value": "9.6855"
+            "value": "3.828"
           },
           {
             "detail": {
-              "en": "Paper trading, 2026-12-17 to 2026-12-23",
-              "zh": "模拟盘，2026-12-17 至 2026-12-23"
+              "en": "Paper trading, 2026-12-17 to 2026-12-24",
+              "zh": "模拟盘，2026-12-17 至 2026-12-24"
             },
             "label": {
               "en": "Maximum drawdown",
               "zh": "最大回撤"
             },
-            "value": "-0.7%"
+            "value": "-0.86%"
           },
           {
             "detail": {
-              "en": "Paper trading, 2026-12-17 to 2026-12-23",
-              "zh": "模拟盘，2026-12-17 至 2026-12-23"
+              "en": "Paper trading, 2026-12-17 to 2026-12-24",
+              "zh": "模拟盘，2026-12-17 至 2026-12-24"
             },
             "label": {
               "en": "Annualized return",
               "zh": "年化收益"
             },
-            "value": "-37.17%"
+            "value": "-31.05%"
           },
           {
             "detail": {
-              "en": "Paper trading, 2026-12-17 to 2026-12-23",
-              "zh": "模拟盘，2026-12-17 至 2026-12-23"
+              "en": "Paper trading, 2026-12-17 to 2026-12-24",
+              "zh": "模拟盘，2026-12-17 至 2026-12-24"
             },
             "label": {
               "en": "Sharpe ratio",
               "zh": "夏普比率"
             },
-            "value": "-9.5778"
+            "value": "-8.4471"
           },
           {
             "detail": {
-              "en": "Paper trading, 2026-12-17 to 2026-12-23",
-              "zh": "模拟盘，2026-12-17 至 2026-12-23"
+              "en": "Paper trading, 2026-12-17 to 2026-12-24",
+              "zh": "模拟盘，2026-12-17 至 2026-12-24"
             },
             "label": {
               "en": "Maximum drawdown",
@@ -3148,36 +3148,36 @@
           },
           {
             "detail": {
-              "en": "Paper trading, 2026-12-17 to 2026-12-22",
-              "zh": "模拟盘，2026-12-17 至 2026-12-22"
+              "en": "Paper trading, 2026-12-17 to 2026-12-23",
+              "zh": "模拟盘，2026-12-17 至 2026-12-23"
             },
             "label": {
               "en": "Annualized return",
               "zh": "年化收益"
             },
-            "value": "-41.47%"
+            "value": "-55.34%"
           },
           {
             "detail": {
-              "en": "Paper trading, 2026-12-17 to 2026-12-22",
-              "zh": "模拟盘，2026-12-17 至 2026-12-22"
+              "en": "Paper trading, 2026-12-17 to 2026-12-23",
+              "zh": "模拟盘，2026-12-17 至 2026-12-23"
             },
             "label": {
               "en": "Sharpe ratio",
               "zh": "夏普比率"
             },
-            "value": "-9.1652"
+            "value": "-13.7476"
           },
           {
             "detail": {
-              "en": "Paper trading, 2026-12-17 to 2026-12-22",
-              "zh": "模拟盘，2026-12-17 至 2026-12-22"
+              "en": "Paper trading, 2026-12-17 to 2026-12-23",
+              "zh": "模拟盘，2026-12-17 至 2026-12-23"
             },
             "label": {
               "en": "Maximum drawdown",
               "zh": "最大回撤"
             },
-            "value": "-0.64%"
+            "value": "-1.27%"
           }
         ],
         "progress": [
