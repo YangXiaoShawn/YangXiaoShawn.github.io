@@ -902,7 +902,7 @@
     "updated": "2026-12-03",
     "version": "v0.5"
   },
-  "generated_at": "2026-12-31",
+  "generated_at": "2027-01-02",
   "individual_research": {
     "metrics": [
       {
@@ -1761,14 +1761,14 @@
           "en": "Catalogued",
           "zh": "已登记"
         },
-        "value": "291"
+        "value": "184,682"
       },
       {
         "label": {
           "en": "Reproduced",
           "zh": "已复现"
         },
-        "value": "267"
+        "value": "377"
       },
       {
         "label": {
@@ -1881,12 +1881,12 @@
     ],
     "progress": [
       {
-        "done": 267,
+        "done": 377,
         "label": {
           "en": "Replications reproduced",
           "zh": "复现完成"
         },
-        "total": 291,
+        "total": 184682,
         "unit": {
           "en": "items",
           "zh": "项"
@@ -1908,14 +1908,14 @@
               "en": "Catalogued",
               "zh": "已登记"
             },
-            "value": "291"
+            "value": "184,682"
           },
           {
             "label": {
               "en": "Reproduced",
               "zh": "已复现"
             },
-            "value": "267"
+            "value": "377"
           },
           {
             "label": {
@@ -1962,12 +1962,12 @@
         ],
         "progress": [
           {
-            "done": 267,
+            "done": 377,
             "label": {
               "en": "Replications reproduced",
               "zh": "复现完成"
             },
-            "total": 291,
+            "total": 184682,
             "unit": {
               "en": "items",
               "zh": "项"
@@ -1980,14 +1980,14 @@
           "en": "Public counts and stage for this project.",
           "zh": "该项目公开的计数与阶段。"
         },
-        "updated": "2026-12-31"
+        "updated": "2027-01-02"
       }
     ],
     "summary": {
       "en": "A shared economics and finance replication bank: a 137-paper core catalogue, with a first round of 300 finance-journal papers being worked up into full research dossiers.",
       "zh": "经济学与金融学论文复现库：核心目录 137 篇，首轮 300 篇金融期刊论文正逐篇建立完整研究档案。"
     },
-    "updated": "2026-12-31"
+    "updated": "2027-01-02"
   },
   "trove_quant": {
     "metrics": [
@@ -2657,7 +2657,7 @@
           "en": "Public counts and stage for this project.",
           "zh": "该项目公开的计数与阶段。"
         },
-        "updated": "2026-12-25"
+        "updated": "2026-12-31"
       },
       {
         "alias": "股票策略",
@@ -2990,30 +2990,30 @@
           },
           {
             "detail": {
-              "en": "Paper trading, 2026-12-17 to 2026-12-29",
-              "zh": "模拟盘，2026-12-17 至 2026-12-29"
+              "en": "Paper trading, 2026-12-17 to 2026-12-31",
+              "zh": "模拟盘，2026-12-17 至 2026-12-31"
             },
             "label": {
               "en": "Annualized return",
               "zh": "年化收益"
             },
-            "value": "-35.24%"
+            "value": "-29.36%"
           },
           {
             "detail": {
-              "en": "Paper trading, 2026-12-17 to 2026-12-29",
-              "zh": "模拟盘，2026-12-17 至 2026-12-29"
+              "en": "Paper trading, 2026-12-17 to 2026-12-31",
+              "zh": "模拟盘，2026-12-17 至 2026-12-31"
             },
             "label": {
               "en": "Sharpe ratio",
               "zh": "夏普比率"
             },
-            "value": "-9.4259"
+            "value": "-8.2254"
           },
           {
             "detail": {
-              "en": "Paper trading, 2026-12-17 to 2026-12-29",
-              "zh": "模拟盘，2026-12-17 至 2026-12-29"
+              "en": "Paper trading, 2026-12-17 to 2026-12-31",
+              "zh": "模拟盘，2026-12-17 至 2026-12-31"
             },
             "label": {
               "en": "Maximum drawdown",
@@ -3577,6 +3577,6 @@
       "en": "A quantitative strategy research organisation: 27 strategy projects consolidated into 4 asset-class collections, plus market-data pipelines and research tooling.",
       "zh": "量化策略研究组织：27 个策略项目已整合进 4 个按资产类别划分的合集，另有行情数据管道与研究工具。"
     },
-    "updated": "2026-12-25"
+    "updated": "2026-12-31"
   }
 }
